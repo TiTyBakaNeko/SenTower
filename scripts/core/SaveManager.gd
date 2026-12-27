@@ -25,15 +25,18 @@ var _dirty_elapsed: float = 0.0
 
 
 func _ready() -> void:
+	set_process(false)
 	if OS.has_feature("mobile"):
 		# 稳锁 60fps，避免 120Hz/144Hz 屏无意义双倍耗电与发热降频
 		Engine.max_fps = 60
 	load_save()
 	_ensure_starter_content()
+	set_process(_dirty)
 
 
 func _process(delta: float) -> void:
 	if not _dirty:
+		set_process(false)
 		return
 	_dirty_elapsed += delta
 	if _dirty_elapsed >= FLUSH_INTERVAL_SEC:
@@ -251,6 +254,7 @@ func _validate_save_ranges(dict: Dictionary) -> void:
 func _mark_dirty() -> void:
 	_dirty = true
 	_dirty_elapsed = 0.0
+	set_process(true)
 
 
 const LEGACY_DEMO_FSRS_IDS: Array[String] = ["p01", "p03", "vb-029", "g-n5-001", "g-n3-001", "vb-zaru"]
@@ -495,6 +499,7 @@ func flush_save(path: String = SAVE_PATH) -> bool:
 		return false
 	_dirty = false
 	_dirty_elapsed = 0.0
+	set_process(false)
 	return true
 
 

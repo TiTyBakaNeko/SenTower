@@ -34,6 +34,7 @@ var _tension_pitch: float = 1.0
 
 
 func _ready() -> void:
+	set_process(false)
 	if DisplayServer.get_name() == "headless":
 		return
 	_player_a = AudioStreamPlayer.new()
@@ -48,13 +49,15 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if _is_ducked and _duck_release_timer > 0.0:
-		var voice_node: Node = get_node_or_null("/root/VoicePlayer")
-		var still_speaking: bool = (voice_node != null and bool(voice_node.call("is_playing")))
-		if not still_speaking:
-			_duck_release_timer -= delta
-			if _duck_release_timer <= 0.0:
-				unduck_for_voice()
+	if not _is_ducked or _duck_release_timer <= 0.0:
+		set_process(false)
+		return
+	var voice_node: Node = get_node_or_null("/root/VoicePlayer")
+	var still_speaking: bool = (voice_node != null and bool(voice_node.call("is_playing")))
+	if not still_speaking:
+		_duck_release_timer -= delta
+		if _duck_release_timer <= 0.0:
+			unduck_for_voice()
 
 
 func is_bgm_enabled() -> bool:
@@ -264,6 +267,7 @@ func set_tension(high_tension: bool) -> void:
 func duck_for_voice(hold_sec: float = DUCK_RELEASE_DELAY) -> void:
 	_is_ducked = true
 	_duck_release_timer = maxf(DUCK_RELEASE_DELAY, hold_sec)
+	set_process(true)
 	if DisplayServer.get_name() == "headless":
 		_duck_db_offset = DUCK_DROP_DB
 		return
@@ -280,6 +284,7 @@ func duck_for_voice(hold_sec: float = DUCK_RELEASE_DELAY) -> void:
 func unduck_for_voice(fade_sec: float = 0.25) -> void:
 	_is_ducked = false
 	_duck_release_timer = 0.0
+	set_process(false)
 	if DisplayServer.get_name() == "headless":
 		_duck_db_offset = 0.0
 		return

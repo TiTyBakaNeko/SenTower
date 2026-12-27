@@ -72,6 +72,7 @@ var _last_reported_bytes: int = -1
 
 
 func _ready() -> void:
+	set_process(false)
 	if manifest_urls.is_empty():
 		manifest_urls = DEFAULT_MANIFEST_URLS.duplicate()
 	_ensure_storage_dirs()
@@ -81,16 +82,18 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	if _is_downloading and _http_dl != null:
-		var dl_bytes: int = _http_dl.get_downloaded_bytes()
-		var body_size: int = _http_dl.get_body_size()
-		var total: int = body_size if body_size > 0 else _dl_expected_size
-		if dl_bytes != _last_reported_bytes:
-			_last_reported_bytes = dl_bytes
-			var pct: float = 0.0
-			if total > 0:
-				pct = clampf(float(dl_bytes) * 100.0 / float(total), 0.0, 100.0)
-			download_progress.emit(pct, dl_bytes, total, active_source_label)
+	if not _is_downloading or _http_dl == null:
+		set_process(false)
+		return
+	var dl_bytes: int = _http_dl.get_downloaded_bytes()
+	var body_size: int = _http_dl.get_body_size()
+	var total: int = body_size if body_size > 0 else _dl_expected_size
+	if dl_bytes != _last_reported_bytes:
+		_last_reported_bytes = dl_bytes
+		var pct: float = 0.0
+		if total > 0:
+			pct = clampf(float(dl_bytes) * 100.0 / float(total), 0.0, 100.0)
+		download_progress.emit(pct, dl_bytes, total, active_source_label)
 
 
 # ---------------------------------------------------------------------------
@@ -703,6 +706,7 @@ func start_download(override_info: Dictionary = {}) -> bool:
 	_dl_expected_sha256 = str(info.get("sha256", "")).strip_edges().to_lower()
 	_dl_expected_size = maxi(0, int(info.get("size_bytes", 0)))
 	_last_reported_bytes = -1
+	set_process(true)
 
 	var safe_ver: String = str(info.get("target_version", "latest")).replace("/", "_").replace("\\", "_").replace(" ", "_")
 	if kind == "pck_patch":
@@ -725,6 +729,7 @@ func cancel_download() -> void:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(_dl_tmp_path))
 	_is_downloading = false
 	_last_reported_bytes = -1
+	set_process(false)
 
 
 func _ensure_http_dl() -> HTTPRequest:
@@ -741,6 +746,7 @@ func _ensure_http_dl() -> HTTPRequest:
 func _attempt_next_download_source() -> void:
 	if _dl_idx >= _dl_urls.size():
 		_is_downloading = false
+		set_process(false)
 		if _dl_tmp_path != "" and FileAccess.file_exists(_dl_tmp_path):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(_dl_tmp_path))
 		var err_code: String = last_error if last_error != "" else "download_failed"
@@ -808,6 +814,7 @@ func _on_download_request_completed(result: int, response_code: int, _headers: P
 		last_error = "rename_failed"
 		DirAccess.remove_absolute(abs_tmp)
 		_is_downloading = false
+		set_process(false)
 		download_finished.emit({
 			"ok": false,
 			"kind": _dl_kind,
@@ -819,6 +826,7 @@ func _on_download_request_completed(result: int, response_code: int, _headers: P
 		return
 
 	_is_downloading = false
+	set_process(false)
 	last_error = ""
 	last_downloaded_path = _dl_final_path
 	last_downloaded_kind = _dl_kind

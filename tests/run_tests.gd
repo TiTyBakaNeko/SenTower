@@ -1465,6 +1465,80 @@ func _run_all() -> void:
 		_assert(ep_txt.contains("version/code=19") and ep_txt.contains('version/name="1.1.3"') and ep_txt.contains("build/SenTower-v1.1.3.apk"), "V11.3 export_presets.cfg configured for v1.1.3 / 19")
 		_assert(int(hu.get("APP_VERSION_CODE")) == 19 and str(hu.get("APP_VERSION_NAME")) == "1.1.3", "V11.3 HotUpdateManager bumped to 1.1.3 / 19")
 
+		# V11.3 idle perf pass: LineIcon bounded SDF cache, VoicePlayer zero idle TTS poll, idle autoload sleep
+		LineIcon.clear_cache()
+		var all_icons: Array[String] = [
+			"home", "campaign", "tower", "swords", "challenge", "gear", "bag",
+			"settings", "codex", "book", "gem", "shard", "shield", "heart",
+			"speaker", "audio", "star", "pause", "bolt", "spark", "lock",
+			"check", "back", "close", "chevron_down", "campfire", "shop",
+			"hanko", "skull", "boss", "event", "question", "map", "compass",
+		]
+		var all_non_empty: bool = true
+		var has_transparent_bg: bool = true
+		for ic_name in all_icons:
+			var canon: String = LineIcon.canonical_icon_name(ic_name)
+			var img_t: Image = LineIcon._rasterize_icon(canon, 64, 0.08, true, 32.0)
+			if img_t == null or img_t.get_width() != 64 or img_t.get_height() != 64:
+				all_non_empty = false
+			else:
+				if img_t.get_pixel(0, 0).a > 0.01:
+					has_transparent_bg = false
+				var any_opaque: bool = false
+				for py in range(0, 64, 2):
+					for px in range(0, 64, 2):
+						if img_t.get_pixel(px, py).a > 0.1:
+							any_opaque = true
+							break
+					if any_opaque:
+						break
+				if not any_opaque:
+					all_non_empty = false
+		_assert(all_non_empty and has_transparent_bg, "V11.3 LineIcon SDF rasterizes all icons with transparent corners")
+		var ic_t1: ImageTexture = LineIcon._get_or_build_texture("campaign|42|30|0", "campaign", 42, 0.075, false)
+		var ic_t2: ImageTexture = LineIcon._get_or_build_texture("campaign|42|30|0", "campaign", 42, 0.075, false)
+		_assert(ic_t1 != null and ic_t1 == ic_t2 and LineIcon.get_cache_hits() >= 1 and LineIcon.get_cache_misses() == 1, "V11.3 LineIcon reuses cached ImageTexture on identical key")
+		for _li in range(80):
+			LineIcon._get_or_build_texture("star|%d|30|0" % (16 + _li), "star", mini(128, 16 + _li), 0.075, false)
+		_assert(LineIcon.get_cache_size() <= LineIcon.MAX_CACHE_ENTRIES, "V11.3 LineIcon cache bounded to MAX_CACHE_ENTRIES (%d <= %d)" % [LineIcon.get_cache_size(), LineIcon.MAX_CACHE_ENTRIES])
+		LineIcon.clear_cache()
+
+		var vp_idle: Node = root.get_node("VoicePlayer")
+		vp_idle.call("stop")
+		vp_idle.call("reset_tts_query_count")
+		_assert(not vp_idle.is_processing(), "V11.3 VoicePlayer sleeps when idle")
+		_assert(not bool(vp_idle.call("is_playing")) and int(vp_idle.call("get_tts_query_count")) == 0, "V11.3 VoicePlayer makes zero TTS queries while idle")
+		vp_idle.set("_tts_active", true)
+		vp_idle.set("_tts_active_utterance_id", 42)
+		vp_idle.set("_tts_start_grace", 0.35)
+		vp_idle.set("_tts_timeout_left", 5.0)
+		vp_idle.set_process(true)
+		vp_idle.call("_finish_tts_for_id", 41)
+		_assert(bool(vp_idle.call("is_tts_active")), "V11.3 VoicePlayer ignores stale TTS utterance callback")
+		vp_idle.call("_finish_tts_for_id", 42)
+		_assert(not bool(vp_idle.call("is_tts_active")) and not vp_idle.is_processing(), "V11.3 VoicePlayer sleeps after matching TTS end callback")
+		vp_idle.set("_tts_active", true)
+		vp_idle.set("_tts_active_utterance_id", 43)
+		vp_idle.set("_tts_timeout_left", 0.05)
+		vp_idle.set_process(true)
+		vp_idle.call("_process", 0.1)
+		_assert(not bool(vp_idle.call("is_tts_active")) and not vp_idle.is_processing(), "V11.3 VoicePlayer timeout guard recovers and sleeps")
+
+		var hu_idle: Node = root.get_node("HotUpdateManager")
+		var mp_idle: Node = root.get_node("MusicPlayer")
+		hu_idle.call("cancel_download")
+		_assert(not hu_idle.is_processing(), "V11.3 HotUpdateManager sleeps when not downloading")
+		mp_idle.call("unduck_for_voice", 0.05)
+		_assert(not mp_idle.is_processing(), "V11.3 MusicPlayer sleeps when not ducked")
+		mp_idle.call("duck_for_voice", 0.3)
+		_assert(mp_idle.is_processing(), "V11.3 MusicPlayer wakes on duck_for_voice")
+		mp_idle.call("unduck_for_voice", 0.05)
+		_assert(not mp_idle.is_processing(), "V11.3 MusicPlayer sleeps again after unduck_for_voice")
+		sm.call("_mark_dirty")
+		_assert(sm.is_processing(), "V11.3 SaveManager wakes when marked dirty")
+		sm.call("flush_save")
+		_assert(not sm.is_processing(), "V11.3 SaveManager sleeps after flush_save")
+
 		# Clean up test directory and restore original config
 		for sub in ["/patches", "/apk", ""]:
 			var sdir: String = hu_test_abs + sub

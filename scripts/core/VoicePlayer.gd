@@ -4,9 +4,12 @@ extends Node
 ## Reads data/audio_manifest.json (compatible with both String paths and {path, voice} objects)
 ## plus optional data/audio_voices.json metadata. Automatically ducks MusicPlayer BGM by -6 dB
 ## during Japanese speech and tracks played keys in the current run.
+## Idle zero-poll: never calls DisplayServer.tts_is_speaking() when idle or playing MP3.
 
 const MANIFEST_PATH: String = "res://data/audio_manifest.json"
 const VOICES_PATH: String = "res://data/audio_voices.json"
+const TTS_POLL_INTERVAL_SEC: float = 0.15
+const TTS_START_GRACE_SEC: float = 0.35
 
 var manifest: Dictionary = {}
 var voices: Dictionary = {}
@@ -20,25 +23,48 @@ const MAX_STREAM_CACHE: int = 64
 var _stream_cache: Dictionary = {}
 var _stream_lru: Array[String] = []
 var _preview_playing: bool = false
-var _was_playing: bool = false
+var _mp3_active: bool = false
+var _tts_active: bool = false
+var _tts_utterance_seq: int = 0
+var _tts_active_utterance_id: int = -1
+var _tts_saw_speaking: bool = false
+var _tts_start_grace: float = 0.0
+var _tts_poll_accum: float = 0.0
+var _tts_timeout_left: float = 0.0
+var _tts_callbacks_registered: bool = false
+var _tts_query_count: int = 0
 
 
 func _ready() -> void:
+	set_process(false)
 	load_manifest()
 	if DisplayServer.get_name() != "headless":
 		_player = AudioStreamPlayer.new()
 		_player.volume_db = 0.0
+		_player.finished.connect(_on_mp3_finished)
 		add_child(_player)
 		_detect_jp_tts_voice()
 
 
-func _process(_delta: float) -> void:
-	var now_playing: bool = is_playing()
-	if _was_playing and not now_playing:
-		var music_node: Node = get_node_or_null("/root/MusicPlayer")
-		if music_node != null and bool(music_node.call("is_ducked")):
-			music_node.call("unduck_for_voice", 0.25)
-	_was_playing = now_playing
+func _process(delta: float) -> void:
+	if not _tts_active:
+		set_process(false)
+		return
+	if _tts_start_grace > 0.0:
+		_tts_start_grace -= delta
+	_tts_timeout_left -= delta
+	if _tts_timeout_left <= 0.0:
+		_finish_tts_session(true)
+		return
+	_tts_poll_accum += delta
+	if _tts_poll_accum < TTS_POLL_INTERVAL_SEC:
+		return
+	_tts_poll_accum = 0.0
+	var speaking: bool = _query_tts_speaking()
+	if speaking:
+		_tts_saw_speaking = true
+	elif _tts_saw_speaking or _tts_start_grace <= 0.0:
+		_finish_tts_session(true)
 
 
 func load_manifest() -> void:
@@ -76,6 +102,73 @@ func _detect_jp_tts_voice() -> void:
 	var tts_voices: PackedStringArray = DisplayServer.tts_get_voices_for_language("ja")
 	if not tts_voices.is_empty():
 		_jp_tts_voice_id = tts_voices[0]
+		_register_tts_callbacks()
+
+
+func _register_tts_callbacks() -> void:
+	if _tts_callbacks_registered:
+		return
+	if DisplayServer.get_name() == "headless" or not DisplayServer.has_feature(DisplayServer.FEATURE_TEXT_TO_SPEECH):
+		return
+	DisplayServer.tts_set_utterance_callback(DisplayServer.TTS_UTTERANCE_ENDED, _on_tts_utterance_event)
+	DisplayServer.tts_set_utterance_callback(DisplayServer.TTS_UTTERANCE_CANCELED, _on_tts_utterance_event)
+	_tts_callbacks_registered = true
+
+
+func _on_tts_utterance_event(utterance_id: int) -> void:
+	call_deferred("_finish_tts_for_id", utterance_id)
+
+
+func _finish_tts_for_id(utterance_id: int) -> void:
+	if not _tts_active or utterance_id != _tts_active_utterance_id:
+		return
+	_finish_tts_session(true)
+
+
+func _on_mp3_finished() -> void:
+	if not _mp3_active:
+		return
+	_mp3_active = false
+	if not _preview_playing and not _tts_active:
+		_notify_music_unduck(0.25)
+
+
+func _finish_tts_session(should_unduck: bool) -> void:
+	if not _tts_active:
+		set_process(false)
+		return
+	_tts_active = false
+	_tts_active_utterance_id = -1
+	_tts_saw_speaking = false
+	_tts_start_grace = 0.0
+	_tts_poll_accum = 0.0
+	_tts_timeout_left = 0.0
+	set_process(false)
+	if should_unduck and not _preview_playing and not _mp3_active:
+		_notify_music_unduck(0.25)
+
+
+func _query_tts_speaking() -> bool:
+	if DisplayServer.get_name() == "headless" or not DisplayServer.has_feature(DisplayServer.FEATURE_TEXT_TO_SPEECH):
+		return false
+	_tts_query_count += 1
+	return DisplayServer.tts_is_speaking()
+
+
+func get_tts_query_count() -> int:
+	return _tts_query_count
+
+
+func reset_tts_query_count() -> void:
+	_tts_query_count = 0
+
+
+func is_tts_active() -> bool:
+	return _tts_active
+
+
+func is_mp3_active() -> bool:
+	return _mp3_active
 
 
 func has_clip(key: String) -> bool:
@@ -164,32 +257,62 @@ func toggle_voice() -> bool:
 
 
 func stop() -> void:
+	_stop_internal(true)
+
+
+func _stop_internal(should_unduck: bool) -> void:
+	var was_mp3: bool = _mp3_active
+	var was_tts: bool = _tts_active
+	var was_preview: bool = _preview_playing
 	_preview_playing = false
+	_mp3_active = false
+	_tts_active = false
+	_tts_active_utterance_id = -1
+	_tts_saw_speaking = false
+	_tts_start_grace = 0.0
+	_tts_poll_accum = 0.0
+	_tts_timeout_left = 0.0
+	set_process(false)
 	if _player != null and _player.playing:
 		_player.stop()
-	if DisplayServer.get_name() != "headless" and DisplayServer.has_feature(DisplayServer.FEATURE_TEXT_TO_SPEECH):
+	if was_tts and DisplayServer.get_name() != "headless" and DisplayServer.has_feature(DisplayServer.FEATURE_TEXT_TO_SPEECH):
 		DisplayServer.tts_stop()
+	if should_unduck and (was_mp3 or was_tts or was_preview):
+		_notify_music_unduck(0.25)
 
 
 func is_playing() -> bool:
 	if _preview_playing:
 		return true
-	if _player != null and _player.playing:
-		return true
-	if DisplayServer.get_name() != "headless" and DisplayServer.has_feature(DisplayServer.FEATURE_TEXT_TO_SPEECH):
-		if DisplayServer.tts_is_speaking():
+	if _mp3_active:
+		if _player != null and _player.playing:
 			return true
+		_mp3_active = false
+		if not _tts_active:
+			_notify_music_unduck(0.25)
+		return false
+	if _tts_active:
+		return true
 	return false
 
 
 func set_preview_playing(active: bool) -> void:
+	var was_preview: bool = _preview_playing
 	_preview_playing = active
+	if was_preview and not active and not _mp3_active and not _tts_active:
+		_notify_music_unduck(0.25)
 
 
 func _notify_music_duck(hold_sec: float = 0.25) -> void:
 	var music_node: Node = get_node_or_null("/root/MusicPlayer")
 	if music_node != null:
 		music_node.call("duck_for_voice", hold_sec)
+
+
+func _notify_music_unduck(fade_sec: float = 0.25) -> void:
+	var music_node: Node = get_node_or_null("/root/MusicPlayer")
+	if music_node != null and bool(music_node.call("is_ducked")):
+		music_node.call("unduck_for_voice", fade_sec)
 
 
 func load_mp3_stream(res_path: String) -> AudioStreamMP3:
@@ -250,22 +373,34 @@ func play_jp(audio_key_or_text: String, fallback_text: String = "", force: bool 
 			return true
 		return false
 
-	stop()
+	_stop_internal(false)
 	if res_path != "":
 		var stream: AudioStreamMP3 = load_mp3_stream(res_path)
 		if stream != null and _player != null:
 			_notify_music_duck(maxf(0.35, stream.get_length() + 0.15))
 			_player.stream = stream
 			_player.play()
-			_was_playing = true
+			_mp3_active = _player.playing
+			if not _mp3_active:
+				_notify_music_unduck(0.15)
+				return false
 			return true
 
 	var speak_txt: String = fallback_text if fallback_text != "" else audio_key_or_text
 	if _jp_tts_voice_id != "" and speak_txt != "" and DisplayServer.has_feature(DisplayServer.FEATURE_TEXT_TO_SPEECH):
+		_tts_utterance_seq += 1
+		var uid: int = _tts_utterance_seq
+		_tts_active_utterance_id = uid
+		_tts_active = true
+		_tts_saw_speaking = false
+		_tts_start_grace = TTS_START_GRACE_SEC
+		_tts_poll_accum = 0.0
+		_tts_timeout_left = clampf(float(speak_txt.length()) * 0.45 + 3.0, 4.0, 20.0)
 		_notify_music_duck(1.2)
-		DisplayServer.tts_speak(speak_txt, _jp_tts_voice_id, 65, 1.0, 1.05, 0, true)
-		_was_playing = true
+		set_process(true)
+		DisplayServer.tts_speak(speak_txt, _jp_tts_voice_id, 65, 1.0, 1.05, uid, true)
 		return true
+	_notify_music_unduck(0.15)
 	return false
 
 

@@ -198,8 +198,17 @@ func _draw() -> void:
 				draw_polyline(pts, col, lw, true)
 
 		"lock":
-			_round_rect_stroke(Rect2(c + Vector2(-s * 0.27, -s * 0.05), Vector2(s * 0.54, s * 0.41)), s * 0.08, lw, col)
-			draw_arc(c + Vector2(0, -s * 0.05), s * 0.18, PI, TAU, 20, col, lw, true)
+			# 实心锁体 + 上方 U 形镂空锁梁，杜绝小尺寸下误读为数字 8
+			var body_r := Rect2(c + Vector2(-s * 0.28, -s * 0.04), Vector2(s * 0.56, s * 0.42))
+			var body_sb := StyleBoxFlat.new()
+			body_sb.bg_color = col
+			body_sb.set_corner_radius_all(maxi(2, int(round(s * 0.10))))
+			body_sb.anti_aliasing = true
+			draw_style_box(body_sb, body_r)
+			var shackle_lw := clampf(lw * 0.92, 1.8, 3.2)
+			draw_arc(c + Vector2(0, -s * 0.05), s * 0.17, PI, TAU, 20, col, shackle_lw, true)
+			_line_aa(c + Vector2(-s * 0.17, -s * 0.05), c + Vector2(-s * 0.17, 0.0), shackle_lw, col)
+			_line_aa(c + Vector2(s * 0.17, -s * 0.05), c + Vector2(s * 0.17, 0.0), shackle_lw, col)
 
 		"check":
 			_poly_aa([c + Vector2(-s * 0.28, s * 0.02), c + Vector2(-s * 0.06, s * 0.24), c + Vector2(s * 0.30, -s * 0.20)], lw * 1.1, col)

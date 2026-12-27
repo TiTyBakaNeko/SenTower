@@ -395,7 +395,7 @@ func open_curriculum_drawer(tier_id: String, chapter_idx: int = 0) -> void:
 			var tl := ThemeFactory.make_label(str(tab_labels[tid]), 21, tc, true)
 			tl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			th.add_child(tl)
-			th.add_child(LineIcon.create("lock", Vector2(18, 18), tc, 2.6, false))
+			th.add_child(LineIcon.create("lock", Vector2(16, 16), tc, 2.2, true))
 			tb.add_child(th)
 		var cap_tid: String = tid
 		tb.pressed.connect(func() -> void:
@@ -628,7 +628,7 @@ func open_curriculum_drawer(tier_id: String, chapter_idx: int = 0) -> void:
 			lock_row.alignment = BoxContainer.ALIGNMENT_END
 			lock_row.add_theme_constant_override("separation", 6)
 			lock_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			lock_row.add_child(LineIcon.create("lock", Vector2(20, 20), ThemeFactory.INK_MUTED, 2.4, false))
+			lock_row.add_child(LineIcon.create("lock", Vector2(18, 18), ThemeFactory.INK_MUTED, 2.2, true))
 			lock_row.add_child(ThemeFactory.make_label("未解锁", 20, ThemeFactory.INK_MUTED, false, HORIZONTAL_ALIGNMENT_RIGHT))
 			right_v.add_child(lock_row)
 		else:

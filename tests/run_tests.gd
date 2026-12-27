@@ -29,7 +29,7 @@ func _run_all() -> void:
 	# Backup live save data so tests never corrupt user progress
 	var orig_save_data: Dictionary = (sm.get("data") as Dictionary).duplicate(true)
 
-	# 1. Existing Art, Icons & VFX Asset Integrity (100% reused, bundled assets verified)
+	# 1. Existing Art, Icons & VFX Asset Integrity (100% reused, zero new bblabu images)
 	for n in [
 		"hero_sword", "enemy_kana_fox", "enemy_lantern_wisp", "enemy_verb_samurai",
 		"enemy_tengu_blade", "enemy_syntax_spirit", "enemy_fan_maiden",
@@ -785,8 +785,9 @@ func _run_all() -> void:
 	var presets_txt: String = FileAccess.get_file_as_string("res://export_presets.cfg")
 	_assert(presets_txt.contains('package/unique_name="cn.tityneko.sentower"'), "export preset unique_name is cn.tityneko.sentower")
 	_assert(presets_txt.contains('package/name="千言塔"'), "export preset package name is 千言塔")
-	_assert(presets_txt.contains("version/code=15") and presets_txt.contains('version/name="1.0.0"'), "export preset version is 15 / 1.0.0")
-	_assert(presets_txt.contains('export_path="build/SenTower-v1.0.0-debug.apk"'), "export preset output is build/SenTower-v1.0.0-debug.apk")
+	_assert(presets_txt.contains("version/code=16") and presets_txt.contains('version/name="1.1.0"'), "export preset version is 16 / 1.1.0")
+	_assert(presets_txt.contains('export_path="build/SenTower-v1.1.0-debug.apk"'), "export preset output is build/SenTower-v1.1.0-debug.apk")
+	_assert(presets_txt.contains("permissions/internet=true") and presets_txt.contains("android.permission.REQUEST_INSTALL_PACKAGES"), "export preset declares INTERNET and REQUEST_INSTALL_PACKAGES")
 
 	# 19. V5.1 Balance Rework Core Regression Assertions (P0-1..P0-9, P1/P2 fixes)
 	var battle_src: String = FileAccess.get_file_as_string("res://scripts/scenes/DungeonBattleScene.gd")
@@ -840,6 +841,27 @@ func _run_all() -> void:
 	_assert(bt_src.contains("赛季总览") and bt_src.contains("_build_season_record_card") and bt_src.contains("bg_bounty_endless_paper.png") and bt_src.contains("bg_bounty_daily_paper.png"), "BountyTowerScene V9.0 dual paper banners verified")
 	_assert(battle_src.contains("-45.0, -95.0, -145.0") and battle_src.contains("0.36, 0.22, 0.11") and battle_src.contains("bg_battle_paper.png"), "DungeonBattleScene V9.0 paper stage & afterimages verified")
 	_assert(battle_src.contains("亮蓝区内作答触发「一闪」暴击") and battle_src.contains("_ult_idle_row") and not battle_src.contains("ATB // CHARGE") and not battle_src.contains("SELECT BLESSING //"), "DungeonBattleScene V9.0 flash hint & collapsible ult rail")
+	_assert(battle_src.contains("_stage_clip.offset_left = 8.0") and battle_src.contains("_stage_clip.offset_right = -8.0"), "Battle stage crops cool source edge pixels on both sides")
+	_assert(battle_src.contains("ThemeFactory.INK_SECONDARY") and not battle_src.contains('Color(\"#D4E2F5\")'), "Blessing draft descriptions keep readable paper-card contrast")
+	_assert(battle_src.contains("seal.color = Color(0.965, 0.949, 0.918, 0.96)") and battle_src.contains('"bg": ThemeFactory.CARD_WHITE'), "Summary overlay keeps V9 ivory paper palette")
+	_assert(battle_src.contains("dom_col.lerp(ThemeFactory.PAPER_IVORY, 0.78)") and battle_src.contains('"shimmer": 0.0'), "Boss phase two remains a light coral paper domain")
+	# N5 unit on-ramp regression: early normal mistakes are capped for new
+	# players, then the regular damage curve returns after the first lessons.
+	rl.call("start_unit_run", "n5-u01", 88001)
+	rl.set("current_node_type", "normal")
+	rl.set("current_floor", 0)
+	rl.set("hero_shield", 0)
+	rl.set("hero_hp", int(rl.get("hero_max_hp")))
+	var novice_item: Dictionary = (rl.get("run_pool") as Array)[0]
+	var novice_wrong: Dictionary = rl.call("record_question_outcome", str(novice_item.get("id", "")), false, false, "wrong_choice")
+	_assert(int(novice_wrong.get("took_dmg", 99)) <= 8, "N5 unit early damage stays within the novice on-ramp cap")
+	rl.call("start_new_run", "tower_n5", [], 88002)
+	rl.set("current_node_type", "normal")
+	rl.set("current_floor", 5)
+	rl.set("hero_shield", 0)
+	var regular_item: Dictionary = (rl.get("run_pool") as Array)[0]
+	var regular_wrong: Dictionary = rl.call("record_question_outcome", str(regular_item.get("id", "")), false, false, "wrong_choice")
+	_assert(int(regular_wrong.get("took_dmg", 0)) >= 16, "N5 regular damage curve returns after the on-ramp")
 
 	# 20. V6.0 Four-Tier Curriculum System Assertions (57 chapters, 328 units, 7972 vocab, 511 grammar, 100% N5/N4 audio, Spiral, grammar_drill, Stars, Exams, Schema v5)
 	_assert(int(dm.call("get_curriculum_chapter_count")) == 57, "V6 curriculum has exact 57 chapters")
@@ -1029,6 +1051,191 @@ func _run_all() -> void:
 	var bounty_src: String = FileAccess.get_file_as_string("res://scripts/scenes/BountyTowerScene.gd")
 	var notebook_src: String = FileAccess.get_file_as_string("res://scripts/scenes/NotebookModal.gd")
 	_assert(gear_src.contains("NOTIFICATION_APPLICATION") and bounty_src.contains("NOTIFICATION_APPLICATION") and notebook_src.contains("ui_cancel"), "V7 Android back and lifecycle handlers present")
+
+	# V10.1 real-device regression checks for the consolidated playtest fixes.
+	var battle_v101_src: String = FileAccess.get_file_as_string("res://scripts/scenes/DungeonBattleScene.gd")
+	_assert(battle_v101_src.contains("_draw_audio_blind_wave(ctrl: Control)") and battle_v101_src.contains("_disconnect_pulse_wave()") and battle_v101_src.contains("draw.connect(_pulse_wave_draw_callable)"), "V10.1 blind-wave draw is node-bound and disconnected before rebuild")
+	_assert(battle_v101_src.contains("_feedback_bar.visible = false") and battle_v101_src.contains("返回塔图") and battle_v101_src.contains("音乐：开"), "V10.1 question feedback and pause copy do not leak stale spoilers")
+	var bounty_v101_src: String = FileAccess.get_file_as_string("res://scripts/scenes/BountyTowerScene.gd")
+	_assert(bounty_v101_src.contains("not bool(dq_c[\"done\"])") and bounty_v101_src.contains("get(\"cur\", 0)"), "V10.1 bounty summary prefers unfinished quest and uses current progress")
+	var notebook_v101_src: String = FileAccess.get_file_as_string("res://scripts/scenes/NotebookModal.gd")
+	_assert(notebook_v101_src.contains("_search_row.visible = filters_visible") and notebook_v101_src.contains("_furi_btn.visible = _codex_mode == \"vocab\"") and notebook_v101_src.contains("存档已保存在本机"), "V10.1 notebook hides filters and internal save path on stats tab")
+	var n5_surface: String = str((dm.call("get_vocab_by_id", "v-n5-0015") as Dictionary).get("surface", ""))
+	_assert(n5_surface == "足", "V10.1 N5 foot vocabulary keeps Japanese surface only")
+
+	# V11.0 0.5 polish regressions
+	var run_map_src: String = FileAccess.get_file_as_string("res://scripts/scenes/RunMapScene.gd")
+	_assert(run_map_src.contains('"%s 第%d/%d层"'), "V11.0 RunMapScene header includes 第...层")
+	var line_icon_src: String = FileAccess.get_file_as_string("res://scripts/ui/LineIcon.gd")
+	_assert(line_icon_src.contains("body_sb.bg_color = col") and line_icon_src.contains("shackle_lw"), "V11.0 LineIcon lock renders solid body with open U shackle")
+	var g003: Dictionary = dm.call("get_grammar_by_id", "g-n5-003")
+	_assert(str(g003.get("example_zh", "")).ends_with("？") and not str(g003.get("example_zh", "")).contains("?"), "V11.0 grammar example_zh uses full-width question mark")
+	var morph_src: String = FileAccess.get_file_as_string("res://scripts/core/Morphology.gd")
+	_assert(not morph_src.contains("必须用「せ」!") and not battle_v101_src.contains("一闪!"), "V11.0 Chinese UI strings use full-width exclamation marks")
+
+	# V11.0 Hot Update (Scheme 1a + 2b) unit tests in isolated user:// directory
+	var hu: Node = root.get_node_or_null("HotUpdateManager")
+	_assert(hu != null, "HotUpdateManager autoload registered")
+	if hu != null:
+		var hu_test_root: String = "user://hotupdate_unit_test"
+		var hu_test_abs: String = ProjectSettings.globalize_path(hu_test_root)
+		var orig_root: String = str(hu.get("storage_root"))
+		var orig_urls: Array = (hu.get("manifest_urls") as Array).duplicate()
+		var test_manifest_urls: Array[String] = ["https://tityneko.cn/sentower/manifest.json", "https://github.com/TiTyBakaNeko/SenTower/releases/latest/download/manifest.json"]
+		hu.call("configure_for_test", hu_test_root, test_manifest_urls, 16, "1.1.0")
+
+		# Manifest parsing validation
+		var bad_json: Dictionary = hu.call("parse_manifest_json", "{not-json")
+		_assert(not bool(bad_json["ok"]), "HotUpdate rejects corrupt manifest JSON")
+		var bad_schema: Dictionary = hu.call("parse_manifest_json", JSON.stringify({"schema_version": 99, "app_id": "cn.tityneko.sentower"}))
+		_assert(not bool(bad_schema["ok"]), "HotUpdate rejects unsupported schema_version")
+		var bad_app: Dictionary = hu.call("parse_manifest_json", JSON.stringify({"schema_version": 1, "app_id": "com.evil.other"}))
+		_assert(not bool(bad_app["ok"]), "HotUpdate rejects mismatched app_id")
+
+		# Decision engine: up_to_date / pck_patch / apk_update / force / blacklist / cross-base
+		var base_manifest: Dictionary = {
+			"schema_version": 1,
+			"app_id": "cn.tityneko.sentower",
+			"engine_version": "4.8",
+			"latest_app_version": "1.1.0",
+			"latest_version_code": 16,
+			"min_supported_version_code": 15,
+			"patch": {
+				"version": "1.1.0-p1",
+				"patch_code": 1,
+				"base_app_version": "1.1.0",
+				"base_version_code": 16,
+				"size_bytes": 1234,
+				"sha256": "abc123",
+				"notes": "修复若干词条",
+				"urls": ["https://tityneko.cn/sentower/patches/p1.pck", "https://github.com/TiTyBakaNeko/SenTower/releases/latest/download/p1.pck"],
+			},
+			"apk": {
+				"version": "1.1.0",
+				"version_code": 16,
+				"force": false,
+				"size_bytes": 0,
+				"sha256": "",
+				"notes": "",
+				"urls": ["https://tityneko.cn/sentower/apk/app.apk"],
+			},
+		}
+		var ev_patch: Dictionary = hu.call("evaluate_manifest", base_manifest, 16, 0, [])
+		_assert(str(ev_patch["status"]) == "pck_patch" and int(ev_patch["target_code"]) == 1, "HotUpdate selects pck_patch for matching base version")
+		var ev_same: Dictionary = hu.call("evaluate_manifest", base_manifest, 16, 1, [])
+		_assert(str(ev_same["status"]) == "up_to_date", "HotUpdate reports up_to_date when patch already installed")
+		var ev_bl: Dictionary = hu.call("evaluate_manifest", base_manifest, 16, 0, [1])
+		_assert(str(ev_bl["status"]) == "up_to_date" and str(ev_bl["reason"]) == "patch_blacklisted", "HotUpdate skips blacklisted patch")
+		var ev_diff_base: Dictionary = hu.call("evaluate_manifest", base_manifest, 17, 0, [])
+		_assert(str(ev_diff_base["status"]) == "up_to_date", "HotUpdate refuses cross-base patch")
+		var apk_manifest: Dictionary = base_manifest.duplicate(true)
+		(apk_manifest["apk"] as Dictionary)["version_code"] = 17
+		(apk_manifest["apk"] as Dictionary)["version"] = "1.2.0"
+		var ev_apk: Dictionary = hu.call("evaluate_manifest", apk_manifest, 16, 0, [])
+		_assert(str(ev_apk["status"]) == "apk_update" and not bool(ev_apk["force"]), "HotUpdate selects apk_update when newer APK exists")
+		var force_manifest: Dictionary = base_manifest.duplicate(true)
+		force_manifest["min_supported_version_code"] = 17
+		var ev_force: Dictionary = hu.call("evaluate_manifest", force_manifest, 16, 0, [])
+		_assert(str(ev_force["status"]) == "apk_update" and bool(ev_force["force"]), "HotUpdate enforces force update below min_supported_version_code")
+
+		# Streaming SHA-256 verification
+		var probe_file: String = hu_test_root + "/sha_probe.bin"
+		var pf := FileAccess.open(probe_file, FileAccess.WRITE)
+		pf.store_string("sentower-hotupdate-sha256-test")
+		pf.close()
+		var got_sha: String = str(hu.call("compute_file_sha256", probe_file))
+		var ctx := HashingContext.new()
+		ctx.start(HashingContext.HASH_SHA256)
+		ctx.update("sentower-hotupdate-sha256-test".to_utf8_buffer())
+		var exp_sha: String = ctx.finish().hex_encode().to_lower()
+		_assert(got_sha == exp_sha and got_sha.length() == 64, "HotUpdate streaming SHA-256 matches expected digest")
+
+		# Guard 2: Base version mismatch auto-cleans stale patch
+		var stale_pck: String = hu_test_root + "/patches/old_p1.pck"
+		var spf := FileAccess.open(stale_pck, FileAccess.WRITE)
+		spf.store_string("stale-bytes")
+		spf.close()
+		var stale_state: Dictionary = {
+			"base_version_code": 15,
+			"installed_patch_code": 1,
+			"installed_patch_version": "1.0.0-p1",
+			"installed_patch_file": "old_p1.pck",
+			"installed_patch_sha256": "deadbeef",
+			"blacklisted_patch_codes": [9],
+			"last_check_ts": 0,
+			"last_rollback_msg": "",
+		}
+		hu.call("_save_state", stale_state)
+		var base_res: Dictionary = hu.call("boot_verify_and_mount")
+		_assert(bool(base_res["cleaned_stale_base"]) and not FileAccess.file_exists(stale_pck) and int(hu.call("get_installed_patch_code")) == 0, "HotUpdate Guard 2 auto-purges stale patch on APK upgrade")
+
+		# Guard 3: Crash-loop guard blacklists & rolls back patch
+		var bad_pck: String = hu_test_root + "/patches/bad_p2.pck"
+		var bpf := FileAccess.open(bad_pck, FileAccess.WRITE)
+		bpf.store_string("bad-patch-bytes")
+		bpf.close()
+		var bad_state: Dictionary = {
+			"base_version_code": 16,
+			"installed_patch_code": 2,
+			"installed_patch_version": "1.1.0-p2",
+			"installed_patch_file": "bad_p2.pck",
+			"installed_patch_sha256": str(hu.call("compute_file_sha256", bad_pck)),
+			"blacklisted_patch_codes": [],
+			"last_check_ts": 0,
+			"last_rollback_msg": "",
+		}
+		hu.call("_save_state", bad_state)
+		hu.call("_write_pending_flag", 2, "1.1.0-p2", 1)
+		var rb_res: Dictionary = hu.call("boot_verify_and_mount")
+		_assert(bool(rb_res["rolled_back"]) and not FileAccess.file_exists(bad_pck) and str(hu.call("get_rollback_notice")).contains("已自动回滚"), "HotUpdate Guard 3 rolls back and blacklists crash-looping patch")
+		_assert(bool(hu.call("_is_patch_blacklisted", 2)), "HotUpdate Guard 3 records bad patch in blacklist")
+
+		# Guard 1: Tampered local patch intercepted on boot
+		var tamp_pck: String = hu_test_root + "/patches/tamp_p3.pck"
+		var tpf := FileAccess.open(tamp_pck, FileAccess.WRITE)
+		tpf.store_string("tampered-data")
+		tpf.close()
+		var tamp_state: Dictionary = {
+			"base_version_code": 16,
+			"installed_patch_code": 3,
+			"installed_patch_version": "1.1.0-p3",
+			"installed_patch_file": "tamp_p3.pck",
+			"installed_patch_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+			"blacklisted_patch_codes": [],
+			"last_check_ts": 0,
+			"last_rollback_msg": "",
+		}
+		hu.call("_save_state", tamp_state)
+		var tamp_res: Dictionary = hu.call("boot_verify_and_mount")
+		_assert(bool(tamp_res["rolled_back"]) and str(tamp_res["reason"]) == "sha256_mismatch_rollback" and not FileAccess.file_exists(tamp_pck), "HotUpdate Guard 1 intercepts tampered local PCK")
+
+		# Non-Android graceful fallback (never throws FileUriExposedException / never calls file://)
+		var fb_res: Dictionary = hu.call("install_downloaded_apk", probe_file, "https://tityneko.cn/sentower/apk/SenTower-v1.1.0-debug.apk")
+		_assert(not bool(fb_res["ok"]) and str(fb_res["code"]) == "fallback_browser", "HotUpdate gracefully falls back to browser on non-Android host")
+
+		# Static UI / plugin contract checks
+		_assert(FileAccess.file_exists(ProjectSettings.globalize_path("res://scripts/ui/HotUpdateModal.gd")), "HotUpdateModal.gd exists")
+		_assert(FileAccess.file_exists(ProjectSettings.globalize_path("res://tools/build_patch.py")), "tools/build_patch.py exists")
+		_assert(FileAccess.file_exists(ProjectSettings.globalize_path("res://tools/inject_android_installer.py")), "tools/inject_android_installer.py exists")
+		_assert(FileAccess.file_exists(ProjectSettings.globalize_path("res://android/plugins/sentower_apk_installer/src/cn/tityneko/sentower/ApkInstallerPlugin.java")), "ApkInstallerPlugin.java exists")
+
+		# Clean up test directory and restore original config
+		for sub in ["/patches", "/apk", ""]:
+			var sdir: String = hu_test_abs + sub
+			var da := DirAccess.open(sdir)
+			if da != null:
+				da.list_dir_begin()
+				var fn := da.get_next()
+				while fn != "":
+					if not da.current_is_dir():
+						DirAccess.remove_absolute(sdir.path_join(fn))
+					fn = da.get_next()
+				da.list_dir_end()
+			DirAccess.remove_absolute(sdir)
+		var restore_urls: Array[String] = []
+		for u in orig_urls:
+			restore_urls.append(str(u))
+		hu.call("configure_for_test", orig_root, restore_urls, -1, "")
 
 	DirAccess.remove_absolute(v7_abs)
 	DirAccess.remove_absolute(v7_bak_abs)

@@ -256,12 +256,19 @@ func _build_daily_quests_summary(parent: VBoxContainer) -> void:
 	left_v.add_child(top_h)
 
 	if not dq_states.is_empty():
+		# Feature an unfinished quest first. A completed quest must never remain
+		# in the summary while another quest is still in progress.
 		var feat: Dictionary = dq_states[0]
 		for dq_c in dq_states:
-			if not bool(dq_c["claimed"]):
+			if not bool(dq_c["done"]):
 				feat = dq_c
 				break
-		var feat_lb := ThemeFactory.make_label("精选：%s · %s（%d/%d）" % [str(feat.get("title", "")), str(feat.get("desc", "")), int(feat.get("progress", 0)), int(feat.get("target", 1))], 18, ThemeFactory.INK_SECONDARY, false)
+		if bool(feat.get("done", false)):
+			for dq_c2 in dq_states:
+				if bool(dq_c2.get("done", false)) and not bool(dq_c2.get("claimed", false)):
+					feat = dq_c2
+					break
+		var feat_lb := ThemeFactory.make_label("精选：%s · %s（%d/%d）" % [str(feat.get("title", "")), str(feat.get("desc", "")), int(feat.get("cur", 0)), int(feat.get("target", 1))], 18, ThemeFactory.INK_SECONDARY, false)
 		feat_lb.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		left_v.add_child(feat_lb)
 
@@ -322,8 +329,8 @@ func _open_daily_quests_modal() -> void:
 	card.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	card.offset_left = -450
 	card.offset_right = 450
-	card.offset_top = -320
-	card.offset_bottom = 320
+	card.offset_top = -280
+	card.offset_bottom = 280
 	root.add_child(card)
 
 	var v := VBoxContainer.new()
@@ -342,7 +349,7 @@ func _open_daily_quests_modal() -> void:
 		qv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		qv.add_theme_constant_override("separation", 4)
 		qv.add_child(ThemeFactory.make_label("%s  ·  %d / %d" % [str(dq["title"]), int(dq["cur"]), maxi(1, int(dq["target"]))], 23, ThemeFactory.INK_PRIMARY, true))
-		qv.add_child(ThemeFactory.make_label("%s  ·  +%dG  ·  +25 灵石" % [str(dq["desc"]), int(dq["reward_coins"])], 18, ThemeFactory.INK_SECONDARY))
+		qv.add_child(ThemeFactory.make_label("%s  ·  +%d 金币  ·  +25 灵石" % [str(dq["desc"]), int(dq["reward_coins"])], 18, ThemeFactory.INK_SECONDARY))
 		qh.add_child(qv)
 		var qb := Button.new()
 		qb.text = "已领" if cl_q else ("领取" if done_q else "进行中")

@@ -5,6 +5,8 @@ extends Control
 
 var _btn_start: Button = null
 var _btn_continue: Button = null
+var _btn_update_badge: Button = null
+var _foot_lb: Label = null
 var _title_box: Control = null
 var _title_base_y: float = 214.0
 var _anim_t: float = 0.0
@@ -182,15 +184,91 @@ func _ready() -> void:
 	ul.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cont_wrap.add_child(ul)
 
+	# 右上角克制纸片风更新提示角标（仅发现新版本或发生回滚时显现）
+	_btn_update_badge = Button.new()
+	_btn_update_badge.visible = false
+	_btn_update_badge.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	_btn_update_badge.offset_left = -316
+	_btn_update_badge.offset_right = -42
+	_btn_update_badge.offset_top = 42 + top_safe
+	_btn_update_badge.offset_bottom = 104 + top_safe
+	ThemeFactory.style_tactical_btn(_btn_update_badge, "sage", 20, 999.0, 0.0, 18, 8)
+	_btn_update_badge.pressed.connect(func() -> void:
+		SynthAudio.play_tap()
+		HotUpdateModal.open(self)
+	)
+	add_child(_btn_update_badge)
+
 	# 底部版本落款（适度提升对比度）
-	var foot := ThemeFactory.make_label("五十音 — JLPT N1  ·  离线精装版", 21, ThemeFactory.INK_SECONDARY, false, HORIZONTAL_ALIGNMENT_CENTER)
-	foot.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	foot.offset_top = -100 - bot_safe
-	foot.offset_bottom = -60 - bot_safe
-	foot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(foot)
+	_foot_lb = ThemeFactory.make_label("五十音 — JLPT N1  ·  离线精装版  ·  %s" % HotUpdateManager.get_version_display(), 21, ThemeFactory.INK_SECONDARY, false, HORIZONTAL_ALIGNMENT_CENTER)
+	_foot_lb.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	_foot_lb.offset_top = -100 - bot_safe
+	_foot_lb.offset_bottom = -60 - bot_safe
+	_foot_lb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_foot_lb)
 
 	ThemeFactory.make_paper_grain_overlay(self, 0.026)
+
+	# 启动健康确认（3s 后清除 pending_boot.flag，防止崩溃回滚误触发）
+	if DisplayServer.get_name() != "headless":
+		HotUpdateManager.schedule_boot_healthy_mark(3.0)
+	if not HotUpdateManager.check_finished.is_connected(_on_hotupdate_check_finished):
+		HotUpdateManager.check_finished.connect(_on_hotupdate_check_finished)
+	if not HotUpdateManager.state_changed.is_connected(_refresh_hotupdate_ui):
+		HotUpdateManager.state_changed.connect(_refresh_hotupdate_ui)
+	_refresh_hotupdate_ui()
+
+	# 静默检查更新（非 headless 且无阻塞）
+	if DisplayServer.get_name() != "headless":
+		var check_timer := get_tree().create_timer(0.6)
+		check_timer.timeout.connect(func() -> void:
+			if is_inside_tree():
+				HotUpdateManager.check_for_updates(true)
+		)
+
+
+func _exit_tree() -> void:
+	if HotUpdateManager.check_finished.is_connected(_on_hotupdate_check_finished):
+		HotUpdateManager.check_finished.disconnect(_on_hotupdate_check_finished)
+	if HotUpdateManager.state_changed.is_connected(_refresh_hotupdate_ui):
+		HotUpdateManager.state_changed.disconnect(_refresh_hotupdate_ui)
+
+
+func _on_hotupdate_check_finished(res: Dictionary) -> void:
+	_refresh_hotupdate_ui()
+	if bool(res.get("ok", false)):
+		var info: Dictionary = res.get("update_info", {})
+		if bool(info.get("force", false)) and str(info.get("status", "")) == "apk_update":
+			HotUpdateModal.open(self, "available")
+
+
+func _refresh_hotupdate_ui() -> void:
+	if _foot_lb != null:
+		_foot_lb.text = "五十音 — JLPT N1  ·  离线精装版  ·  %s" % HotUpdateManager.get_version_display()
+	if _btn_update_badge == null:
+		return
+	if HotUpdateManager.pending_reload_patch:
+		_btn_update_badge.text = "● 补丁待生效"
+		ThemeFactory.style_tactical_btn(_btn_update_badge, "sage", 20, 999.0, 0.0, 18, 8)
+		_btn_update_badge.visible = true
+	elif HotUpdateManager.has_update_available():
+		var tv: String = str(HotUpdateManager.last_update_info.get("target_version", "新版"))
+		_btn_update_badge.text = "● 可更新 %s" % tv
+		ThemeFactory.style_tactical_btn(_btn_update_badge, "primary", 20, 999.0, 0.0, 18, 8)
+		_btn_update_badge.visible = true
+	elif HotUpdateManager.get_rollback_notice() != "":
+		_btn_update_badge.text = "● 已自动回滚"
+		ThemeFactory.style_tactical_btn(_btn_update_badge, "amber", 20, 999.0, 0.0, 18, 8)
+		_btn_update_badge.visible = true
+	else:
+		_btn_update_badge.visible = false
+
+
+func show_update_badge_for_preview(label_txt: String) -> void:
+	if _btn_update_badge != null:
+		_btn_update_badge.text = label_txt
+		ThemeFactory.style_tactical_btn(_btn_update_badge, "primary", 20, 999.0, 0.0, 18, 8)
+		_btn_update_badge.visible = true
 
 
 func _process(delta: float) -> void:

@@ -1655,13 +1655,13 @@ func cast_ultimate(enemy_hp: int, enemy_max_hp: int, enemy_shield: int) -> Dicti
 			res["hits"] = hits
 			res["damage"] = total_d
 			res["shield_break"] = mini(enemy_shield, 2)
-			res["summary"] = "5 连落雷真伤 -%d · 强破 %d 层护盾!" % [total_d, int(res["shield_break"])]
+			res["summary"] = "5 连落雷真伤 -%d · 强破 %d 层护盾！" % [total_d, int(res["shield_break"])]
 			max_single_hit = maxi(max_single_hit, total_d)
 			endless_max_hit = maxi(endless_max_hit, total_d)
 		"frost":
 			ult_frost_freeze_remaining = 2
 			res["freeze_questions"] = 2
-			res["summary"] = "冻结未来 2 题计时（FROZEN · 必触发一闪!）"
+			res["summary"] = "冻结未来 2 题计时（FROZEN · 必触发一闪！）"
 		"revenge":
 			var healed_v: int = heal_hero(maxf(16.0, float(hero_max_hp) * 0.20))
 			add_hero_shield(1)
@@ -1669,7 +1669,7 @@ func cast_ultimate(enemy_hp: int, enemy_max_hp: int, enemy_shield: int) -> Dicti
 			ult_revenge_nemesis_execute = true
 			res["healed"] = healed_v
 			res["shield_gained"] = 1
-			res["summary"] = "回复 +%d HP · +1 护盾 · 下一击 ×2.0!" % healed_v
+			res["summary"] = "回复 +%d HP · +1 护盾 · 下一击 ×2.0！" % healed_v
 		"sakura":
 			var cut_dmg: int = maxi(35, int(round(float(maxi(enemy_hp, enemy_max_hp)) * 0.28)))
 			if enemy_hp > 0:
@@ -1678,7 +1678,7 @@ func cast_ultimate(enemy_hp: int, enemy_max_hp: int, enemy_shield: int) -> Dicti
 			max_combo = maxi(max_combo, combo)
 			res["damage"] = cut_dmg
 			res["combo_gained"] = 5
-			res["summary"] = "樱花风暴削血 -%d · 直接 +5 连击!" % cut_dmg
+			res["summary"] = "樱花风暴削血 -%d · 直接 +5 连击！" % cut_dmg
 			max_single_hit = maxi(max_single_hit, cut_dmg)
 			endless_max_hit = maxi(endless_max_hit, cut_dmg)
 	return res
@@ -2205,6 +2205,12 @@ func record_question_outcome(item_id: String, correct: bool, is_flash: bool, err
 		else:
 			var tower: Dictionary = get_current_tower()
 			var dmg_base: int = (ENDLESS_BASE_ATK + int(floor(float(current_floor) * 3.4))) if run_mode == "endless" else int(tower.get("atk_dmg", 16))
+			# N5 lesson runs need a gentle on-ramp for first-time players.  The
+			# 9-question normal wave is intentionally long, so early mistakes use
+			# a 0.50 / 0.70 curve before reaching the regular tower damage.
+			if run_mode == "unit" and str(tower.get("level", "")) == "N5" and current_node_type == "normal":
+				var novice_scale: float = 0.50 if current_floor <= 2 else (0.70 if current_floor <= 4 else 1.0)
+				dmg_base = maxi(6, int(round(float(dmg_base) * novice_scale)))
 			if current_node_type == "boss":
 				dmg_base += 16
 			elif current_node_type == "elite":

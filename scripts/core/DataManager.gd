@@ -60,6 +60,12 @@ func load_all() -> void:
 		if arr is Array:
 			for it in arr:
 				if it is Dictionary:
+					# Keep player-facing grammar copy consistent even when legacy data
+					# contains half-width punctuation or a lone separator.
+					it["meaning"] = str(it.get("meaning", "")).replace("?", "？").replace("!", "！").replace(":", "：")
+					it["example_zh"] = str(it.get("example_zh", "")).replace("?", "？").replace("!", "！").replace(":", "：")
+					if str(it.get("connection", "")).strip_edges() == "—":
+						it["connection"] = ""
 					typed.append(it)
 					all_grammar.append(it)
 					var gid: String = str(it.get("id", ""))

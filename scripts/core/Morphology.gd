@@ -295,7 +295,7 @@ static func generate_forge_puzzle(lexeme: Dictionary, form: String) -> Dictionar
 		stem_pool.append([ps + "来(く)", "「く」读音用于辞书形与ば形（くれば）。"])
 	elif grp == "suru" or grp == "suru_compound":
 		var bs: String = s.substr(0, maxi(0, s.length() - 2))
-		stem_pool.append([bs + "し", "サ变动词「し」用于 ます/て/た/ない/よう；接 ざるを得ない 必须用「せ」!"])
+		stem_pool.append([bs + "し", "サ变动词「し」用于 ます/て/た/ない/よう；接 ざるを得ない 必须用「せ」！"])
 		stem_pool.append([bs + "さ", "「さ」用于被动(される)与使役(させる)。"])
 		stem_pool.append([bs + "す", "「す」用于ば形(すれば)。"])
 		stem_pool.append([bs + "せ", "古语未然形「せ」专用于「せざるを得ない」等 N1 书面表达。"])

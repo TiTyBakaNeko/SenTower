@@ -258,8 +258,8 @@ const GEAR_POOL: Array[Dictionary] = [
 
 const DAILY_QUEST_TEMPLATES: Array[Dictionary] = [
 	{"id": "dq_flawless", "title": "无伤斩妖", "desc": "单次副本无失误通关（3★评价）", "target": 1, "reward_coins": 120, "reward_xp": 90, "metric": "flawless_clears"},
-	{"id": "dq_bounty", "title": "悬赏猎手", "desc": "今日累计答对 5 题巩固 FSRS 记忆", "target": 5, "reward_coins": 100, "reward_xp": 75, "metric": "correct_today"},
-	{"id": "dq_combo", "title": "锋芒连击", "desc": "在战斗中达成 6 连击（COMBO ×6）", "target": 6, "reward_coins": 150, "reward_xp": 110, "metric": "max_combo_today"},
+	{"id": "dq_bounty", "title": "悬赏猎手", "desc": "今日累计答对 5 题，巩固遗忘曲线记忆", "target": 5, "reward_coins": 100, "reward_xp": 75, "metric": "correct_today"},
+	{"id": "dq_combo", "title": "锋芒连击", "desc": "在战斗中达成 6 连击", "target": 6, "reward_coins": 150, "reward_xp": 110, "metric": "max_combo_today"},
 ]
 
 

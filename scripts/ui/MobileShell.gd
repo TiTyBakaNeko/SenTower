@@ -206,8 +206,8 @@ static func open_settings_modal(parent: Control) -> void:
 	card.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	card.offset_left = -440
 	card.offset_right = 440
-	card.offset_top = -340
-	card.offset_bottom = 340
+	card.offset_top = -370
+	card.offset_bottom = 370
 	root.add_child(card)
 
 	var v := VBoxContainer.new()
@@ -297,6 +297,42 @@ static func open_settings_modal(parent: Control) -> void:
 		)
 		furi_h.add_child(fb)
 	v.add_child(furi_h)
+
+	# 版本与热更新区块
+	var upd_card := PanelContainer.new()
+	upd_card.add_theme_stylebox_override("panel", ThemeFactory.make_paper_card_style(ThemeFactory.PAPER_IVORY, ThemeFactory.CARD_BORDER_SOFT, 16, 20, 14, 1, 0, 0.0))
+	var upd_h := HBoxContainer.new()
+	upd_h.add_theme_constant_override("separation", 14)
+	upd_h.alignment = BoxContainer.ALIGNMENT_CENTER
+	var upd_v := VBoxContainer.new()
+	upd_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	upd_v.add_theme_constant_override("separation", 4)
+	upd_v.add_child(ThemeFactory.make_label("版本与更新  ·  %s" % HotUpdateManager.get_version_display(), 21, ThemeFactory.INK_PRIMARY, true))
+	var upd_sub_txt: String = "已是最新版本"
+	if HotUpdateManager.pending_reload_patch:
+		upd_sub_txt = "新补丁已校验，点击生效"
+	elif HotUpdateManager.has_update_available():
+		upd_sub_txt = "发现新版本：%s" % str(HotUpdateManager.last_update_info.get("target_version", ""))
+	elif HotUpdateManager.get_rollback_notice() != "":
+		upd_sub_txt = "检测到上次补丁异常，已自动回滚"
+	elif not HotUpdateManager.last_check_result.is_empty() and not bool(HotUpdateManager.last_check_result.get("ok", false)):
+		upd_sub_txt = "离线模式，暂未连接更新源"
+	upd_v.add_child(ThemeFactory.make_label(upd_sub_txt, 17, ThemeFactory.INK_SECONDARY, false))
+	upd_h.add_child(upd_v)
+
+	var upd_btn := Button.new()
+	upd_btn.custom_minimum_size = Vector2(180, 60)
+	upd_btn.text = "查看更新" if (HotUpdateManager.has_update_available() or HotUpdateManager.pending_reload_patch) else "检查更新"
+	ThemeFactory.style_tactical_btn(upd_btn, "sage" if HotUpdateManager.pending_reload_patch else ("primary" if HotUpdateManager.has_update_available() else "secondary"), 20, 18.0, 0.0, 12, 6)
+	upd_btn.pressed.connect(func() -> void:
+		SynthAudio.play_tap()
+		var modal := HotUpdateModal.open(parent, "checking" if (not HotUpdateManager.has_update_available() and not HotUpdateManager.pending_reload_patch) else "")
+		if modal != null and not HotUpdateManager.has_update_available() and not HotUpdateManager.pending_reload_patch:
+			HotUpdateManager.check_for_updates(false)
+	)
+	upd_h.add_child(upd_btn)
+	upd_card.add_child(upd_h)
+	v.add_child(upd_card)
 
 	var done_b := Button.new()
 	done_b.text = "完成"

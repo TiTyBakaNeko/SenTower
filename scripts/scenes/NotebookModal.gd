@@ -11,6 +11,8 @@ var _content_box: VBoxContainer = null
 var _tab_buttons: Array[Button] = []
 var _level_buttons: Array[Button] = []
 var _level_row_wrap: HBoxContainer = null
+var _search_row: HBoxContainer = null
+var _mode_row: HBoxContainer = null
 var _search_text: String = ""
 var _level_filter: String = "ALL"
 var _codex_mode: String = "vocab"
@@ -98,7 +100,8 @@ func _on_safe_area_changed() -> void:
 	_refresh_mastery_filter_row()
 
 	# LAYER 2: 搜索框 + 全部 / 生词 / 宿敌（收敛为深靛墨主选 + 素白未选）
-	var search_row := HBoxContainer.new()
+	_search_row = HBoxContainer.new()
+	var search_row: HBoxContainer = _search_row
 	search_row.add_theme_constant_override("separation", 10)
 	root_v.add_child(search_row)
 
@@ -135,7 +138,8 @@ func _on_safe_area_changed() -> void:
 		_tab_buttons.append(qb)
 
 	# LAYER 3: 轻量下划线「词汇 / 语法」切换 + 收敛式「假名」开关
-	var mode_row := HBoxContainer.new()
+	_mode_row = HBoxContainer.new()
+	var mode_row: HBoxContainer = _mode_row
 	mode_row.add_theme_constant_override("separation", 26)
 	root_v.add_child(mode_row)
 
@@ -222,6 +226,13 @@ func _on_safe_area_changed() -> void:
 
 
 func _refresh_header_states() -> void:
+	var filters_visible: bool = _tab_idx != 3
+	if _level_row_wrap != null:
+		_level_row_wrap.visible = filters_visible
+	if _search_row != null:
+		_search_row.visible = filters_visible
+	if _mode_row != null:
+		_mode_row.visible = filters_visible
 	var quick_active: Array[int] = [2, 0, 1]
 	for i in range(_tab_buttons.size()):
 		var is_on: bool = (_tab_idx == quick_active[i])
@@ -257,6 +268,7 @@ func _refresh_header_states() -> void:
 		_grammar_btn.add_theme_color_override("font_hover_color", ThemeFactory.INK_PRIMARY)
 		_grammar_line.color = ThemeFactory.INK_PRIMARY if g_on else Color(0, 0, 0, 0)
 	if _furi_btn != null:
+		_furi_btn.visible = _codex_mode == "vocab"
 		var f_on: bool = SaveManager.is_furigana_on()
 		_furi_btn.text = "注音：开" if f_on else "注音：关"
 		var fsb := ThemeFactory.make_paper_card_style(
@@ -270,6 +282,8 @@ func _refresh_header_states() -> void:
 		_furi_btn.add_theme_font_override("font", ThemeFactory.get_font(false))
 		_furi_btn.add_theme_font_size_override("font_size", 18)
 		_furi_btn.add_theme_color_override("font_color", ThemeFactory.INK_PRIMARY if f_on else ThemeFactory.INK_SECONDARY)
+		_furi_btn.add_theme_color_override("font_hover_color", ThemeFactory.INK_PRIMARY if f_on else ThemeFactory.INK_SECONDARY)
+		_furi_btn.add_theme_color_override("font_pressed_color", ThemeFactory.INK_PRIMARY if f_on else ThemeFactory.INK_SECONDARY)
 
 
 func select_tab(idx: int) -> void:
@@ -549,7 +563,7 @@ func _build_nemesis_tab() -> void:
 			continue
 		var surf_txt: String = str(e.get("surface", ""))
 		var read_txt: String = str(e.get("reading", ""))
-		var title_s: String = ("[%s] %s" % [str(e["level"]), surf_txt]) if (read_txt == "" or read_txt == surf_txt) else ("[%s] %s  %s" % [str(e["level"]), surf_txt, read_txt])
+		var title_s: String = ("%s %s" % [str(e["level"]), surf_txt]) if (not SaveManager.is_furigana_on() or read_txt == "" or read_txt == surf_txt) else ("%s %s  %s" % [str(e["level"]), surf_txt, read_txt])
 		var card := ThemeFactory.make_paper_card(22, 16, 22, ThemeFactory.CARD_WHITE, ThemeFactory.CARD_BORDER, 6)
 		var h := HBoxContainer.new()
 		h.add_theme_constant_override("separation", 12)
@@ -683,11 +697,17 @@ func _build_codex_tab() -> void:
 			var v := VBoxContainer.new()
 			v.add_theme_constant_override("separation", 6)
 			card.add_child(v)
-			v.add_child(ThemeFactory.make_label("[%s] %s  ·  %s" % [str(it.get("level", "")), str(it.get("pattern", "")), str(it.get("connection", ""))], 22, ThemeFactory.DUSK_BLUE, true))
+			var gp: String = str(it.get("pattern", ""))
+			var gc: String = str(it.get("connection", "")).strip_edges()
+			var g_head: String = "%s %s" % [str(it.get("level", "")), gp]
+			if gc != "" and gc != "—":
+				g_head += "  ·  " + gc
+			v.add_child(ThemeFactory.make_label(g_head, 22, ThemeFactory.DUSK_BLUE, true))
 			v.add_child(ThemeFactory.make_label(str(it.get("meaning", "")), 20, ThemeFactory.INK_PRIMARY, true))
 			var ex_box := PanelContainer.new()
 			ex_box.add_theme_stylebox_override("panel", ThemeFactory.make_paper_card_style(Color("#F3EDE2"), Color(0, 0, 0, 0), 16, 16, 10, 0, 0, 0.0))
-			var ex_lb := ThemeFactory.make_label("%s\n%s" % [str(it.get("example_jp", "")), str(it.get("example_zh", ""))], 18, ThemeFactory.INK_SECONDARY)
+			var ex_zh: String = str(it.get("example_zh", "")).replace("?", "？")
+			var ex_lb := ThemeFactory.make_label("%s\n%s" % [str(it.get("example_jp", "")), ex_zh], 18, ThemeFactory.INK_SECONDARY)
 			ex_lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			ex_box.add_child(ex_lb)
 			v.add_child(ex_box)
@@ -756,5 +776,5 @@ func _build_stats_and_save_tab() -> void:
 	io_h.add_child(imp_b)
 	_content_box.add_child(io_h)
 
-	_io_status = ThemeFactory.make_label("存档路径：user://save.json", 18, ThemeFactory.SAGE, true, HORIZONTAL_ALIGNMENT_CENTER)
+	_io_status = ThemeFactory.make_label("存档已保存在本机", 18, ThemeFactory.SAGE, true, HORIZONTAL_ALIGNMENT_CENTER)
 	_content_box.add_child(_io_status)

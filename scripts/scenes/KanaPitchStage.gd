@@ -524,7 +524,7 @@ func _show_victory() -> void:
 	_done_panel.add_child(vb)
 	vb.add_child(ThemeFactory.make_label("共振完成 · 通关达成！", 44, ThemeFactory.VERMILION, true, HORIZONTAL_ALIGNMENT_CENTER))
 	vb.add_child(ThemeFactory.make_label("正确率 %d / %d  ·  获得 %d★" % [_correct_count, _questions.size(), stars], 32, ThemeFactory.INK, true, HORIZONTAL_ALIGNMENT_CENTER))
-	vb.add_child(ThemeFactory.make_label("奖励：+40 金币  +60 XP  已写入 FSRS 复习队列", 24, ThemeFactory.INK_SOFT, false, HORIZONTAL_ALIGNMENT_CENTER))
+	vb.add_child(ThemeFactory.make_label("奖励：+40 金币  +60 经验  已加入复习队列", 24, ThemeFactory.INK_SOFT, false, HORIZONTAL_ALIGNMENT_CENTER))
 
 	var back_b := Button.new()
 	back_b.text = "返回世界地图"

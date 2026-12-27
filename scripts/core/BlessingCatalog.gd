@@ -491,11 +491,11 @@ static func get_catalog_effect_keys() -> Array[String]:
 	return out
 
 const TALENTS: Array[Dictionary] = [
-	{"id": "vitality", "name": "苍岚体魄", "icon_path": "res://assets/icons/gear_indigo_armor.png", "max_lv": 5, "per_lv": 8.0, "base_cost": 55, "step_cost": 45, "unit": "HP", "desc": "每级肉鸽初始最大生命 +8"},
+	{"id": "vitality", "name": "苍岚体魄", "icon_path": "res://assets/icons/gear_indigo_armor.png", "max_lv": 5, "per_lv": 8.0, "base_cost": 55, "step_cost": 45, "unit": "HP", "desc": "每级爬塔初始最大生命 +8"},
 	{"id": "hourglass", "name": "晶盾凝时", "icon_path": "res://assets/icons/icon_shield_crystal.png", "max_lv": 5, "per_lv": 0.16, "base_cost": 65, "step_cost": 55, "unit": "s", "desc": "每级基础答题倒计时 +0.16 秒"},
-	{"id": "sharpness", "name": "锻刃心法", "icon_path": "res://assets/icons/gear_sakura_katana.png", "max_lv": 5, "per_lv": 3.0, "base_cost": 60, "step_cost": 50, "unit": "ATK", "desc": "每级肉鸽初始攻击力 +3"},
+	{"id": "sharpness", "name": "锻刃心法", "icon_path": "res://assets/icons/gear_sakura_katana.png", "max_lv": 5, "per_lv": 3.0, "base_cost": 60, "step_cost": 50, "unit": "ATK", "desc": "每级爬塔初始攻击力 +3"},
 	{"id": "reroll_luck", "name": "宝匣灵签", "icon_path": "res://assets/icons/icon_treasure_chest.png", "max_lv": 3, "per_lv": 1.0, "base_cost": 70, "step_cost": 65, "unit": "次", "desc": "每级开局免费刷新祝福 +1 次"},
-	{"id": "start_shield", "name": "御守羽衣", "icon_path": "res://assets/icons/gear_shogun_mantle.png", "max_lv": 3, "per_lv": 1.0, "base_cost": 80, "step_cost": 75, "unit": "盾", "desc": "每级首战开局初始护盾 +1（零空级）"},
+	{"id": "start_shield", "name": "御守羽衣", "icon_path": "res://assets/icons/gear_shogun_mantle.png", "max_lv": 3, "per_lv": 1.0, "base_cost": 80, "step_cost": 75, "unit": "盾", "desc": "每级首战开局初始护盾 +1"},
 	{"id": "shard_boost", "name": "言灵勾玉", "icon_path": "res://assets/v35/icon_shard.png", "max_lv": 5, "per_lv": 0.15, "base_cost": 60, "step_cost": 55, "unit": "%", "desc": "每级结算言灵碎片获取 +15%"},
 ]
 

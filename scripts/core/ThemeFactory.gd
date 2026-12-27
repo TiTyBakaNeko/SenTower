@@ -756,6 +756,24 @@ static func make_hero_avatar(px_size: int = 72) -> Control:
 		c.draw_colored_polygon(hat, CARD_WHITE)
 		c.draw_polyline(PackedVector2Array([hat[0], hat[1], hat[2], hat[0]]), INK_PRIMARY, 2.2, true)
 		c.draw_circle(mid + Vector2(0, r * 0.07), r * 0.13, INK_PRIMARY)
+		# Give each selected class a stable silhouette cue in the profile badge.
+		# The old badge only changed cloak color, which made class switches look
+		# like the same avatar.
+		match cid:
+			"frost":
+				c.draw_arc(mid + Vector2(0, -r * 0.02), r * 0.48, PI * 1.05, PI * 1.95, 20, Color("#B9D8D4"), 3.0, true)
+				c.draw_line(mid + Vector2(-r * 0.30, r * 0.18), mid + Vector2(r * 0.30, r * 0.18), Color("#B9D8D4"), 3.0, true)
+			"revenge":
+				c.draw_colored_polygon(PackedVector2Array([
+					mid + Vector2(-r * 0.48, -r * 0.10), mid + Vector2(-r * 0.26, -r * 0.42),
+					mid + Vector2(0, -r * 0.22), mid + Vector2(r * 0.26, -r * 0.42),
+					mid + Vector2(r * 0.48, -r * 0.10), mid + Vector2(r * 0.34, r * 0.04),
+					mid + Vector2(-r * 0.34, r * 0.04),
+				]), CORAL)
+			"sakura":
+				c.draw_circle(mid + Vector2(-r * 0.38, -r * 0.18), r * 0.13, Color("#F0A8B0"))
+				c.draw_circle(mid + Vector2(r * 0.38, -r * 0.18), r * 0.13, Color("#F0A8B0"))
+				c.draw_line(mid + Vector2(-r * 0.28, -r * 0.34), mid + Vector2(r * 0.28, -r * 0.34), Color("#C98288"), 3.0, true)
 	)
 	return c
 

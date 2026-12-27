@@ -262,6 +262,9 @@ func _refresh_tab_styles() -> void:
 			b.add_theme_stylebox_override("focus", sb)
 			b.add_theme_font_override("font", ThemeFactory.get_font(true))
 			b.add_theme_color_override("font_color", ThemeFactory.INK_PRIMARY)
+			b.add_theme_color_override("font_hover_color", ThemeFactory.INK_PRIMARY)
+			b.add_theme_color_override("font_pressed_color", ThemeFactory.INK_PRIMARY)
+			b.add_theme_color_override("font_focus_color", ThemeFactory.INK_PRIMARY)
 		else:
 			var emp := StyleBoxEmpty.new()
 			b.add_theme_stylebox_override("normal", emp)
@@ -270,6 +273,9 @@ func _refresh_tab_styles() -> void:
 			b.add_theme_stylebox_override("focus", emp)
 			b.add_theme_font_override("font", ThemeFactory.get_font(false))
 			b.add_theme_color_override("font_color", ThemeFactory.INK_SECONDARY)
+			b.add_theme_color_override("font_hover_color", ThemeFactory.INK_PRIMARY)
+			b.add_theme_color_override("font_pressed_color", ThemeFactory.INK_PRIMARY)
+			b.add_theme_color_override("font_focus_color", ThemeFactory.INK_PRIMARY)
 		b.add_theme_font_size_override("font_size", 23)
 
 
@@ -393,9 +399,9 @@ func _render_grammar_list() -> void:
 			continue
 		var pat: String = str(g.get("pattern", ""))
 		var conn: String = str(g.get("connection", ""))
-		var meaning: String = str(g.get("meaning", ""))
+		var meaning: String = str(g.get("meaning", "")).replace("?", "？").replace("!", "！").replace(":", "：")
 		var ex_jp: String = str(g.get("example_jp", ""))
-		var ex_zh: String = str(g.get("example_zh", ""))
+		var ex_zh: String = str(g.get("example_zh", "")).replace("?", "？").replace("!", "！").replace(":", "：")
 
 		var card := ThemeFactory.make_paper_card(26, 22, 26, ThemeFactory.CARD_WHITE, ThemeFactory.CARD_BORDER, 10)
 		_content_box.add_child(card)

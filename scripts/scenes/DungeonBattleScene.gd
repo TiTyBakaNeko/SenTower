@@ -59,6 +59,7 @@ var _voice_btn: Button = null
 var _bgm_btn: Button = null
 var _pause_bgm_btn: Button = null
 var _pulse_wave_ctrl: Control = null
+var _pulse_wave_draw_callable: Callable = Callable()
 var _audio_status_lb: Label = null
 var _memory_card: Control = null
 var _memory_timer: float = 0.0
@@ -279,6 +280,10 @@ func _build_stage() -> void:
 
 	_stage_clip = Control.new()
 	_stage_clip.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	# Keep the paper stage inside the viewport so the source art's cool edge
+	# pixel cannot become a visible seam at fractional mobile scales.
+	_stage_clip.offset_left = 8.0
+	_stage_clip.offset_right = -8.0
 	_stage_clip.offset_top = 0
 	_stage_clip.offset_bottom = STAGE_H + 16
 	_stage_clip.clip_contents = true
@@ -290,21 +295,21 @@ func _build_stage() -> void:
 
 	_bg_a = TextureRect.new()
 	_bg_a.texture = bg_tex
-	_bg_a.position = Vector2(-6, -4)
-	_bg_a.size = Vector2(1092, STAGE_H + 8)
+	_bg_a.position = Vector2.ZERO
+	_bg_a.size = Vector2(1080, STAGE_H)
 	_bg_a.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_bg_a.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_bg_a.stretch_mode = TextureRect.STRETCH_SCALE
 	_bg_a.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_stage_pivot.add_child(_bg_a)
 
 	_bg_b = TextureRect.new()
 	_bg_b.texture = bg_tex
-	_bg_b.position = Vector2(1080, -4)
-	_bg_b.size = Vector2(1092, STAGE_H + 8)
+	_bg_b.position = Vector2.ZERO
+	_bg_b.size = Vector2.ONE
 	_bg_b.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_bg_b.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_bg_b.stretch_mode = TextureRect.STRETCH_SCALE
 	_bg_b.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	_bg_b.flip_h = true
+	_bg_b.visible = false
 	_stage_pivot.add_child(_bg_b)
 
 	# Boss 二阶段极克制浅珊瑚雾气着色
@@ -355,6 +360,16 @@ func _build_stage() -> void:
 	edge_seal_l.z_index = 19
 	edge_seal_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_stage_clip.add_child(edge_seal_l)
+	# The source background has a one-pixel cyan edge. These paper masks sit
+	# inside the crop and remove it at both sides without touching the playfield.
+	for edge_x in [0.0, 1048.0]:
+		var edge_mask := ColorRect.new()
+		edge_mask.color = ThemeFactory.PAPER_IVORY
+		edge_mask.position = Vector2(edge_x, 0)
+		edge_mask.size = Vector2(16, STAGE_H)
+		edge_mask.z_index = 40
+		edge_mask.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_stage_clip.add_child(edge_mask)
 
 	# 极柔和椭圆落地影
 	_hero_shadow = _make_ground_shadow(Vector2(HERO_HOME_X - 8.0, GROUND_Y + 2.0), 148, 24)
@@ -565,13 +580,13 @@ func _build_stage() -> void:
 	# Single High-Impact Boss Phase-2 Domain Cut-in Banner (NO duplicate top-right DOMAIN chip!)
 	var top_safe_d: float = float(MobileShell.get_safe_insets()["top"])
 	_phase2_banner = ThemeFactory.make_chamfer_panel(26, 14, {
-		"bg": Color(0.11, 0.025, 0.055, 0.94),
-		"border": ThemeFactory.TAC_GOLD,
+		"bg": ThemeFactory.CARD_WHITE,
+		"border": ThemeFactory.CORAL,
 		"border_w": 2.4,
 		"chamfer": 22.0,
 		"accent_bar": 6.0,
-		"accent_color": ThemeFactory.TAC_CRIMSON,
-		"shimmer": 0.9,
+		"accent_color": ThemeFactory.CORAL,
+		"shimmer": 0.0,
 	})
 	_phase2_banner.position = Vector2(64, 166 + top_safe_d)
 	_phase2_banner.size = Vector2(952, 114)
@@ -771,12 +786,14 @@ func _build_stage_hud() -> void:
 	e_top.add_theme_constant_override("separation", 8)
 	_stage_clip.add_child(e_top)
 	_enemy_tag_lb = ThemeFactory.make_label("", 16, ThemeFactory.CORAL, true)
+	_enemy_tag_lb.custom_minimum_size = Vector2(82, 0)
 	e_top.add_child(_enemy_tag_lb)
 	_enemy_name_lb = ThemeFactory.make_label("狐面守塔人", 21, ThemeFactory.INK_SECONDARY, false)
 	_enemy_name_lb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_enemy_name_lb.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	e_top.add_child(_enemy_name_lb)
 	_enemy_hp_lb = ThemeFactory.make_label("140 / 140", 21, ThemeFactory.INK_PRIMARY, true, HORIZONTAL_ALIGNMENT_RIGHT)
+	_enemy_hp_lb.custom_minimum_size = Vector2(116, 0)
 	e_top.add_child(_enemy_hp_lb)
 
 	var enemy_hp_layer := Control.new()
@@ -1146,6 +1163,10 @@ func _next_question(force_type: String = "") -> void:
 
 	if _frost_overlay != null:
 		_frost_overlay.visible = RoguelikeRun.is_frost_frozen()
+	# A feedback strip belongs to the previous answer. Clear it before the next
+	# question so an old explanation can never masquerade as this question's hint.
+	if _feedback_bar != null:
+		_feedback_bar.visible = false
 	_enemy_tag_lb.text = "▲宿敌" if bool(_cur_q.get("is_nemesis", false)) else ""
 	_render_question_deck()
 	_refresh_ult_synergy_strip()
@@ -1164,12 +1185,12 @@ func _short_mode_label(q_type: String) -> String:
 
 
 func _render_question_deck() -> void:
+	_disconnect_pulse_wave()
 	for c in _deck_v.get_children():
 		c.queue_free()
 	_choice_btns.clear()
 	_chunk_btns.clear()
 	_chunk_slots_h = null
-	_pulse_wave_ctrl = null
 	_audio_status_lb = null
 
 	var q_type: String = str(_cur_q.get("type", "vocab_jp2zh"))
@@ -1284,7 +1305,8 @@ func _render_question_deck() -> void:
 		_pulse_wave_ctrl = Control.new()
 		_pulse_wave_ctrl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		_pulse_wave_ctrl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_pulse_wave_ctrl.draw.connect(_draw_audio_blind_wave)
+		_pulse_wave_draw_callable = Callable(self, "_draw_audio_blind_wave").bind(_pulse_wave_ctrl)
+		_pulse_wave_ctrl.draw.connect(_pulse_wave_draw_callable)
 		wave_btn.add_child(_pulse_wave_ctrl)
 		body_v.add_child(wave_btn)
 
@@ -1356,14 +1378,25 @@ func _refresh_bgm_btn() -> void:
 		_bgm_btn.text = "♪"
 		ThemeFactory.style_tactical_btn(_bgm_btn, "secondary" if on else "disabled", 21, 8.0, 0.0, 2, 2)
 	if _pause_bgm_btn != null:
-		_pause_bgm_btn.text = "♪ 音乐:开" if on else "♪ 音乐:关"
-		ThemeFactory.style_tactical_btn(_pause_bgm_btn, "primary" if on else "disabled", 20, 10.0, 0.0, 8, 6)
+		_pause_bgm_btn.text = "音乐：开" if on else "音乐：关"
+		ThemeFactory.style_tactical_btn(_pause_bgm_btn, "sage" if on else "secondary", 20, 10.0, 0.0, 8, 6)
 
 
-func _draw_audio_blind_wave() -> void:
+func _disconnect_pulse_wave() -> void:
 	if _pulse_wave_ctrl == null:
+		_pulse_wave_draw_callable = Callable()
 		return
-	var sz: Vector2 = _pulse_wave_ctrl.size
+	if _pulse_wave_draw_callable.is_valid() and _pulse_wave_ctrl.draw.is_connected(_pulse_wave_draw_callable):
+		_pulse_wave_ctrl.draw.disconnect(_pulse_wave_draw_callable)
+	_pulse_wave_ctrl.queue_free()
+	_pulse_wave_ctrl = null
+	_pulse_wave_draw_callable = Callable()
+
+
+func _draw_audio_blind_wave(ctrl: Control) -> void:
+	if ctrl == null or not is_instance_valid(ctrl):
+		return
+	var sz: Vector2 = ctrl.size
 	var cx: float = sz.x * 0.5
 	var cy: float = sz.y * 0.5
 	var speaking: bool = VoicePlayer.is_playing()
@@ -1374,9 +1407,9 @@ func _draw_audio_blind_wave() -> void:
 		var bh: float = 12.0 + amp * 82.0 * env
 		var bx: float = cx + float(i) * 20.0 - 5.0
 		var col: Color = ThemeFactory.TAC_CYAN if absf(float(i)) <= 4 else Color(0.0, 0.68, 0.90, 0.72)
-		_pulse_wave_ctrl.draw_rect(Rect2(bx, cy - bh * 0.5, 10.0, bh), col, true)
-		_pulse_wave_ctrl.draw_rect(Rect2(bx, cy - bh * 0.5, 10.0, 3.0), Color("#FFFFFF"), true)
-	_pulse_wave_ctrl.draw_line(Vector2(20, cy), Vector2(sz.x - 20, cy), Color(0.525, 0.718, 0.788, 0.28), 1.5)
+		ctrl.draw_rect(Rect2(bx, cy - bh * 0.5, 10.0, bh), col, true)
+		ctrl.draw_rect(Rect2(bx, cy - bh * 0.5, 10.0, 3.0), Color("#FFFFFF"), true)
+	ctrl.draw_line(Vector2(20, cy), Vector2(sz.x - 20, cy), Color(0.525, 0.718, 0.788, 0.28), 1.5)
 
 
 func _build_choice_grid() -> void:
@@ -1696,7 +1729,7 @@ func _resolve_wrong_or_timeout(is_timeout: bool) -> void:
 func _handle_wave_cleared(is_flash_kill: bool) -> void:
 	var was_ambush: bool = RoguelikeRun.event_ambush_pending or RoguelikeRun.event_ambush_active
 	var gold_gained: int = RoguelikeRun.on_enemy_killed(is_flash_kill, was_ambush)
-	_show_feedback_text("击破！+%dG · COMBO ×%d" % [gold_gained, RoguelikeRun.combo], ThemeFactory.TAC_GOLD)
+	_show_feedback_text("击破！+%d 金币 · 连击 ×%d" % [gold_gained, RoguelikeRun.combo], ThemeFactory.TAC_GOLD)
 
 	if _wave_idx + 1 < _waves.size():
 		_start_wave(_wave_idx + 1)
@@ -1752,14 +1785,14 @@ func open_ambush_clear_modal(dropped_relic: Dictionary, gold_gained: int) -> voi
 	card.add_child(v)
 	v.add_child(ThemeFactory.make_label("伏击击破 · 宝匣开启", 34, ThemeFactory.TAC_GOLD, true, HORIZONTAL_ALIGNMENT_CENTER))
 	var r_txt: String = "获得遗物「%s」" % str(dropped_relic.get("name", "")) if not dropped_relic.is_empty() else "遗物已集齐"
-	v.add_child(ThemeFactory.make_label("精英赏金 +%dG  ·  %s" % [gold_gained, r_txt], 22, ThemeFactory.TXT_PRIMARY, true, HORIZONTAL_ALIGNMENT_CENTER))
+	v.add_child(ThemeFactory.make_label("精英赏金 +%d 金币  ·  %s" % [gold_gained, r_txt], 22, ThemeFactory.TXT_PRIMARY, true, HORIZONTAL_ALIGNMENT_CENTER))
 	if not dropped_relic.is_empty():
 		var d_lb := ThemeFactory.make_label(str(dropped_relic.get("desc", "")), 19, ThemeFactory.TXT_SECONDARY, false, HORIZONTAL_ALIGNMENT_CENTER)
 		d_lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		v.add_child(d_lb)
 
 	var ok_b := Button.new()
-	ok_b.text = "收下并返回星图"
+	ok_b.text = "收下并返回塔图"
 	ok_b.custom_minimum_size = Vector2(360, 80)
 	ok_b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	ThemeFactory.style_tactical_btn(ok_b, "primary", 24, 14.0, 0.7, 20, 10)
@@ -1799,9 +1832,9 @@ func _process(delta: float) -> void:
 		_audio_status_lb.text = "正在播报日语…" if is_sp_now else "轻触声波重听"
 		_audio_status_lb.add_theme_color_override("font_color", ThemeFactory.TAC_CYAN if is_sp_now else ThemeFactory.TXT_SECONDARY)
 
-	_bg_scroll_x = fmod(_bg_scroll_x + delta * 36.0, 1080.0)
-	_bg_a.position.x = -_bg_scroll_x
-	_bg_b.position.x = 1080.0 - _bg_scroll_x
+	# Use one continuous source image. Mirrored tile scrolling created a hard
+	# seam at the mobile tile boundary.
+	_bg_scroll_x = 0.0
 
 	_hero_sprite.position.y = (GROUND_Y - _hero_sprite.size.y * 0.94) + sin(_anim_t * 3.1) * 4.0
 
@@ -2084,13 +2117,13 @@ func _play_attack_fx(dmg: int, is_flash: bool, is_crit: bool, just_broke: bool, 
 	tw_e.tween_property(_enemy_sprite, "position:x", ex_now, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 	if is_flash:
-		_dmg_label.text = "一闪!\n-%d" % dmg
+		_dmg_label.text = "一闪！\n-%d" % dmg
 		_dmg_label.add_theme_font_size_override("font_size", 64)
 		_dmg_label.add_theme_color_override("font_color", ThemeFactory.TAC_CYAN)
 		_trigger_hitstop(0.055)
 		_add_trauma(0.78)
 	elif is_crit:
-		_dmg_label.text = "暴击! -%d" % dmg
+		_dmg_label.text = "暴击！-%d" % dmg
 		_dmg_label.add_theme_font_size_override("font_size", 66)
 		_dmg_label.add_theme_color_override("font_color", ThemeFactory.TAC_GOLD)
 		_add_trauma(0.45)
@@ -2157,7 +2190,7 @@ func _show_micro_feedback(ok: bool, is_flash: bool, tags: Array) -> void:
 			prefix += "[" + "/".join(PackedStringArray(tags)) + "] "
 		_show_feedback_text(prefix + exp_txt, ThemeFactory.TAC_EMERALD if not is_flash else ThemeFactory.TAC_CYAN)
 	else:
-		_show_feedback_text("宿敌 · " + exp_txt, ThemeFactory.TAC_CRIMSON)
+		_show_feedback_text(("宿敌 · " if bool(_cur_q.get("is_nemesis", false)) else "答错 · ") + exp_txt, ThemeFactory.TAC_CRIMSON)
 
 
 func _show_feedback_text(txt: String, col: Color) -> void:
@@ -2256,7 +2289,7 @@ func _update_hud() -> void:
 	for c in _shield_row.get_children():
 		c.queue_free()
 	if _enemy_broken:
-		_shield_row.add_child(ThemeFactory.make_label("破盾!", 18, ThemeFactory.CORAL, true))
+		_shield_row.add_child(ThemeFactory.make_label("破盾！", 18, ThemeFactory.CORAL, true))
 	else:
 		for _i in range(_enemy_shield):
 			_shield_row.add_child(LineIcon.create("shield", Vector2(26, 26), ThemeFactory.SAGE, 2.6, true))
@@ -2421,7 +2454,7 @@ func _render_blessing_draft() -> void:
 		cv.add_child(name_lb)
 
 		# Concise 2-line Core Effect
-		var desc_lb := ThemeFactory.make_label(str(b["short_desc"]), 21, Color("#D4E2F5"), false, HORIZONTAL_ALIGNMENT_CENTER)
+		var desc_lb := ThemeFactory.make_label(str(b["short_desc"]), 21, ThemeFactory.INK_SECONDARY, false, HORIZONTAL_ALIGNMENT_CENTER)
 		desc_lb.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		desc_lb.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		desc_lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -2519,12 +2552,12 @@ func open_summary_modal(cleared: bool) -> void:
 	_overlay_root.visible = true
 	var seal := ColorRect.new()
 	seal.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	seal.color = Color(0.02, 0.026, 0.048, 0.96)
+	seal.color = Color(0.965, 0.949, 0.918, 0.96)
 	_overlay_root.add_child(seal)
 	ThemeFactory.make_tactical_backdrop(_overlay_root, Color(0.843, 0.659, 0.243, 0.08) if cleared else Color(1.0, 0.20, 0.34, 0.10), Color(0.525, 0.718, 0.788, 0.06), 0.75)
 
 	var frame := ThemeFactory.make_chamfer_panel(26, 22, {
-		"bg": Color(0.045, 0.060, 0.102, 0.96),
+		"bg": ThemeFactory.CARD_WHITE,
 		"border": ThemeFactory.TAC_GOLD if cleared else ThemeFactory.TAC_CRIMSON,
 		"border_w": 2.4,
 		"chamfer": 26.0,
@@ -2548,9 +2581,9 @@ func open_summary_modal(cleared: bool) -> void:
 	if RoguelikeRun.run_mode == "unit" and cleared:
 		title_txt = "%s · 通关" % RoguelikeRun.get_active_run_label()
 	elif RoguelikeRun.run_mode == "promotion":
-		title_txt = ("%s · 晋级成功!" % RoguelikeRun.get_active_run_label()) if bool(e_res.get("passed", false)) else ("%s · 未通过" % RoguelikeRun.get_active_run_label())
+		title_txt = ("%s · 晋级成功！" % RoguelikeRun.get_active_run_label()) if bool(e_res.get("passed", false)) else ("%s · 未通过" % RoguelikeRun.get_active_run_label())
 	elif RoguelikeRun.run_mode == "skip":
-		title_txt = ("%s · 跳级成功!" % RoguelikeRun.get_active_run_label()) if bool(e_res.get("passed", false)) else ("%s · 差一步达标" % RoguelikeRun.get_active_run_label())
+		title_txt = ("%s · 跳级成功！" % RoguelikeRun.get_active_run_label()) if bool(e_res.get("passed", false)) else ("%s · 差一步达标" % RoguelikeRun.get_active_run_label())
 	var title_col: Color = ThemeFactory.TAC_VIOLET if RoguelikeRun.run_mode == "endless" else (ThemeFactory.TAC_GOLD if cleared else ThemeFactory.TAC_CRIMSON)
 	v.add_child(ThemeFactory.make_section_header(title_txt, "", title_col))
 
@@ -2560,7 +2593,7 @@ func open_summary_modal(cleared: bool) -> void:
 		var new_st: int = int(u_res.get("new_stars", 1))
 		var st_arrow: String = "%s → %s" % ["★".repeat(prev_st) + "☆".repeat(maxi(0, 3 - prev_st)), "★".repeat(new_st) + "☆".repeat(maxi(0, 3 - new_st))]
 		var prog_bar_panel := PanelContainer.new()
-		prog_bar_panel.add_theme_stylebox_override("panel", ThemeFactory.make_flat_badge(Color(0.11, 0.095, 0.045, 0.94), ThemeFactory.TAC_GOLD, 4, 18, 12, 2))
+		prog_bar_panel.add_theme_stylebox_override("panel", ThemeFactory.make_flat_badge(ThemeFactory.PAPER_IVORY, ThemeFactory.AMBER, 4, 18, 12, 2))
 		var pbh := HBoxContainer.new()
 		pbh.add_theme_constant_override("separation", 12)
 		var st_lb := ThemeFactory.make_label("精通星级  %s" % st_arrow, 22, ThemeFactory.TAC_GOLD, true)
@@ -2574,14 +2607,14 @@ func open_summary_modal(cleared: bool) -> void:
 		var passed_ex: bool = bool(e_res.get("passed", false))
 		var acc_pct: int = int(round(float(e_res.get("acc", 0.0)) * 100.0))
 		var ex_panel := PanelContainer.new()
-		ex_panel.add_theme_stylebox_override("panel", ThemeFactory.make_flat_badge(Color(0.04, 0.14, 0.18, 0.94) if passed_ex else Color(0.16, 0.05, 0.07, 0.94), ThemeFactory.TAC_CYAN if passed_ex else ThemeFactory.TAC_CRIMSON, 4, 18, 12, 2))
+		ex_panel.add_theme_stylebox_override("panel", ThemeFactory.make_flat_badge(ThemeFactory.SAGE_SOFT if passed_ex else ThemeFactory.CORAL_SOFT, ThemeFactory.SAGE if passed_ex else ThemeFactory.CORAL, 4, 18, 12, 2))
 		var ex_msg: String = ("答对率 %d%% · 已颁发金印并解锁后续段位自由选课！" % acc_pct) if passed_ex else ("答对率 %d%%（跳级需通关且 ≥80%%）· 再接再厉！" % acc_pct)
 		ex_panel.add_child(ThemeFactory.make_label(ex_msg, 20, ThemeFactory.TAC_GOLD if passed_ex else ThemeFactory.TXT_PRIMARY, true, HORIZONTAL_ALIGNMENT_CENTER))
 		v.add_child(ex_panel)
 
 	var bsum: Dictionary = RoguelikeRun.get_build_summary()
 	var build_strip := PanelContainer.new()
-	build_strip.add_theme_stylebox_override("panel", ThemeFactory.make_flat_badge(Color(0.07, 0.095, 0.155, 0.94), Color(0.843, 0.659, 0.243, 0.45), 3, 14, 10, 1))
+	build_strip.add_theme_stylebox_override("panel", ThemeFactory.make_flat_badge(ThemeFactory.PAPER_IVORY, ThemeFactory.CARD_BORDER_SOFT, 3, 14, 10, 1))
 	v.add_child(build_strip)
 	var bsv := VBoxContainer.new()
 	bsv.add_theme_constant_override("separation", 8)
@@ -2616,7 +2649,7 @@ func open_summary_modal(cleared: bool) -> void:
 	]:
 		var box := PanelContainer.new()
 		box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		box.add_theme_stylebox_override("panel", ThemeFactory.make_flat_badge(Color(0.075, 0.098, 0.152, 0.92), Color(1.0, 1.0, 1.0, 0.14), 3, 14, 12, 1))
+		box.add_theme_stylebox_override("panel", ThemeFactory.make_flat_badge(ThemeFactory.CARD_WHITE, ThemeFactory.CARD_BORDER_SOFT, 3, 14, 12, 1))
 		var bv := VBoxContainer.new()
 		bv.alignment = BoxContainer.ALIGNMENT_CENTER
 		bv.add_theme_constant_override("separation", 3)
@@ -2627,7 +2660,7 @@ func open_summary_modal(cleared: bool) -> void:
 
 	var nem_panel := PanelContainer.new()
 	nem_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	nem_panel.add_theme_stylebox_override("panel", ThemeFactory.make_flat_badge(Color(0.10, 0.04, 0.07, 0.90), Color(1.0, 0.25, 0.36, 0.45), 3, 18, 14, 1))
+	nem_panel.add_theme_stylebox_override("panel", ThemeFactory.make_flat_badge(ThemeFactory.CORAL_SOFT, ThemeFactory.CORAL, 3, 18, 14, 1))
 	v.add_child(nem_panel)
 
 	var nv := VBoxContainer.new()
@@ -2643,7 +2676,7 @@ func open_summary_modal(cleared: bool) -> void:
 		for i in range(lim):
 			var ne: Dictionary = nems[i]
 			var nr := PanelContainer.new()
-			nr.add_theme_stylebox_override("panel", ThemeFactory.make_flat_badge(Color(0.055, 0.072, 0.115, 0.92), Color(1.0, 0.25, 0.36, 0.30), 2, 14, 8, 1))
+			nr.add_theme_stylebox_override("panel", ThemeFactory.make_flat_badge(ThemeFactory.CARD_WHITE, ThemeFactory.CARD_BORDER_SOFT, 2, 14, 8, 1))
 			var nh := HBoxContainer.new()
 			nh.add_theme_constant_override("separation", 10)
 			var w_lb := ThemeFactory.make_label("%s [%s]" % [str(ne["surface"]), str(ne["reading"])], 23, ThemeFactory.TXT_PRIMARY, true)
@@ -2729,12 +2762,12 @@ func _build_pause_overlay() -> void:
 	_pause_overlay.add_child(dim)
 
 	var card := ThemeFactory.make_chamfer_panel(26, 22, {
-		"bg": Color(0.048, 0.064, 0.108, 0.97),
-		"border": ThemeFactory.TAC_CYAN,
+		"bg": ThemeFactory.CARD_WHITE,
+		"border": ThemeFactory.DUSK_BLUE,
 		"border_w": 2.2,
 		"chamfer": 24.0,
 		"accent_bar": 5.0,
-		"accent_color": ThemeFactory.TAC_CYAN,
+		"accent_color": ThemeFactory.DUSK_BLUE,
 	})
 	card.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	card.offset_left = -450
@@ -2779,7 +2812,7 @@ func _build_pause_overlay() -> void:
 		fb.text = str(fm[1])
 		fb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		fb.custom_minimum_size = Vector2(0, 60)
-		ThemeFactory.style_tactical_btn(fb, "secondary" if act_f else "secondary", 19, 10.0, 0.0, 8, 6)
+		ThemeFactory.style_tactical_btn(fb, "dusk" if act_f else "secondary", 19, 10.0, 0.0, 8, 6)
 		var cap_fm: String = str(fm[0])
 		fb.pressed.connect(func() -> void:
 			SaveManager.set_furi_mode(cap_fm)
@@ -2797,8 +2830,8 @@ func _build_pause_overlay() -> void:
 	_pause_bgm_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_pause_bgm_btn.custom_minimum_size = Vector2(0, 62)
 	var bgm_on: bool = MusicPlayer.is_bgm_enabled()
-	_pause_bgm_btn.text = "♪ 音乐:开" if bgm_on else "♪ 音乐:关"
-	ThemeFactory.style_tactical_btn(_pause_bgm_btn, "primary" if bgm_on else "disabled", 19, 10.0, 0.0, 8, 6)
+	_pause_bgm_btn.text = "音乐：开" if bgm_on else "音乐：关"
+	ThemeFactory.style_tactical_btn(_pause_bgm_btn, "sage" if bgm_on else "secondary", 19, 10.0, 0.0, 8, 6)
 	_pause_bgm_btn.pressed.connect(func() -> void:
 		MusicPlayer.toggle_bgm()
 		_refresh_bgm_btn()
@@ -2811,8 +2844,8 @@ func _build_pause_overlay() -> void:
 	v_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v_btn.custom_minimum_size = Vector2(0, 62)
 	var vc_on: bool = VoicePlayer.is_voice_enabled()
-	v_btn.text = "声 语音:开" if vc_on else "声 语音:关"
-	ThemeFactory.style_tactical_btn(v_btn, "secondary" if vc_on else "disabled", 19, 10.0, 0.0, 8, 6)
+	v_btn.text = "语音：开" if vc_on else "语音：关"
+	ThemeFactory.style_tactical_btn(v_btn, "sage" if vc_on else "secondary", 19, 10.0, 0.0, 8, 6)
 	v_btn.pressed.connect(func() -> void:
 		VoicePlayer.toggle_voice()
 		_refresh_voice_btn()
@@ -2825,8 +2858,8 @@ func _build_pause_overlay() -> void:
 	sfx_b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sfx_b.custom_minimum_size = Vector2(0, 62)
 	var sfx_on: bool = SaveManager.is_sfx_enabled()
-	sfx_b.text = "◈ 音效:开" if sfx_on else "◈ 音效:关"
-	ThemeFactory.style_tactical_btn(sfx_b, "secondary" if sfx_on else "disabled", 19, 10.0, 0.0, 8, 6)
+	sfx_b.text = "音效：开" if sfx_on else "音效：关"
+	ThemeFactory.style_tactical_btn(sfx_b, "sage" if sfx_on else "secondary", 19, 10.0, 0.0, 8, 6)
 	sfx_b.pressed.connect(func() -> void:
 		SaveManager.toggle_sfx()
 		_build_pause_overlay()
@@ -2856,7 +2889,7 @@ func _build_pause_overlay() -> void:
 	var btn_r := HBoxContainer.new()
 	btn_r.add_theme_constant_override("separation", 12)
 	var map_b := Button.new()
-	map_b.text = "返回星图"
+	map_b.text = "返回塔图"
 	map_b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	map_b.custom_minimum_size = Vector2(0, 72)
 	ThemeFactory.style_tactical_btn(map_b, "secondary", 22, 12.0, 0.0, 12, 8)
@@ -2991,14 +3024,16 @@ func _trigger_boss_phase2(domain_meta: Dictionary) -> void:
 	_add_trauma(0.55)
 	SynthAudio.play_shield_break()
 
-	# Dramatically shift the entire battlefield lighting into dark-crimson/obsidian-gold Domain Expansion!
+	# Shift the paper battlefield into a readable coral domain wash. V9 keeps
+	# the watercolor stage light while still making phase two unmistakable.
 	var dom_col := Color(str(act.get("color", "#D63648")))
 	if _bg_a != null:
-		_bg_a.modulate = Color(0.50, 0.28, 0.38, 1.0)
+		_bg_a.modulate = Color(1.0, 0.88, 0.88, 1.0)
 	if _bg_b != null:
-		_bg_b.modulate = Color(0.50, 0.28, 0.38, 1.0)
+		_bg_b.modulate = Color(1.0, 0.88, 0.88, 1.0)
 	if _domain_tint_rect != null:
-		_domain_tint_rect.color = Color(dom_col.r * 0.45, dom_col.g * 0.14, dom_col.b * 0.22, 0.48)
+		_domain_tint_rect.color = dom_col.lerp(ThemeFactory.PAPER_IVORY, 0.78)
+		_domain_tint_rect.color.a = 0.24
 		_domain_tint_rect.visible = true
 	if _domain_particles != null:
 		_domain_particles.color = dom_col.lerp(ThemeFactory.TAC_GOLD, 0.45)
@@ -3383,7 +3418,7 @@ func _try_cast_ultimate(keep_preview_frozen: bool = false) -> Dictionary:
 					)
 			_trigger_parry_clash_fx(Vector2(ENEMY_HOME_X - 20.0, GROUND_Y - 215.0), 0.25 if keep_preview_frozen else -1.0)
 			_trigger_razor_slash_arc(keep_preview_frozen)
-			_dmg_label.text = "雷切瞬狱! -%d" % total_d
+			_dmg_label.text = "雷切瞬狱！-%d" % total_d
 			_dmg_label.add_theme_font_size_override("font_size", 54)
 			_dmg_label.add_theme_color_override("font_color", ThemeFactory.TAC_GOLD)
 			_dmg_label.position = Vector2(510, 290)
@@ -3558,7 +3593,7 @@ func trigger_v45_parry_aura_preview() -> void:
 	_trigger_parry_clash_fx(Vector2(575.0, GROUND_Y - 225.0), 0.22)
 	_trigger_stage_zoom_punch(1.06, 0.22, true)
 	_trigger_razor_slash_arc(true)
-	_dmg_label.text = "一闪!\n-286"
+	_dmg_label.text = "一闪！\n-286"
 	_dmg_label.add_theme_font_size_override("font_size", 60)
 	_dmg_label.add_theme_color_override("font_color", ThemeFactory.TAC_CYAN)
 	_dmg_label.position = Vector2(530, GROUND_Y - 465)

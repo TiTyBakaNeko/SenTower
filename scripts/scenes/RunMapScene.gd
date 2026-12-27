@@ -135,7 +135,7 @@ func _build_top_hud() -> void:
 	)
 	r1.add_child(back_b)
 
-	_floor_lb = ThemeFactory.make_label("N5 第01课 1/8", 21, ThemeFactory.INK_PRIMARY, true)
+	_floor_lb = ThemeFactory.make_label("第 1/8 层", 21, ThemeFactory.INK_PRIMARY, true)
 	r1.add_child(_floor_lb)
 
 	var hp_h := HBoxContainer.new()
@@ -202,7 +202,7 @@ func _refresh_hud() -> void:
 	if RoguelikeRun.run_mode == "endless":
 		_floor_lb.text = "深渊第 %d 层" % (RoguelikeRun.current_floor + 1)
 	elif RoguelikeRun.run_mode in ["unit", "promotion", "skip"]:
-		_floor_lb.text = "%s %d/%d" % [RoguelikeRun.get_active_run_label().replace("第 ", "·").replace(" ", ""), maxi(1, show_f), RoguelikeRun.TOTAL_FLOORS]
+		_floor_lb.text = "%s 第%d/%d层" % [RoguelikeRun.get_active_run_label().replace("第 ", "·").replace(" ", ""), maxi(1, show_f), RoguelikeRun.TOTAL_FLOORS]
 	else:
 		_floor_lb.text = "第 %d/%d 层" % [maxi(1, show_f), RoguelikeRun.TOTAL_FLOORS]
 
@@ -791,7 +791,7 @@ func open_shop_modal() -> void:
 	scroll_wrap.add_child(fade_mask)
 
 	var leave_b := Button.new()
-	leave_b.text = "返回星图"
+	leave_b.text = "返回塔图"
 	leave_b.custom_minimum_size = Vector2(0, 82)
 	ThemeFactory.style_tactical_btn(leave_b, "secondary", 24, 16.0, 0.0, 20, 10)
 	leave_b.pressed.connect(func() -> void:
@@ -992,7 +992,7 @@ func _show_build_modal() -> void:
 		lv.add_child(p)
 
 	var close_b := Button.new()
-	close_b.text = "返回星图"
+	close_b.text = "返回塔图"
 	close_b.custom_minimum_size = Vector2(0, 74)
 	ThemeFactory.style_tactical_btn(close_b, "secondary", 24, 14.0, 0.0, 20, 10)
 	close_b.pressed.connect(func() -> void: _close_overlay())

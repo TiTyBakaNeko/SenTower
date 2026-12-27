@@ -1,0 +1,1702 @@
+[
+  {
+    "id": "g-n5-001",
+    "level": "N5",
+    "pattern": "～は～です",
+    "connection": "名词 + は",
+    "connection_type": "noun",
+    "register": "neutral",
+    "meaning": "判断句，说明身份或属性。",
+    "example_jp": "私は学生です。",
+    "example_zh": "我是学生。",
+    "distractors": [
+      "ここ・そこ・あそこ・どこ",
+      "～へ・～に（方向）",
+      "～ほど～ない"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n5-002",
+    "level": "N5",
+    "pattern": "～は～ではありません",
+    "connection": "名词 + は",
+    "connection_type": "noun",
+    "register": "neutral",
+    "meaning": "否定判断，「不是」。",
+    "example_jp": "私は先生ではありません。",
+    "example_zh": "我不是老师。",
+    "distractors": [
+      "～に～が あります・います",
+      "～ています",
+      "～つもりです"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n5-003",
+    "level": "N5",
+    "pattern": "～は～ですか",
+    "connection": "名词 + は",
+    "connection_type": "noun",
+    "register": "neutral",
+    "meaning": "疑问句，句末语调上扬。",
+    "example_jp": "あなたは学生ですか。",
+    "example_zh": "你是学生吗？",
+    "distractors": [
+      "～は～に あります・います",
+      "～てください",
+      "～が（主语）"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n5-004",
+    "level": "N5",
+    "pattern": "～も",
+    "connection": "名词 + も",
+    "connection_type": "noun",
+    "register": "neutral",
+    "meaning": "表示「也」，替换「は」。",
+    "example_jp": "私も学生です。",
+    "example_zh": "我也是学生。",
+    "distractors": [
+      "イ形容词的肯定与否定",
+      "～てもいいです",
+      "～をください"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n5-005",
+    "level": "N5",
+    "pattern": "～の～",
+    "connection": "名词 + の + 名词",
+    "connection_type": "noun",
+    "register": "neutral",
+    "meaning": "表示所属或修饰关系。",
+    "example_jp": "これは私の本です。",
+    "example_zh": "这是我的书。",
+    "distractors": [
+      "ナ形容词的用法",
+      "～てはいけません",
+      "～は～が"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n5-006",
+    "level": "N5",
+    "pattern": "これ・それ・あれ・どれ",
+    "connection": "—",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "指示事物：这、那、那（更远）、哪个。",
+    "example_jp": "それは何ですか。",
+    "example_zh": "那是什么？",
+    "distractors": [
+      "～が 好き・嫌い・上手・下手",
+      "～ないでください",
+      "疑问词＋か"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n5-007",
+    "level": "N5",
+    "pattern": "この・その・あの・どの＋名词",
+    "connection": "この + 名词",
+    "connection_type": "noun",
+    "register": "neutral",
+    "meaning": "直接修饰名词，后面必须接名词。",
+    "example_jp": "この本は私のです。",
+    "example_zh": "这本书是我的。",
+    "distractors": [
+      "～を（宾语）",
+      "～ましょう",
+      "疑问词＋も"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n5-008",
+    "level": "N5",
+    "pattern": "ここ・そこ・あそこ・どこ",
+    "connection": "—",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "指示场所：这里、那里、那边、哪里。",
+    "example_jp": "ここは教室です。",
+    "example_zh": "这里是教室。",
+    "distractors": [
+      "～で（场所・手段）",
+      "～ませんか",
+      "～ね"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n5-009",
+    "level": "N5",
+    "pattern": "～に～が あります・います",
+    "connection": "场所 + に + 事物 + が",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "表示存在；无生命用あります，人与动物用います。",
+    "example_jp": "机の上に本があります。",
+    "example_zh": "桌上有书。",
+    "distractors": [
+      "～に（时间点）",
+      "～たことがある",
+      "～よ"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n5-010",
+    "level": "N5",
+    "pattern": "～は～に あります・います",
+    "connection": "事物 + は + 场所 + に",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "说明某物在某处，主题在前。",
+    "example_jp": "本は机の上にあります。",
+    "example_zh": "书在桌上。",
+    "distractors": [
+      "～から～まで",
+      "～たい",
+      "～でしょう"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n5-011",
+    "level": "N5",
+    "pattern": "イ形容词的肯定与否定",
+    "connection": "い形容词",
+    "connection_type": "adjective",
+    "register": "neutral",
+    "meaning": "肯定用原形，否定去掉「い」加「くない」。",
+    "example_jp": "この部屋は明るいです。",
+    "example_zh": "这个房间很亮。",
+    "distractors": [
+      "～と（并列）",
+      "～ながら",
+      "～くて・～で（并列）"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n5-012",
+    "level": "N5",
+    "pattern": "ナ形容词的用法",
+    "connection": "な形容词",
+    "connection_type": "adjective",
+    "register": "neutral",
+    "meaning": "修饰名词加「な」，否定用「ではありません」。",
+    "example_jp": "静かな部屋ですね。",
+    "example_zh": "是个安静的房间呢。",
+    "distractors": [
+      "～や～など",
+      "～より～のほうが",
+      "～が（逆接）"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n5-013",
+    "level": "N5",
+    "pattern": "～が 好き・嫌い・上手・下手",
+    "connection": "名词 + が",
+    "connection_type": "noun",
+    "register": "neutral",
+    "meaning": "喜好与能力对象用「が」。",
+    "example_jp": "私は日本の音楽が好きです。",
+    "example_zh": "我喜欢日本音乐。",
+    "distractors": [
+      "～へ・～に（方向）",
+      "～ほど～ない",
+      "～から（原因）"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n5-014",
+    "level": "N5",
+    "pattern": "～を（宾语）",
+    "connection": "名词 + を + 他动词",
+    "connection_type": "noun_or_verb",
+    "register": "neutral",
+    "meaning": "标记动作的直接对象。",
+    "example_jp": "毎朝パンを食べます。",
+    "example_zh": "每天早上吃面包。",
+    "distractors": [
+      "～ています",
+      "～つもりです",
+      "～だけ"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n5-015",
+    "level": "N5",
+    "pattern": "～で（场所・手段）",
+    "connection": "名词 + で",
+    "connection_type": "noun",
+    "register": "neutral",
+    "meaning": "表示动作发生的场所，或手段、工具。",
+    "example_jp": "図書館で勉強します。",
+    "example_zh": "在图书馆学习。",
+    "distractors": [
+      "～てください",
+      "～が（主语）",
+      "～しか～ない"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n5-016",
+    "level": "N5",
+    "pattern": "～に（时间点）",
+    "connection": "时间词 + に",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "具体时间点用「に」，今天明天等不加。",
+    "example_jp": "七時に起きます。",
+    "example_zh": "七点起床。",
+    "distractors": [
+      "～てもいいです",
+      "～をください",
+      "～ずつ"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n5-017",
+    "level": "N5",
+    "pattern": "～から～まで",
+    "connection": "名词 + から + 名词 + まで",
+    "connection_type": "noun",
+    "register": "neutral",
+    "meaning": "从…到…，时间和地点都可用。",
+    "example_jp": "九時から五時まで働きます。",
+    "example_zh": "从九点工作到五点。",
+    "distractors": [
+      "～てはいけません",
+      "～は～が",
+      "～がほしい"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n5-018",
+    "level": "N5",
+    "pattern": "～と（并列）",
+    "connection": "名词 + と + 名词",
+    "connection_type": "noun",
+    "register": "neutral",
+    "meaning": "完全列举，相当于「和」。",
+    "example_jp": "パンと卵を買いました。",
+    "example_zh": "买了面包和鸡蛋。",
+    "distractors": [
+      "～ないでください",
+      "疑问词＋か",
+      "～てから"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n5-019",
+    "level": "N5",
+    "pattern": "～や～など",
+    "connection": "名词 + や + 名词 + など",
+    "connection_type": "noun",
+    "register": "neutral",
+    "meaning": "部分列举，暗示还有其他。",
+    "example_jp": "机の上に本やペンなどがあります。",
+    "example_zh": "桌上有书和笔等。",
+    "distractors": [
+      "～ましょう",
+      "疑问词＋も",
+      "～まえに"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n5-020",
+    "level": "N5",
+    "pattern": "～へ・～に（方向）",
+    "connection": "场所 + へ／に + 行きます",
+    "connection_type": "verb_masu",
+    "register": "neutral",
+    "meaning": "表示移动的方向或目的地。",
+    "example_jp": "明日、東京へ行きます。",
+    "example_zh": "明天去东京。",
+    "distractors": [
+      "～ませんか",
+      "～ね",
+      "～たあとで"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n5-021",
+    "level": "N5",
+    "pattern": "～ています",
+    "connection": "动词て形 + います",
+    "connection_type": "verb_te",
+    "register": "neutral",
+    "meaning": "表示动作正在进行，或状态持续。",
+    "example_jp": "今、本を読んでいます。",
+    "example_zh": "现在正在读书。",
+    "distractors": [
+      "～たことがある",
+      "～よ",
+      "～とき"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n5-022",
+    "level": "N5",
+    "pattern": "～てください",
+    "connection": "动词て形 + ください",
+    "connection_type": "verb_te",
+    "register": "neutral",
+    "meaning": "请求对方做某事。",
+    "example_jp": "ゆっくり話してください。",
+    "example_zh": "请慢慢说。",
+    "distractors": [
+      "～たい",
+      "～でしょう",
+      "～たり～たり"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n5-023",
+    "level": "N5",
+    "pattern": "～てもいいです",
+    "connection": "动词て形 + もいいです",
+    "connection_type": "verb_te",
+    "register": "neutral",
+    "meaning": "表示允许做某事。",
+    "example_jp": "ここに座ってもいいですか。",
+    "example_zh": "可以坐这里吗？",
+    "distractors": [
+      "～ながら",
+      "～くて・～で（并列）",
+      "～ましょうか"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n5-024",
+    "level": "N5",
+    "pattern": "～てはいけません",
+    "connection": "动词て形 + はいけません",
+    "connection_type": "verb_te",
+    "register": "neutral",
+    "meaning": "表示禁止做某事。",
+    "example_jp": "ここで写真を撮ってはいけません。",
+    "example_zh": "这里不能拍照。",
+    "distractors": [
+      "～より～のほうが",
+      "～が（逆接）",
+      "～てあげる"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n5-025",
+    "level": "N5",
+    "pattern": "～ないでください",
+    "connection": "动词ない形 + でください",
+    "connection_type": "verb_nai",
+    "register": "neutral",
+    "meaning": "请对方不要做某事。",
+    "example_jp": "心配しないでください。",
+    "example_zh": "请不要担心。",
+    "distractors": [
+      "～ほど～ない",
+      "～から（原因）",
+      "～てくれる"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n5-026",
+    "level": "N5",
+    "pattern": "～ましょう",
+    "connection": "动词ます形去ます + ましょう",
+    "connection_type": "verb_masu",
+    "register": "neutral",
+    "meaning": "提议一起做某事。",
+    "example_jp": "一緒に行きましょう。",
+    "example_zh": "一起去吧。",
+    "distractors": [
+      "～つもりです",
+      "～だけ",
+      "～てもらう"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n5-027",
+    "level": "N5",
+    "pattern": "～ませんか",
+    "connection": "动词ます形 + ませんか",
+    "connection_type": "verb_masu",
+    "register": "neutral",
+    "meaning": "委婉地邀请对方。",
+    "example_jp": "一緒に昼ご飯を食べませんか。",
+    "example_zh": "要不要一起吃午饭？",
+    "distractors": [
+      "～が（主语）",
+      "～しか～ない",
+      "～ない形"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n5-028",
+    "level": "N5",
+    "pattern": "～たことがある",
+    "connection": "动词た形 + ことがある",
+    "connection_type": "verb_ta",
+    "register": "neutral",
+    "meaning": "表示曾经有过某种经历。",
+    "example_jp": "京都へ行ったことがあります。",
+    "example_zh": "我去过京都。",
+    "distractors": [
+      "～をください",
+      "～ずつ",
+      "～ないで"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n5-029",
+    "level": "N5",
+    "pattern": "～たい",
+    "connection": "动词ます形去ます + たい",
+    "connection_type": "verb_masu",
+    "register": "neutral",
+    "meaning": "表示想做的事。",
+    "example_jp": "日本のドラマが見たいです。",
+    "example_zh": "想看日本电视剧。",
+    "distractors": [
+      "～は～が",
+      "～がほしい",
+      "～なくて"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n5-030",
+    "level": "N5",
+    "pattern": "～ながら",
+    "connection": "动词ます形去ます + ながら",
+    "connection_type": "verb_masu",
+    "register": "neutral",
+    "meaning": "两个动作同时进行。",
+    "example_jp": "音楽を聞きながら勉強します。",
+    "example_zh": "边听音乐边学习。",
+    "distractors": [
+      "疑问词＋か",
+      "～てから",
+      "～なくてもいい"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n5-031",
+    "level": "N5",
+    "pattern": "～より～のほうが",
+    "connection": "A より B のほうが",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "比较句型，B 比 A 更…。",
+    "example_jp": "バスより電車のほうが速いです。",
+    "example_zh": "电车比公交车快。",
+    "distractors": [
+      "疑问词＋も",
+      "～まえに",
+      "～たほうがいい"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n5-032",
+    "level": "N5",
+    "pattern": "～ほど～ない",
+    "connection": "A は B ほど～ない",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "表示 A 不如 B，否定的比较。",
+    "example_jp": "今日は昨日ほど寒くないです。",
+    "example_zh": "今天没有昨天冷。",
+    "distractors": [
+      "～ね",
+      "～たあとで",
+      "～ないほうがいい"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n5-033",
+    "level": "N5",
+    "pattern": "～つもりです",
+    "connection": "动词辞书形 + つもりです",
+    "connection_type": "verb_dict",
+    "register": "neutral",
+    "meaning": "表示打算做某事。",
+    "example_jp": "来年、日本へ行くつもりです。",
+    "example_zh": "打算明年去日本。",
+    "distractors": [
+      "～よ",
+      "～とき",
+      "～なければならない"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n5-034",
+    "level": "N5",
+    "pattern": "～が（主语）",
+    "connection": "名词 + が",
+    "connection_type": "noun",
+    "register": "neutral",
+    "meaning": "标记主语，新信息或疑问词作主语时用「が」。",
+    "example_jp": "誰が来ましたか。",
+    "example_zh": "谁来了？",
+    "distractors": [
+      "～でしょう",
+      "～たり～たり",
+      "～んです"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n5-035",
+    "level": "N5",
+    "pattern": "～をください",
+    "connection": "名词 + をください",
+    "connection_type": "noun",
+    "register": "neutral",
+    "meaning": "请给我某物，点单或购物时常用。",
+    "example_jp": "水をください。",
+    "example_zh": "请给我水。",
+    "distractors": [
+      "～くて・～で（并列）",
+      "～ましょうか",
+      "～と思います"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n5-036",
+    "level": "N5",
+    "pattern": "～は～が",
+    "connection": "主题 + は + 主语 + が",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "大主题配小主语，「象は鼻が長い」结构。",
+    "example_jp": "象は鼻が長いです。",
+    "example_zh": "大象鼻子长。",
+    "distractors": [
+      "～が（逆接）",
+      "～てあげる",
+      "～と言います"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n5-037",
+    "level": "N5",
+    "pattern": "疑问词＋か",
+    "connection": "疑问词 + か",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "表示不确定的「某…」，如誰か、何か。",
+    "example_jp": "誰か来ました。",
+    "example_zh": "有人来了。",
+    "distractors": [
+      "～から（原因）",
+      "～てくれる",
+      "～くらい・ぐらい"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n5-038",
+    "level": "N5",
+    "pattern": "疑问词＋も",
+    "connection": "疑问词 + も + 否定",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "全面否定，「什么都不…」。",
+    "example_jp": "何も食べません。",
+    "example_zh": "什么都不吃。",
+    "distractors": [
+      "～だけ",
+      "～てもらう",
+      "～まで"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n5-039",
+    "level": "N5",
+    "pattern": "～ね",
+    "connection": "句末 + ね",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "寻求对方认同，语气柔和。",
+    "example_jp": "今日は寒いですね。",
+    "example_zh": "今天真冷啊。",
+    "distractors": [
+      "～しか～ない",
+      "～ない形",
+      "～ができる"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n5-040",
+    "level": "N5",
+    "pattern": "～よ",
+    "connection": "句末 + よ",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "把新信息告诉对方，带提醒语气。",
+    "example_jp": "あそこに駅がありますよ。",
+    "example_zh": "那里有车站哦。",
+    "distractors": [
+      "～ずつ",
+      "～ないで",
+      "～を（移动经过）"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n5-041",
+    "level": "N5",
+    "pattern": "～でしょう",
+    "connection": "普通形 + でしょう",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "表示推测，「大概…吧」。",
+    "example_jp": "明日は雨でしょう。",
+    "example_zh": "明天大概会下雨吧。",
+    "distractors": [
+      "～がほしい",
+      "～なくて",
+      "～で（范围・限定）"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n5-042",
+    "level": "N5",
+    "pattern": "～くて・～で（并列）",
+    "connection": "イ形去い + くて／ナ形 + で",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "并列两个形容词，「又…又…」。",
+    "example_jp": "この店は安くておいしいです。",
+    "example_zh": "这家店又便宜又好吃。",
+    "distractors": [
+      "～てから",
+      "～なくてもいい",
+      "～だろう"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n5-043",
+    "level": "N5",
+    "pattern": "～が（逆接）",
+    "connection": "句子 + が",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "连接两个相反的意思，「但是」。",
+    "example_jp": "安いですが、おいしくないです。",
+    "example_zh": "便宜但不好吃。",
+    "distractors": [
+      "～まえに",
+      "～たほうがいい",
+      "～にする"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n5-044",
+    "level": "N5",
+    "pattern": "～から（原因）",
+    "connection": "句子 + から",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "表示原因、理由，主观性强。",
+    "example_jp": "時間がないから、早く行きましょう。",
+    "example_zh": "因为没时间，快点走吧。",
+    "distractors": [
+      "～たあとで",
+      "～ないほうがいい",
+      "～になる"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n5-045",
+    "level": "N5",
+    "pattern": "～だけ",
+    "connection": "名词 + だけ",
+    "connection_type": "noun",
+    "register": "neutral",
+    "meaning": "限定，「只、仅」。",
+    "example_jp": "水だけ飲みました。",
+    "example_zh": "只喝了水。",
+    "distractors": [
+      "～とき",
+      "～なければならない",
+      "～く・～になる"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n5-046",
+    "level": "N5",
+    "pattern": "～しか～ない",
+    "connection": "名词 + しか + 否定",
+    "connection_type": "noun",
+    "register": "neutral",
+    "meaning": "限定，「只有」，必须与否定呼应。",
+    "example_jp": "千円しかありません。",
+    "example_zh": "只有一千日元。",
+    "distractors": [
+      "～たり～たり",
+      "～んです",
+      "～ではない・～じゃない"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n5-047",
+    "level": "N5",
+    "pattern": "～ずつ",
+    "connection": "数量 + ずつ",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "表示均等分配，「每…」。",
+    "example_jp": "一人ずつ質問してください。",
+    "example_zh": "请每人各问一个问题。",
+    "distractors": [
+      "～ましょうか",
+      "～と思います",
+      "～くない"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n5-048",
+    "level": "N5",
+    "pattern": "～がほしい",
+    "connection": "名词 + がほしい",
+    "connection_type": "noun",
+    "register": "neutral",
+    "meaning": "表示想要某物，主语是第一人称。",
+    "example_jp": "新しい自転車がほしいです。",
+    "example_zh": "想要新自行车。",
+    "distractors": [
+      "～てあげる",
+      "～と言います",
+      "～だった・～でした"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n5-049",
+    "level": "N5",
+    "pattern": "～てから",
+    "connection": "动词て形 + から",
+    "connection_type": "verb_te",
+    "register": "neutral",
+    "meaning": "表示做完前项之后再…。",
+    "example_jp": "ご飯を食べてから、勉強します。",
+    "example_zh": "吃完饭再学习。",
+    "distractors": [
+      "～てくれる",
+      "～くらい・ぐらい",
+      "～ませんでした"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n5-050",
+    "level": "N5",
+    "pattern": "～まえに",
+    "connection": "动词辞书形 + まえに",
+    "connection_type": "verb_dict",
+    "register": "neutral",
+    "meaning": "表示在做某事之前。",
+    "example_jp": "寝るまえに、歯を磨きます。",
+    "example_zh": "睡前刷牙。",
+    "distractors": [
+      "～てもらう",
+      "～まで",
+      "～て（连接）"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n5-051",
+    "level": "N5",
+    "pattern": "～たあとで",
+    "connection": "动词た形 + あとで",
+    "connection_type": "verb_ta",
+    "register": "neutral",
+    "meaning": "表示做完某事之后。",
+    "example_jp": "仕事のあとで、飲みに行きます。",
+    "example_zh": "下班后去喝酒。",
+    "distractors": [
+      "～ない形",
+      "～ができる",
+      "～はどうですか"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n5-052",
+    "level": "N5",
+    "pattern": "～とき",
+    "connection": "动词／形容词 + とき",
+    "connection_type": "verb_general",
+    "register": "neutral",
+    "meaning": "表示「…的时候」。",
+    "example_jp": "子供のとき、よく泳ぎました。",
+    "example_zh": "小时候经常游泳。",
+    "distractors": [
+      "～ないで",
+      "～を（移动经过）",
+      "～つもりはない"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n5-053",
+    "level": "N5",
+    "pattern": "～たり～たり",
+    "connection": "动词た形 + り",
+    "connection_type": "verb_ta",
+    "register": "neutral",
+    "meaning": "列举若干动作，不按顺序。",
+    "example_jp": "休みの日は本を読んだり、散歩したりします。",
+    "example_zh": "休息日看看书、散散步。",
+    "distractors": [
+      "～なくて",
+      "～で（范围・限定）",
+      "～ことができる"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n5-054",
+    "level": "N5",
+    "pattern": "～ましょうか",
+    "connection": "动词ます形 + ましょうか",
+    "connection_type": "verb_masu",
+    "register": "neutral",
+    "meaning": "主动提出帮忙，「要我来…吗」。",
+    "example_jp": "荷物を持ちましょうか。",
+    "example_zh": "要我帮你拿行李吗？",
+    "distractors": [
+      "～なくてもいい",
+      "～だろう",
+      "～はなんですか"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n5-055",
+    "level": "N5",
+    "pattern": "～てあげる",
+    "connection": "动词て形 + あげる",
+    "connection_type": "verb_te",
+    "register": "neutral",
+    "meaning": "为别人做某事，视角在施惠方。",
+    "example_jp": "友達に本を貸してあげました。",
+    "example_zh": "借书给朋友了。",
+    "distractors": [
+      "～たほうがいい",
+      "～にする",
+      "～時・～分"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n5-056",
+    "level": "N5",
+    "pattern": "～てくれる",
+    "connection": "动词て形 + くれる",
+    "connection_type": "verb_te",
+    "register": "neutral",
+    "meaning": "别人为我（或我方）做某事。",
+    "example_jp": "母が弁当を作ってくれました。",
+    "example_zh": "妈妈给我做了便当。",
+    "distractors": [
+      "～ないほうがいい",
+      "～になる",
+      "～曜日"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n5-057",
+    "level": "N5",
+    "pattern": "～てもらう",
+    "connection": "动词て形 + もらう",
+    "connection_type": "verb_te",
+    "register": "neutral",
+    "meaning": "请别人为自己做某事，带感谢语气。",
+    "example_jp": "先生に漢字を教えてもらいました。",
+    "example_zh": "请老师教了汉字。",
+    "distractors": [
+      "～なければならない",
+      "～く・～になる",
+      "～月・～日"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n5-058",
+    "level": "N5",
+    "pattern": "～ない形",
+    "connection": "动词ない形",
+    "connection_type": "verb_nai",
+    "register": "neutral",
+    "meaning": "动词的否定形，后续接ないで、なくて等。",
+    "example_jp": "今日は学校へ行かない。",
+    "example_zh": "今天不去学校。",
+    "distractors": [
+      "～んです",
+      "～ではない・～じゃない",
+      "～歳"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n5-059",
+    "level": "N5",
+    "pattern": "～ないで",
+    "connection": "动词ない形 + で",
+    "connection_type": "verb_nai",
+    "register": "neutral",
+    "meaning": "表示不做前项而做后项。",
+    "example_jp": "朝ご飯を食べないで、出かけました。",
+    "example_zh": "没吃早饭就出门了。",
+    "distractors": [
+      "～と思います",
+      "～くない",
+      "～人で"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n5-060",
+    "level": "N5",
+    "pattern": "～なくて",
+    "connection": "动词ない形 + くて",
+    "connection_type": "verb_nai",
+    "register": "neutral",
+    "meaning": "表示原因，「因为不…」。",
+    "example_jp": "お金がなくて、買えませんでした。",
+    "example_zh": "因为没钱，买不了。",
+    "distractors": [
+      "～と言います",
+      "～だった・～でした",
+      "～冊"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n5-061",
+    "level": "N5",
+    "pattern": "～なくてもいい",
+    "connection": "动词ない形 + くてもいい",
+    "connection_type": "verb_nai",
+    "register": "neutral",
+    "meaning": "表示不做也可以，「不必…」。",
+    "example_jp": "明日来なくてもいいです。",
+    "example_zh": "明天不来也行。",
+    "distractors": [
+      "～くらい・ぐらい",
+      "～ませんでした",
+      "～枚"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n5-062",
+    "level": "N5",
+    "pattern": "～たほうがいい",
+    "connection": "动词た形 + ほうがいい",
+    "connection_type": "verb_ta",
+    "register": "neutral",
+    "meaning": "提出建议，「最好…」。",
+    "example_jp": "早く寝たほうがいいですよ。",
+    "example_zh": "最好早点睡哦。",
+    "distractors": [
+      "～まで",
+      "～て（连接）",
+      "～回"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n5-063",
+    "level": "N5",
+    "pattern": "～ないほうがいい",
+    "connection": "动词ない形 + ほうがいい",
+    "connection_type": "verb_nai",
+    "register": "neutral",
+    "meaning": "建议不要做某事。",
+    "example_jp": "お酒を飲まないほうがいいです。",
+    "example_zh": "最好别喝酒。",
+    "distractors": [
+      "～ができる",
+      "～はどうですか",
+      "～番"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n5-064",
+    "level": "N5",
+    "pattern": "～なければならない",
+    "connection": "动词ない形去い + ければならない",
+    "connection_type": "verb_nai",
+    "register": "neutral",
+    "meaning": "表示义务，「必须…」。",
+    "example_jp": "宿題をしなければなりません。",
+    "example_zh": "必须做作业。",
+    "distractors": [
+      "～を（移动经过）",
+      "～つもりはない",
+      "～は～より"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n5-065",
+    "level": "N5",
+    "pattern": "～んです",
+    "connection": "普通形 + んです",
+    "connection_type": "general",
+    "register": "casual",
+    "meaning": "说明情况或追问原因，口语常用。",
+    "example_jp": "どうしたんですか。",
+    "example_zh": "怎么了？",
+    "distractors": [
+      "～で（范围・限定）",
+      "～ことができる",
+      "～と同じくらい"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n5-066",
+    "level": "N5",
+    "pattern": "～と思います",
+    "connection": "普通形 + と思います",
+    "connection_type": "verb_masu",
+    "register": "neutral",
+    "meaning": "表示自己的判断或意见。",
+    "example_jp": "明日は晴れると思います。",
+    "example_zh": "我觉得明天会晴。",
+    "distractors": [
+      "～だろう",
+      "～はなんですか",
+      "～が一番"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n5-067",
+    "level": "N5",
+    "pattern": "～と言います",
+    "connection": "名词 + と言います",
+    "connection_type": "noun_or_verb",
+    "register": "neutral",
+    "meaning": "表示名字或引用，「叫做…、说…」。",
+    "example_jp": "私は田中と言います。",
+    "example_zh": "我叫田中。",
+    "distractors": [
+      "～にする",
+      "～時・～分",
+      "～といっしょに"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n5-068",
+    "level": "N5",
+    "pattern": "～くらい・ぐらい",
+    "connection": "数量 + くらい",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "表示大致数量，「大约」。",
+    "example_jp": "三十分ぐらいかかります。",
+    "example_zh": "大约要三十分钟。",
+    "distractors": [
+      "～になる",
+      "～曜日",
+      "～にのる・～をおります"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n5-069",
+    "level": "N5",
+    "pattern": "～まで",
+    "connection": "名词 + まで",
+    "connection_type": "noun",
+    "register": "neutral",
+    "meaning": "表示终点，「到…为止」。",
+    "example_jp": "駅まで歩きます。",
+    "example_zh": "走到车站。",
+    "distractors": [
+      "～く・～になる",
+      "～月・～日",
+      "～くする"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n5-070",
+    "level": "N5",
+    "pattern": "～ができる",
+    "connection": "名词 + ができる",
+    "connection_type": "noun",
+    "register": "neutral",
+    "meaning": "表示会、能，能力对象用「が」。",
+    "example_jp": "日本語ができますか。",
+    "example_zh": "你会日语吗？",
+    "distractors": [
+      "～ではない・～じゃない",
+      "～歳",
+      "～は～です"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n5-071",
+    "level": "N5",
+    "pattern": "～を（移动经过）",
+    "connection": "名词（场所）+ を + 移动动词",
+    "connection_type": "noun_or_verb",
+    "register": "neutral",
+    "meaning": "表示经过、穿过某场所。",
+    "example_jp": "毎朝、公園を散歩します。",
+    "example_zh": "每天早上在公园散步。",
+    "distractors": [
+      "～くない",
+      "～人で",
+      "～は～ではありません"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n5-072",
+    "level": "N5",
+    "pattern": "～で（范围・限定）",
+    "connection": "名词 + で",
+    "connection_type": "noun",
+    "register": "neutral",
+    "meaning": "表示范围、限定或合计。",
+    "example_jp": "クラスで一番背が高いです。",
+    "example_zh": "在班里个子最高。",
+    "distractors": [
+      "～だった・～でした",
+      "～冊",
+      "～は～ですか"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n5-073",
+    "level": "N5",
+    "pattern": "～だろう",
+    "connection": "普通形 + だろう",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "表示推测，「…吧」，常体。",
+    "example_jp": "明日は雨だろう。",
+    "example_zh": "明天会下雨吧。",
+    "distractors": [
+      "～ませんでした",
+      "～枚",
+      "～も"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n5-074",
+    "level": "N5",
+    "pattern": "～にする",
+    "connection": "名词 + にする",
+    "connection_type": "noun",
+    "register": "neutral",
+    "meaning": "表示选定、决定。",
+    "example_jp": "コーヒーにします。",
+    "example_zh": "我要咖啡。",
+    "distractors": [
+      "～て（连接）",
+      "～回",
+      "～の～"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n5-075",
+    "level": "N5",
+    "pattern": "～になる",
+    "connection": "名词 + になる",
+    "connection_type": "noun",
+    "register": "neutral",
+    "meaning": "表示变成、成为。",
+    "example_jp": "来年、大学生になります。",
+    "example_zh": "明年成为大学生。",
+    "distractors": [
+      "～はどうですか",
+      "～番",
+      "これ・それ・あれ・どれ"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n5-076",
+    "level": "N5",
+    "pattern": "～く・～になる",
+    "connection": "イ形容词词干 + く + なる／ナ形容词 + に + なる",
+    "connection_type": "adjective",
+    "register": "neutral",
+    "meaning": "表示状态变化。",
+    "example_jp": "だんだん寒くなりました。",
+    "example_zh": "渐渐变冷了。",
+    "distractors": [
+      "～つもりはない",
+      "～は～より",
+      "この・その・あの・どの＋名词"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n5-077",
+    "level": "N5",
+    "pattern": "～ではない・～じゃない",
+    "connection": "名词／ナ形容词 + ではない",
+    "connection_type": "adjective",
+    "register": "neutral",
+    "meaning": "表示否定，「不是…」。",
+    "example_jp": "これは私の本じゃないです。",
+    "example_zh": "这不是我的书。",
+    "distractors": [
+      "～ことができる",
+      "～と同じくらい",
+      "ここ・そこ・あそこ・どこ"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n5-078",
+    "level": "N5",
+    "pattern": "～くない",
+    "connection": "イ形容词词干 + くない",
+    "connection_type": "adjective",
+    "register": "neutral",
+    "meaning": "イ形容词的否定形式。",
+    "example_jp": "この店は安くないです。",
+    "example_zh": "这家店不便宜。",
+    "distractors": [
+      "～はなんですか",
+      "～が一番",
+      "～に～が あります・います"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n5-079",
+    "level": "N5",
+    "pattern": "～だった・～でした",
+    "connection": "名词／ナ形容词 + だった",
+    "connection_type": "adjective",
+    "register": "neutral",
+    "meaning": "过去时的断定，「曾经是…」。",
+    "example_jp": "子供のころ、ここは静かでした。",
+    "example_zh": "小时候这里很安静。",
+    "distractors": [
+      "～時・～分",
+      "～といっしょに",
+      "～は～に あります・います"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n5-080",
+    "level": "N5",
+    "pattern": "～ませんでした",
+    "connection": "动词ます形 + ませんでした",
+    "connection_type": "verb_masu",
+    "register": "neutral",
+    "meaning": "动词的过去否定。",
+    "example_jp": "昨日は学校へ行きませんでした。",
+    "example_zh": "昨天没去学校。",
+    "distractors": [
+      "～曜日",
+      "～にのる・～をおります",
+      "イ形容词的肯定与否定"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n5-081",
+    "level": "N5",
+    "pattern": "～て（连接）",
+    "connection": "动词て形",
+    "connection_type": "verb_te",
+    "register": "neutral",
+    "meaning": "连接两个动作，表示先后或并列。",
+    "example_jp": "朝ごはんを食べて、学校へ行きます。",
+    "example_zh": "吃完早饭去学校。",
+    "distractors": [
+      "～月・～日",
+      "～くする",
+      "ナ形容词的用法"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n5-082",
+    "level": "N5",
+    "pattern": "～はどうですか",
+    "connection": "名词 + はどうですか",
+    "connection_type": "noun",
+    "register": "neutral",
+    "meaning": "表示提议或询问意见。",
+    "example_jp": "一緒に昼ごはんはどうですか。",
+    "example_zh": "一起吃午饭怎么样？",
+    "distractors": [
+      "～歳",
+      "～は～です",
+      "～が 好き・嫌い・上手・下手"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n5-083",
+    "level": "N5",
+    "pattern": "～つもりはない",
+    "connection": "动词辞书形 + つもりはない",
+    "connection_type": "verb_dict",
+    "register": "neutral",
+    "meaning": "表示没有做某事的打算。",
+    "example_jp": "今日は出かけるつもりはない。",
+    "example_zh": "今天不打算出门。",
+    "distractors": [
+      "～人で",
+      "～は～ではありません",
+      "～を（宾语）"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n5-084",
+    "level": "N5",
+    "pattern": "～ことができる",
+    "connection": "动词辞书形 + ことができる",
+    "connection_type": "verb_dict",
+    "register": "neutral",
+    "meaning": "表示能够做某事。",
+    "example_jp": "私は少し日本語を話すことができます。",
+    "example_zh": "我会说一点日语。",
+    "distractors": [
+      "～冊",
+      "～は～ですか",
+      "～で（场所・手段）"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n5-085",
+    "level": "N5",
+    "pattern": "～はなんですか",
+    "connection": "名词 + はなんですか",
+    "connection_type": "noun",
+    "register": "neutral",
+    "meaning": "询问某物是什么。",
+    "example_jp": "これは何ですか。",
+    "example_zh": "这是什么？",
+    "distractors": [
+      "～枚",
+      "～も",
+      "～に（时间点）"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n5-086",
+    "level": "N5",
+    "pattern": "～時・～分",
+    "connection": "数字 + 時／分",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "表示钟点。",
+    "example_jp": "会議は三時からです。",
+    "example_zh": "会议从三点开始。",
+    "distractors": [
+      "～回",
+      "～の～",
+      "～から～まで"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n5-087",
+    "level": "N5",
+    "pattern": "～曜日",
+    "connection": "名词 + 曜日",
+    "connection_type": "noun",
+    "register": "neutral",
+    "meaning": "表示星期几，如月曜日、水曜日。",
+    "example_jp": "毎週水曜日に日本語を習います。",
+    "example_zh": "每周三学日语。",
+    "distractors": [
+      "～番",
+      "これ・それ・あれ・どれ",
+      "～と（并列）"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n5-088",
+    "level": "N5",
+    "pattern": "～月・～日",
+    "connection": "数字 + 月／日",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "表示日期。",
+    "example_jp": "誕生日は四月八日です。",
+    "example_zh": "生日是四月八日。",
+    "distractors": [
+      "～は～より",
+      "この・その・あの・どの＋名词",
+      "～や～など"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n5-089",
+    "level": "N5",
+    "pattern": "～歳",
+    "connection": "数字 + 歳",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "表示年龄。",
+    "example_jp": "弟は十二歳です。",
+    "example_zh": "弟弟十二岁。",
+    "distractors": [
+      "～と同じくらい",
+      "ここ・そこ・あそこ・どこ",
+      "～へ・～に（方向）"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n5-090",
+    "level": "N5",
+    "pattern": "～人で",
+    "connection": "人数 + 人で",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "表示以几人一起做某事。",
+    "example_jp": "三人で映画を見に行きました。",
+    "example_zh": "三个人去看了电影。",
+    "distractors": [
+      "～が一番",
+      "～に～が あります・います",
+      "～ています"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n5-091",
+    "level": "N5",
+    "pattern": "～冊",
+    "connection": "数字 + 冊",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "书、笔记本等的量词。",
+    "example_jp": "本を三冊借りました。",
+    "example_zh": "借了三本书。",
+    "distractors": [
+      "～といっしょに",
+      "～は～に あります・います",
+      "～てください"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n5-092",
+    "level": "N5",
+    "pattern": "～枚",
+    "connection": "数字 + 枚",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "薄而平的东西的量词。",
+    "example_jp": "切符を二枚買いました。",
+    "example_zh": "买了两张票。",
+    "distractors": [
+      "～にのる・～をおります",
+      "イ形容词的肯定与否定",
+      "～てもいいです"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n5-093",
+    "level": "N5",
+    "pattern": "～回",
+    "connection": "数字 + 回",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "表示次数。",
+    "example_jp": "週に二回プールへ行きます。",
+    "example_zh": "每周去两次泳池。",
+    "distractors": [
+      "～くする",
+      "ナ形容词的用法",
+      "～てはいけません"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n5-094",
+    "level": "N5",
+    "pattern": "～番",
+    "connection": "数字 + 番",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "表示号码、顺序。",
+    "example_jp": "三番の窓口で聞いてください。",
+    "example_zh": "请问三号窗口。",
+    "distractors": [
+      "～は～です",
+      "～が 好き・嫌い・上手・下手",
+      "～ないでください"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n5-095",
+    "level": "N5",
+    "pattern": "～は～より",
+    "connection": "A は B より + 形容词",
+    "connection_type": "adjective",
+    "register": "neutral",
+    "meaning": "表示 A 比 B 更…。",
+    "example_jp": "今日は昨日より暑いです。",
+    "example_zh": "今天比昨天热。",
+    "distractors": [
+      "～は～ではありません",
+      "～を（宾语）",
+      "～ましょう"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n5-096",
+    "level": "N5",
+    "pattern": "～と同じくらい",
+    "connection": "名词 + と同じくらい",
+    "connection_type": "noun",
+    "register": "neutral",
+    "meaning": "表示「和…差不多」。",
+    "example_jp": "私の背は父と同じくらいです。",
+    "example_zh": "我的个子和爸爸差不多。",
+    "distractors": [
+      "～は～ですか",
+      "～で（场所・手段）",
+      "～ませんか"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n5-097",
+    "level": "N5",
+    "pattern": "～が一番",
+    "connection": "名词 + が一番 + 形容词",
+    "connection_type": "adjective",
+    "register": "neutral",
+    "meaning": "表示「…最…」。",
+    "example_jp": "一年で八月が一番暑いです。",
+    "example_zh": "一年中八月最热。",
+    "distractors": [
+      "～も",
+      "～に（时间点）",
+      "～たことがある"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n5-098",
+    "level": "N5",
+    "pattern": "～といっしょに",
+    "connection": "名词 + と一緒に",
+    "connection_type": "noun",
+    "register": "neutral",
+    "meaning": "表示「和…一起」。",
+    "example_jp": "友達と一緒に帰ります。",
+    "example_zh": "和朋友一起回家。",
+    "distractors": [
+      "～の～",
+      "～から～まで",
+      "～たい"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n5-099",
+    "level": "N5",
+    "pattern": "～にのる・～をおります",
+    "connection": "名词 + に乗る／名词 + を降りる",
+    "connection_type": "noun",
+    "register": "neutral",
+    "meaning": "表示乘坐、下车（交通工具）。",
+    "example_jp": "駅で電車を降ります。",
+    "example_zh": "在车站下电车。",
+    "distractors": [
+      "これ・それ・あれ・どれ",
+      "～と（并列）",
+      "～ながら"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n5-100",
+    "level": "N5",
+    "pattern": "～くする",
+    "connection": "イ形容词词干 + くする／ナ形容词 + にする",
+    "connection_type": "adjective",
+    "register": "neutral",
+    "meaning": "表示人为改变状态。",
+    "example_jp": "部屋を明るくしてください。",
+    "example_zh": "请把房间弄亮一点。",
+    "distractors": [
+      "この・その・あの・どの＋名词",
+      "～や～など",
+      "～より～のほうが"
+    ],
+    "bucket": 4
+  }
+]

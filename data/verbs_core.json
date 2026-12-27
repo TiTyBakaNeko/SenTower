@@ -1,0 +1,2818 @@
+[
+  {
+    "id": "vb-001",
+    "surface": "買う",
+    "reading": "かう",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "买"
+  },
+  {
+    "id": "vb-002",
+    "surface": "会う",
+    "reading": "あう",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "见面"
+  },
+  {
+    "id": "vb-003",
+    "surface": "歌う",
+    "reading": "うたう",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "唱歌"
+  },
+  {
+    "id": "vb-004",
+    "surface": "言う",
+    "reading": "いう",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "说"
+  },
+  {
+    "id": "vb-005",
+    "surface": "使う",
+    "reading": "つかう",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "使用"
+  },
+  {
+    "id": "vb-006",
+    "surface": "洗う",
+    "reading": "あらう",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "洗"
+  },
+  {
+    "id": "vb-007",
+    "surface": "待つ",
+    "reading": "まつ",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "等待"
+  },
+  {
+    "id": "vb-008",
+    "surface": "立つ",
+    "reading": "たつ",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "站立"
+  },
+  {
+    "id": "vb-009",
+    "surface": "持つ",
+    "reading": "もつ",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "持有"
+  },
+  {
+    "id": "vb-010",
+    "surface": "勝つ",
+    "reading": "かつ",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "获胜"
+  },
+  {
+    "id": "vb-011",
+    "surface": "取る",
+    "reading": "とる",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "拿取"
+  },
+  {
+    "id": "vb-012",
+    "surface": "乗る",
+    "reading": "のる",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "乘坐"
+  },
+  {
+    "id": "vb-013",
+    "surface": "帰る",
+    "reading": "かえる",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "回家（假一段）"
+  },
+  {
+    "id": "vb-014",
+    "surface": "入る",
+    "reading": "はいる",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "进入（假一段）"
+  },
+  {
+    "id": "vb-015",
+    "surface": "切る",
+    "reading": "きる",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "切（假一段）"
+  },
+  {
+    "id": "vb-016",
+    "surface": "走る",
+    "reading": "はしる",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "奔跑（假一段）"
+  },
+  {
+    "id": "vb-017",
+    "surface": "知る",
+    "reading": "しる",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "知道（假一段）"
+  },
+  {
+    "id": "vb-018",
+    "surface": "売る",
+    "reading": "うる",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "卖"
+  },
+  {
+    "id": "vb-019",
+    "surface": "降る",
+    "reading": "ふる",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "下（雨雪）"
+  },
+  {
+    "id": "vb-020",
+    "surface": "座る",
+    "reading": "すわる",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "坐"
+  },
+  {
+    "id": "vb-021",
+    "surface": "作る",
+    "reading": "つくる",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "制作"
+  },
+  {
+    "id": "vb-022",
+    "surface": "書く",
+    "reading": "かく",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "写"
+  },
+  {
+    "id": "vb-023",
+    "surface": "聞く",
+    "reading": "きく",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "听/问"
+  },
+  {
+    "id": "vb-024",
+    "surface": "歩く",
+    "reading": "あるく",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "步行"
+  },
+  {
+    "id": "vb-025",
+    "surface": "働く",
+    "reading": "はたらく",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "工作"
+  },
+  {
+    "id": "vb-026",
+    "surface": "引く",
+    "reading": "ひく",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "拉"
+  },
+  {
+    "id": "vb-027",
+    "surface": "咲く",
+    "reading": "さく",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "开花"
+  },
+  {
+    "id": "vb-028",
+    "surface": "置く",
+    "reading": "おく",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "放置"
+  },
+  {
+    "id": "vb-029",
+    "surface": "行く",
+    "reading": "いく",
+    "group": "godan_iku",
+    "level": "N5",
+    "meaning": "去（促音例外）"
+  },
+  {
+    "id": "vb-030",
+    "surface": "泳ぐ",
+    "reading": "およぐ",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "游泳"
+  },
+  {
+    "id": "vb-031",
+    "surface": "脱ぐ",
+    "reading": "ぬぐ",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "脱掉"
+  },
+  {
+    "id": "vb-032",
+    "surface": "急ぐ",
+    "reading": "いそぐ",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "赶快"
+  },
+  {
+    "id": "vb-033",
+    "surface": "読む",
+    "reading": "よむ",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "读"
+  },
+  {
+    "id": "vb-034",
+    "surface": "飲む",
+    "reading": "のむ",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "喝"
+  },
+  {
+    "id": "vb-035",
+    "surface": "休む",
+    "reading": "やすむ",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "休息"
+  },
+  {
+    "id": "vb-036",
+    "surface": "住む",
+    "reading": "すむ",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "居住"
+  },
+  {
+    "id": "vb-037",
+    "surface": "頼む",
+    "reading": "たのむ",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "拜托"
+  },
+  {
+    "id": "vb-038",
+    "surface": "遊ぶ",
+    "reading": "あそぶ",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "玩耍"
+  },
+  {
+    "id": "vb-039",
+    "surface": "呼ぶ",
+    "reading": "よぶ",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "呼叫"
+  },
+  {
+    "id": "vb-040",
+    "surface": "飛ぶ",
+    "reading": "とぶ",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "飞"
+  },
+  {
+    "id": "vb-041",
+    "surface": "死ぬ",
+    "reading": "しぬ",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "死（唯一ぬ行五段）"
+  },
+  {
+    "id": "vb-042",
+    "surface": "話す",
+    "reading": "はなす",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "说话"
+  },
+  {
+    "id": "vb-043",
+    "surface": "出す",
+    "reading": "だす",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "拿出"
+  },
+  {
+    "id": "vb-044",
+    "surface": "貸す",
+    "reading": "かす",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "借出"
+  },
+  {
+    "id": "vb-045",
+    "surface": "押す",
+    "reading": "おす",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "推"
+  },
+  {
+    "id": "vb-046",
+    "surface": "消す",
+    "reading": "けす",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "关掉/擦除"
+  },
+  {
+    "id": "vb-047",
+    "surface": "返す",
+    "reading": "かえす",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "归还"
+  },
+  {
+    "id": "vb-048",
+    "surface": "渡す",
+    "reading": "わたす",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "递交"
+  },
+  {
+    "id": "vb-049",
+    "surface": "食べる",
+    "reading": "たべる",
+    "group": "ichidan",
+    "level": "N5",
+    "meaning": "吃"
+  },
+  {
+    "id": "vb-050",
+    "surface": "見る",
+    "reading": "みる",
+    "group": "ichidan",
+    "level": "N5",
+    "meaning": "看"
+  },
+  {
+    "id": "vb-051",
+    "surface": "起きる",
+    "reading": "おきる",
+    "group": "ichidan",
+    "level": "N5",
+    "meaning": "起床"
+  },
+  {
+    "id": "vb-052",
+    "surface": "寝る",
+    "reading": "ねる",
+    "group": "ichidan",
+    "level": "N5",
+    "meaning": "睡觉"
+  },
+  {
+    "id": "vb-053",
+    "surface": "開ける",
+    "reading": "あける",
+    "group": "ichidan",
+    "level": "N5",
+    "meaning": "打开"
+  },
+  {
+    "id": "vb-054",
+    "surface": "閉める",
+    "reading": "しめる",
+    "group": "ichidan",
+    "level": "N5",
+    "meaning": "关闭"
+  },
+  {
+    "id": "vb-055",
+    "surface": "教える",
+    "reading": "おしえる",
+    "group": "ichidan",
+    "level": "N5",
+    "meaning": "教"
+  },
+  {
+    "id": "vb-056",
+    "surface": "借りる",
+    "reading": "かりる",
+    "group": "ichidan",
+    "level": "N5",
+    "meaning": "借入"
+  },
+  {
+    "id": "vb-057",
+    "surface": "着る",
+    "reading": "きる",
+    "group": "ichidan",
+    "level": "N5",
+    "meaning": "穿"
+  },
+  {
+    "id": "vb-058",
+    "surface": "出る",
+    "reading": "でる",
+    "group": "ichidan",
+    "level": "N5",
+    "meaning": "出去"
+  },
+  {
+    "id": "vb-059",
+    "surface": "忘れる",
+    "reading": "わすれる",
+    "group": "ichidan",
+    "level": "N5",
+    "meaning": "忘记"
+  },
+  {
+    "id": "vb-060",
+    "surface": "覚える",
+    "reading": "おぼえる",
+    "group": "ichidan",
+    "level": "N5",
+    "meaning": "记住"
+  },
+  {
+    "id": "vb-061",
+    "surface": "浴びる",
+    "reading": "あびる",
+    "group": "ichidan",
+    "level": "N5",
+    "meaning": "淋浴"
+  },
+  {
+    "id": "vb-062",
+    "surface": "降りる",
+    "reading": "おりる",
+    "group": "ichidan",
+    "level": "N5",
+    "meaning": "下车/下来"
+  },
+  {
+    "id": "vb-063",
+    "surface": "答える",
+    "reading": "こたえる",
+    "group": "ichidan",
+    "level": "N5",
+    "meaning": "回答"
+  },
+  {
+    "id": "vb-064",
+    "surface": "並べる",
+    "reading": "ならべる",
+    "group": "ichidan",
+    "level": "N5",
+    "meaning": "排列"
+  },
+  {
+    "id": "vb-065",
+    "surface": "来る",
+    "reading": "くる",
+    "group": "kuru",
+    "level": "N5",
+    "meaning": "来（カ变）"
+  },
+  {
+    "id": "vb-066",
+    "surface": "する",
+    "reading": "する",
+    "group": "suru",
+    "level": "N5",
+    "meaning": "做（サ变）"
+  },
+  {
+    "id": "vb-067",
+    "surface": "勉強する",
+    "reading": "べんきょうする",
+    "group": "suru_compound",
+    "level": "N5",
+    "meaning": "学习"
+  },
+  {
+    "id": "vb-068",
+    "surface": "散歩する",
+    "reading": "さんぽする",
+    "group": "suru_compound",
+    "level": "N5",
+    "meaning": "散步"
+  },
+  {
+    "id": "vb-069",
+    "surface": "練習する",
+    "reading": "れんしゅうする",
+    "group": "suru_compound",
+    "level": "N5",
+    "meaning": "练习"
+  },
+  {
+    "id": "vb-070",
+    "surface": "旅行する",
+    "reading": "りょこうする",
+    "group": "suru_compound",
+    "level": "N5",
+    "meaning": "旅行"
+  },
+  {
+    "id": "vb-071",
+    "surface": "料理する",
+    "reading": "りょうりする",
+    "group": "suru_compound",
+    "level": "N5",
+    "meaning": "做饭"
+  },
+  {
+    "id": "vb-072",
+    "surface": "結婚する",
+    "reading": "けっこんする",
+    "group": "suru_compound",
+    "level": "N5",
+    "meaning": "结婚"
+  },
+  {
+    "id": "vb-073",
+    "surface": "高い",
+    "reading": "たかい",
+    "group": "i_adj",
+    "level": "N5",
+    "meaning": "高/贵"
+  },
+  {
+    "id": "vb-074",
+    "surface": "安い",
+    "reading": "やすい",
+    "group": "i_adj",
+    "level": "N5",
+    "meaning": "便宜"
+  },
+  {
+    "id": "vb-075",
+    "surface": "大きい",
+    "reading": "おおきい",
+    "group": "i_adj",
+    "level": "N5",
+    "meaning": "大"
+  },
+  {
+    "id": "vb-076",
+    "surface": "小さい",
+    "reading": "ちいさい",
+    "group": "i_adj",
+    "level": "N5",
+    "meaning": "小"
+  },
+  {
+    "id": "vb-077",
+    "surface": "新しい",
+    "reading": "あたらしい",
+    "group": "i_adj",
+    "level": "N5",
+    "meaning": "新"
+  },
+  {
+    "id": "vb-078",
+    "surface": "古い",
+    "reading": "ふるい",
+    "group": "i_adj",
+    "level": "N5",
+    "meaning": "旧"
+  },
+  {
+    "id": "vb-079",
+    "surface": "暑い",
+    "reading": "あつい",
+    "group": "i_adj",
+    "level": "N5",
+    "meaning": "热（天气）"
+  },
+  {
+    "id": "vb-080",
+    "surface": "寒い",
+    "reading": "さむい",
+    "group": "i_adj",
+    "level": "N5",
+    "meaning": "冷（天气）"
+  },
+  {
+    "id": "vb-081",
+    "surface": "忙しい",
+    "reading": "いそがしい",
+    "group": "i_adj",
+    "level": "N5",
+    "meaning": "忙碌"
+  },
+  {
+    "id": "vb-082",
+    "surface": "楽しい",
+    "reading": "たのしい",
+    "group": "i_adj",
+    "level": "N5",
+    "meaning": "愉快"
+  },
+  {
+    "id": "vb-083",
+    "surface": "難しい",
+    "reading": "むずかしい",
+    "group": "i_adj",
+    "level": "N5",
+    "meaning": "困难"
+  },
+  {
+    "id": "vb-084",
+    "surface": "易しい",
+    "reading": "やさしい",
+    "group": "i_adj",
+    "level": "N5",
+    "meaning": "容易"
+  },
+  {
+    "id": "vb-085",
+    "surface": "いい",
+    "reading": "いい",
+    "group": "i_adj_ii",
+    "level": "N5",
+    "meaning": "好（よい原型变化）"
+  },
+  {
+    "id": "vb-086",
+    "surface": "美しい",
+    "reading": "うつくしい",
+    "group": "i_adj",
+    "level": "N4",
+    "meaning": "美丽"
+  },
+  {
+    "id": "vb-087",
+    "surface": "危ない",
+    "reading": "あぶない",
+    "group": "i_adj",
+    "level": "N4",
+    "meaning": "危险"
+  },
+  {
+    "id": "vb-088",
+    "surface": "詳しい",
+    "reading": "くわしい",
+    "group": "i_adj",
+    "level": "N3",
+    "meaning": "详细/熟悉"
+  },
+  {
+    "id": "vb-089",
+    "surface": "厳しい",
+    "reading": "きびしい",
+    "group": "i_adj",
+    "level": "N3",
+    "meaning": "严格"
+  },
+  {
+    "id": "vb-090",
+    "surface": "寂しい",
+    "reading": "さびしい",
+    "group": "i_adj",
+    "level": "N4",
+    "meaning": "寂寞"
+  },
+  {
+    "id": "vb-091",
+    "surface": "静か",
+    "reading": "しずか",
+    "group": "na_adj",
+    "level": "N5",
+    "meaning": "安静"
+  },
+  {
+    "id": "vb-092",
+    "surface": "有名",
+    "reading": "ゆうめい",
+    "group": "na_adj",
+    "level": "N5",
+    "meaning": "有名"
+  },
+  {
+    "id": "vb-093",
+    "surface": "元気",
+    "reading": "げんき",
+    "group": "na_adj",
+    "level": "N5",
+    "meaning": "精神"
+  },
+  {
+    "id": "vb-094",
+    "surface": "便利",
+    "reading": "べんり",
+    "group": "na_adj",
+    "level": "N5",
+    "meaning": "方便"
+  },
+  {
+    "id": "vb-095",
+    "surface": "簡単",
+    "reading": "かんたん",
+    "group": "na_adj",
+    "level": "N5",
+    "meaning": "简单"
+  },
+  {
+    "id": "vb-096",
+    "surface": "好き",
+    "reading": "すき",
+    "group": "na_adj",
+    "level": "N5",
+    "meaning": "喜欢"
+  },
+  {
+    "id": "vb-097",
+    "surface": "きれい",
+    "reading": "きれい",
+    "group": "na_adj",
+    "level": "N5",
+    "meaning": "漂亮/干净（假い形）"
+  },
+  {
+    "id": "vb-098",
+    "surface": "丁寧",
+    "reading": "ていねい",
+    "group": "na_adj",
+    "level": "N4",
+    "meaning": "礼貌/细致"
+  },
+  {
+    "id": "vb-099",
+    "surface": "特別",
+    "reading": "とくべつ",
+    "group": "na_adj",
+    "level": "N4",
+    "meaning": "特别"
+  },
+  {
+    "id": "vb-100",
+    "surface": "必要",
+    "reading": "ひつよう",
+    "group": "na_adj",
+    "level": "N4",
+    "meaning": "必要"
+  },
+  {
+    "id": "vb-101",
+    "surface": "笑う",
+    "reading": "わらう",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "笑"
+  },
+  {
+    "id": "vb-102",
+    "surface": "払う",
+    "reading": "はらう",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "支付"
+  },
+  {
+    "id": "vb-103",
+    "surface": "習う",
+    "reading": "ならう",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "学习（向人）"
+  },
+  {
+    "id": "vb-104",
+    "surface": "手伝う",
+    "reading": "てつだう",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "帮忙"
+  },
+  {
+    "id": "vb-105",
+    "surface": "選ぶ",
+    "reading": "えらぶ",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "选择"
+  },
+  {
+    "id": "vb-106",
+    "surface": "運ぶ",
+    "reading": "はこぶ",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "搬运"
+  },
+  {
+    "id": "vb-107",
+    "surface": "噛む",
+    "reading": "かむ",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "咬"
+  },
+  {
+    "id": "vb-108",
+    "surface": "盗む",
+    "reading": "ぬすむ",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "偷"
+  },
+  {
+    "id": "vb-109",
+    "surface": "進む",
+    "reading": "すすむ",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "前进"
+  },
+  {
+    "id": "vb-110",
+    "surface": "届く",
+    "reading": "とどく",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "送到"
+  },
+  {
+    "id": "vb-111",
+    "surface": "動く",
+    "reading": "うごく",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "移动"
+  },
+  {
+    "id": "vb-112",
+    "surface": "焼く",
+    "reading": "やく",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "烤/烧"
+  },
+  {
+    "id": "vb-113",
+    "surface": "驚く",
+    "reading": "おどろく",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "惊讶"
+  },
+  {
+    "id": "vb-114",
+    "surface": "注ぐ",
+    "reading": "そそぐ",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "倒入"
+  },
+  {
+    "id": "vb-115",
+    "surface": "騒ぐ",
+    "reading": "さわぐ",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "喧闹"
+  },
+  {
+    "id": "vb-116",
+    "surface": "残る",
+    "reading": "のこる",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "残留"
+  },
+  {
+    "id": "vb-117",
+    "surface": "踊る",
+    "reading": "おどる",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "跳舞"
+  },
+  {
+    "id": "vb-118",
+    "surface": "祈る",
+    "reading": "いのる",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "祈祷"
+  },
+  {
+    "id": "vb-119",
+    "surface": "滑る",
+    "reading": "すべる",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "滑（假一段）"
+  },
+  {
+    "id": "vb-120",
+    "surface": "しゃべる",
+    "reading": "しゃべる",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "聊天（假一段）"
+  },
+  {
+    "id": "vb-121",
+    "surface": "探す",
+    "reading": "さがす",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "寻找"
+  },
+  {
+    "id": "vb-122",
+    "surface": "落とす",
+    "reading": "おとす",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "弄掉"
+  },
+  {
+    "id": "vb-123",
+    "surface": "直す",
+    "reading": "なおす",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "修理/改正"
+  },
+  {
+    "id": "vb-124",
+    "surface": "集める",
+    "reading": "あつめる",
+    "group": "ichidan",
+    "level": "N4",
+    "meaning": "收集"
+  },
+  {
+    "id": "vb-125",
+    "surface": "決める",
+    "reading": "きめる",
+    "group": "ichidan",
+    "level": "N4",
+    "meaning": "决定"
+  },
+  {
+    "id": "vb-126",
+    "surface": "調べる",
+    "reading": "しらべる",
+    "group": "ichidan",
+    "level": "N4",
+    "meaning": "调查"
+  },
+  {
+    "id": "vb-127",
+    "surface": "続ける",
+    "reading": "つづける",
+    "group": "ichidan",
+    "level": "N4",
+    "meaning": "继续"
+  },
+  {
+    "id": "vb-128",
+    "surface": "届ける",
+    "reading": "とどける",
+    "group": "ichidan",
+    "level": "N4",
+    "meaning": "送到（他）"
+  },
+  {
+    "id": "vb-129",
+    "surface": "育てる",
+    "reading": "そだてる",
+    "group": "ichidan",
+    "level": "N4",
+    "meaning": "养育"
+  },
+  {
+    "id": "vb-130",
+    "surface": "変える",
+    "reading": "かえる",
+    "group": "ichidan",
+    "level": "N4",
+    "meaning": "改变"
+  },
+  {
+    "id": "vb-131",
+    "surface": "伝える",
+    "reading": "つたえる",
+    "group": "ichidan",
+    "level": "N4",
+    "meaning": "传达"
+  },
+  {
+    "id": "vb-132",
+    "surface": "準備する",
+    "reading": "じゅんびする",
+    "group": "suru_compound",
+    "level": "N4",
+    "meaning": "准备"
+  },
+  {
+    "id": "vb-133",
+    "surface": "説明する",
+    "reading": "せつめいする",
+    "group": "suru_compound",
+    "level": "N4",
+    "meaning": "说明"
+  },
+  {
+    "id": "vb-134",
+    "surface": "案内する",
+    "reading": "あんないする",
+    "group": "suru_compound",
+    "level": "N4",
+    "meaning": "向导/带路"
+  },
+  {
+    "id": "vb-135",
+    "surface": "相談する",
+    "reading": "そうだんする",
+    "group": "suru_compound",
+    "level": "N4",
+    "meaning": "商量"
+  },
+  {
+    "id": "vb-136",
+    "surface": "失敗する",
+    "reading": "しっぱいする",
+    "group": "suru_compound",
+    "level": "N4",
+    "meaning": "失败"
+  },
+  {
+    "id": "vb-137",
+    "surface": "成功する",
+    "reading": "せいこうする",
+    "group": "suru_compound",
+    "level": "N4",
+    "meaning": "成功"
+  },
+  {
+    "id": "vb-138",
+    "surface": "守る",
+    "reading": "まもる",
+    "group": "godan",
+    "level": "N3",
+    "meaning": "守护"
+  },
+  {
+    "id": "vb-139",
+    "surface": "破る",
+    "reading": "やぶる",
+    "group": "godan",
+    "level": "N3",
+    "meaning": "撕破/打破"
+  },
+  {
+    "id": "vb-140",
+    "surface": "許す",
+    "reading": "ゆるす",
+    "group": "godan",
+    "level": "N3",
+    "meaning": "原谅"
+  },
+  {
+    "id": "vb-141",
+    "surface": "目指す",
+    "reading": "めざす",
+    "group": "godan",
+    "level": "N3",
+    "meaning": "以…为目标"
+  },
+  {
+    "id": "vb-142",
+    "surface": "示す",
+    "reading": "しめす",
+    "group": "godan",
+    "level": "N3",
+    "meaning": "表示/展示"
+  },
+  {
+    "id": "vb-143",
+    "surface": "満たす",
+    "reading": "みたす",
+    "group": "godan",
+    "level": "N3",
+    "meaning": "满足"
+  },
+  {
+    "id": "vb-144",
+    "surface": "築く",
+    "reading": "きずく",
+    "group": "godan",
+    "level": "N3",
+    "meaning": "构筑"
+  },
+  {
+    "id": "vb-145",
+    "surface": "防ぐ",
+    "reading": "ふせぐ",
+    "group": "godan",
+    "level": "N3",
+    "meaning": "防止"
+  },
+  {
+    "id": "vb-146",
+    "surface": "望む",
+    "reading": "のぞむ",
+    "group": "godan",
+    "level": "N3",
+    "meaning": "期望"
+  },
+  {
+    "id": "vb-147",
+    "surface": "学ぶ",
+    "reading": "まなぶ",
+    "group": "godan",
+    "level": "N3",
+    "meaning": "学习"
+  },
+  {
+    "id": "vb-148",
+    "surface": "結ぶ",
+    "reading": "むすぶ",
+    "group": "godan",
+    "level": "N3",
+    "meaning": "系/缔结"
+  },
+  {
+    "id": "vb-149",
+    "surface": "戦う",
+    "reading": "たたかう",
+    "group": "godan",
+    "level": "N3",
+    "meaning": "战斗"
+  },
+  {
+    "id": "vb-150",
+    "surface": "失う",
+    "reading": "うしなう",
+    "group": "godan",
+    "level": "N3",
+    "meaning": "失去"
+  },
+  {
+    "id": "vb-151",
+    "surface": "疑う",
+    "reading": "うたがう",
+    "group": "godan",
+    "level": "N3",
+    "meaning": "怀疑"
+  },
+  {
+    "id": "vb-152",
+    "surface": "焦る",
+    "reading": "あせる",
+    "group": "godan",
+    "level": "N3",
+    "meaning": "焦躁（假一段）"
+  },
+  {
+    "id": "vb-153",
+    "surface": "限る",
+    "reading": "かぎる",
+    "group": "godan",
+    "level": "N3",
+    "meaning": "限制（假一段）"
+  },
+  {
+    "id": "vb-154",
+    "surface": "認める",
+    "reading": "みとめる",
+    "group": "ichidan",
+    "level": "N3",
+    "meaning": "承认/认可"
+  },
+  {
+    "id": "vb-155",
+    "surface": "進める",
+    "reading": "すすめる",
+    "group": "ichidan",
+    "level": "N3",
+    "meaning": "推进"
+  },
+  {
+    "id": "vb-156",
+    "surface": "求める",
+    "reading": "もとめる",
+    "group": "ichidan",
+    "level": "N3",
+    "meaning": "追求/要求"
+  },
+  {
+    "id": "vb-157",
+    "surface": "信じる",
+    "reading": "しんじる",
+    "group": "ichidan",
+    "level": "N3",
+    "meaning": "相信"
+  },
+  {
+    "id": "vb-158",
+    "surface": "感じる",
+    "reading": "かんじる",
+    "group": "ichidan",
+    "level": "N3",
+    "meaning": "感觉"
+  },
+  {
+    "id": "vb-159",
+    "surface": "比べる",
+    "reading": "くらべる",
+    "group": "ichidan",
+    "level": "N3",
+    "meaning": "比较"
+  },
+  {
+    "id": "vb-160",
+    "surface": "抑える",
+    "reading": "おさえる",
+    "group": "ichidan",
+    "level": "N3",
+    "meaning": "抑制"
+  },
+  {
+    "id": "vb-161",
+    "surface": "確認する",
+    "reading": "かくにんする",
+    "group": "suru_compound",
+    "level": "N3",
+    "meaning": "确认"
+  },
+  {
+    "id": "vb-162",
+    "surface": "解決する",
+    "reading": "かいけつする",
+    "group": "suru_compound",
+    "level": "N3",
+    "meaning": "解决"
+  },
+  {
+    "id": "vb-163",
+    "surface": "参加する",
+    "reading": "さんかする",
+    "group": "suru_compound",
+    "level": "N3",
+    "meaning": "参加"
+  },
+  {
+    "id": "vb-164",
+    "surface": "表現する",
+    "reading": "ひょうげんする",
+    "group": "suru_compound",
+    "level": "N3",
+    "meaning": "表达"
+  },
+  {
+    "id": "vb-165",
+    "surface": "損なう",
+    "reading": "そこなう",
+    "group": "godan",
+    "level": "N2",
+    "meaning": "损害"
+  },
+  {
+    "id": "vb-166",
+    "surface": "伴う",
+    "reading": "ともなう",
+    "group": "godan",
+    "level": "N2",
+    "meaning": "伴随"
+  },
+  {
+    "id": "vb-167",
+    "surface": "補う",
+    "reading": "おぎなう",
+    "group": "godan",
+    "level": "N2",
+    "meaning": "弥补"
+  },
+  {
+    "id": "vb-168",
+    "surface": "担う",
+    "reading": "になう",
+    "group": "godan",
+    "level": "N2",
+    "meaning": "承担"
+  },
+  {
+    "id": "vb-169",
+    "surface": "妨げる",
+    "reading": "さまたげる",
+    "group": "ichidan",
+    "level": "N2",
+    "meaning": "妨碍"
+  },
+  {
+    "id": "vb-170",
+    "surface": "促す",
+    "reading": "うながす",
+    "group": "godan",
+    "level": "N2",
+    "meaning": "敦促"
+  },
+  {
+    "id": "vb-171",
+    "surface": "及ぼす",
+    "reading": "およぼす",
+    "group": "godan",
+    "level": "N2",
+    "meaning": "波及/产生影响"
+  },
+  {
+    "id": "vb-172",
+    "surface": "貫く",
+    "reading": "つらぬく",
+    "group": "godan",
+    "level": "N2",
+    "meaning": "贯彻"
+  },
+  {
+    "id": "vb-173",
+    "surface": "描く",
+    "reading": "えがく",
+    "group": "godan",
+    "level": "N2",
+    "meaning": "描绘"
+  },
+  {
+    "id": "vb-174",
+    "surface": "踏む",
+    "reading": "ふむ",
+    "group": "godan",
+    "level": "N2",
+    "meaning": "踩/履行"
+  },
+  {
+    "id": "vb-175",
+    "surface": "臨む",
+    "reading": "のぞむ",
+    "group": "godan",
+    "level": "N2",
+    "meaning": "面对/出席"
+  },
+  {
+    "id": "vb-176",
+    "surface": "誇張する",
+    "reading": "こちょうする",
+    "group": "suru_compound",
+    "level": "N2",
+    "meaning": "夸张"
+  },
+  {
+    "id": "vb-177",
+    "surface": "検討する",
+    "reading": "けんとうする",
+    "group": "suru_compound",
+    "level": "N2",
+    "meaning": "探讨"
+  },
+  {
+    "id": "vb-178",
+    "surface": "維持する",
+    "reading": "いじする",
+    "group": "suru_compound",
+    "level": "N2",
+    "meaning": "维持"
+  },
+  {
+    "id": "vb-179",
+    "surface": "導入する",
+    "reading": "どうにゅうする",
+    "group": "suru_compound",
+    "level": "N2",
+    "meaning": "导入/引进"
+  },
+  {
+    "id": "vb-180",
+    "surface": "継続する",
+    "reading": "けいぞくする",
+    "group": "suru_compound",
+    "level": "N2",
+    "meaning": "持续"
+  },
+  {
+    "id": "vb-181",
+    "surface": "把握する",
+    "reading": "はあくする",
+    "group": "suru_compound",
+    "level": "N2",
+    "meaning": "把握"
+  },
+  {
+    "id": "vb-182",
+    "surface": "免れる",
+    "reading": "まぬがれる",
+    "group": "ichidan",
+    "level": "N1",
+    "meaning": "免除/避免"
+  },
+  {
+    "id": "vb-183",
+    "surface": "講じる",
+    "reading": "こうじる",
+    "group": "ichidan",
+    "level": "N1",
+    "meaning": "采取（对策）"
+  },
+  {
+    "id": "vb-184",
+    "surface": "禁じる",
+    "reading": "きんじる",
+    "group": "ichidan",
+    "level": "N1",
+    "meaning": "禁止"
+  },
+  {
+    "id": "vb-185",
+    "surface": "省みる",
+    "reading": "かえりみる",
+    "group": "ichidan",
+    "level": "N1",
+    "meaning": "反省"
+  },
+  {
+    "id": "vb-186",
+    "surface": "委ねる",
+    "reading": "ゆだねる",
+    "group": "ichidan",
+    "level": "N1",
+    "meaning": "委托"
+  },
+  {
+    "id": "vb-187",
+    "surface": "掲げる",
+    "reading": "かかげる",
+    "group": "ichidan",
+    "level": "N1",
+    "meaning": "高举/提出"
+  },
+  {
+    "id": "vb-188",
+    "surface": "覆す",
+    "reading": "くつがえす",
+    "group": "godan",
+    "level": "N1",
+    "meaning": "推翻"
+  },
+  {
+    "id": "vb-189",
+    "surface": "費やす",
+    "reading": "ついやす",
+    "group": "godan",
+    "level": "N1",
+    "meaning": "耗费"
+  },
+  {
+    "id": "vb-190",
+    "surface": "培う",
+    "reading": "つちかう",
+    "group": "godan",
+    "level": "N1",
+    "meaning": "培养"
+  },
+  {
+    "id": "vb-191",
+    "surface": "阻む",
+    "reading": "はばむ",
+    "group": "godan",
+    "level": "N1",
+    "meaning": "阻碍"
+  },
+  {
+    "id": "vb-192",
+    "surface": "購う",
+    "reading": "あがなう",
+    "group": "godan",
+    "level": "N1",
+    "meaning": "购买/赎回"
+  },
+  {
+    "id": "vb-193",
+    "surface": "怠る",
+    "reading": "おこたる",
+    "group": "godan",
+    "level": "N1",
+    "meaning": "疏忽/怠慢"
+  },
+  {
+    "id": "vb-194",
+    "surface": "顧みる",
+    "reading": "かえりみる",
+    "group": "ichidan",
+    "level": "N1",
+    "meaning": "回顾"
+  },
+  {
+    "id": "vb-195",
+    "surface": "断念する",
+    "reading": "だんねんする",
+    "group": "suru_compound",
+    "level": "N1",
+    "meaning": "放弃"
+  },
+  {
+    "id": "vb-196",
+    "surface": "撤回する",
+    "reading": "てっかいする",
+    "group": "suru_compound",
+    "level": "N1",
+    "meaning": "撤回"
+  },
+  {
+    "id": "vb-197",
+    "surface": "遂行する",
+    "reading": "すいこうする",
+    "group": "suru_compound",
+    "level": "N1",
+    "meaning": "执行"
+  },
+  {
+    "id": "vb-198",
+    "surface": "譲歩する",
+    "reading": "じょうほする",
+    "group": "suru_compound",
+    "level": "N1",
+    "meaning": "让步"
+  },
+  {
+    "id": "vb-199",
+    "surface": "容認する",
+    "reading": "ようにんする",
+    "group": "suru_compound",
+    "level": "N1",
+    "meaning": "容许/承认"
+  },
+  {
+    "id": "vb-200",
+    "surface": "払拭する",
+    "reading": "ふっしょくする",
+    "group": "suru_compound",
+    "level": "N1",
+    "meaning": "扫除/消除"
+  },
+  {
+    "id": "vb-201",
+    "surface": "顕著",
+    "reading": "けんちょ",
+    "group": "na_adj",
+    "level": "N1",
+    "meaning": "显著"
+  },
+  {
+    "id": "vb-202",
+    "surface": "不可欠",
+    "reading": "ふかけつ",
+    "group": "na_adj",
+    "level": "N1",
+    "meaning": "不可或缺"
+  },
+  {
+    "id": "vb-203",
+    "surface": "厳格",
+    "reading": "げんかく",
+    "group": "na_adj",
+    "level": "N1",
+    "meaning": "严格"
+  },
+  {
+    "id": "vb-204",
+    "surface": "吸う",
+    "reading": "すう",
+    "group": "godan",
+    "level": "N5",
+    "meaning": "吸/抽"
+  },
+  {
+    "id": "vb-205",
+    "surface": "折る",
+    "reading": "おる",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "折断"
+  },
+  {
+    "id": "vb-206",
+    "surface": "捨てる",
+    "reading": "すてる",
+    "group": "ichidan",
+    "level": "N4",
+    "meaning": "丢弃"
+  },
+  {
+    "id": "vb-207",
+    "surface": "拾う",
+    "reading": "ひろう",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "捡起"
+  },
+  {
+    "id": "vb-208",
+    "surface": "慣れる",
+    "reading": "なれる",
+    "group": "ichidan",
+    "level": "N4",
+    "meaning": "习惯"
+  },
+  {
+    "id": "vb-209",
+    "surface": "焼ける",
+    "reading": "やける",
+    "group": "ichidan",
+    "level": "N4",
+    "meaning": "烤熟/烧着"
+  },
+  {
+    "id": "vb-210",
+    "surface": "冷える",
+    "reading": "ひえる",
+    "group": "ichidan",
+    "level": "N4",
+    "meaning": "变凉"
+  },
+  {
+    "id": "vb-211",
+    "surface": "温める",
+    "reading": "あたためる",
+    "group": "ichidan",
+    "level": "N4",
+    "meaning": "加热"
+  },
+  {
+    "id": "vb-212",
+    "surface": "沸く",
+    "reading": "わく",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "沸腾"
+  },
+  {
+    "id": "vb-213",
+    "surface": "鳴る",
+    "reading": "なる",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "鸣响"
+  },
+  {
+    "id": "vb-214",
+    "surface": "揺れる",
+    "reading": "ゆれる",
+    "group": "ichidan",
+    "level": "N4",
+    "meaning": "摇晃"
+  },
+  {
+    "id": "vb-215",
+    "surface": "転ぶ",
+    "reading": "ころぶ",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "摔倒"
+  },
+  {
+    "id": "vb-216",
+    "surface": "蹴る",
+    "reading": "ける",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "踢（假一段）"
+  },
+  {
+    "id": "vb-217",
+    "surface": "握る",
+    "reading": "にぎる",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "握住（假一段）"
+  },
+  {
+    "id": "vb-218",
+    "surface": "参る",
+    "reading": "まいる",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "去/来（自谦假一段）"
+  },
+  {
+    "id": "vb-219",
+    "surface": "減る",
+    "reading": "へる",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "减少（假一段）"
+  },
+  {
+    "id": "vb-220",
+    "surface": "増える",
+    "reading": "ふえる",
+    "group": "ichidan",
+    "level": "N4",
+    "meaning": "增加"
+  },
+  {
+    "id": "vb-221",
+    "surface": "建てる",
+    "reading": "たてる",
+    "group": "ichidan",
+    "level": "N4",
+    "meaning": "建造"
+  },
+  {
+    "id": "vb-222",
+    "surface": "壊す",
+    "reading": "こわす",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "弄坏"
+  },
+  {
+    "id": "vb-223",
+    "surface": "壊れる",
+    "reading": "こわれる",
+    "group": "ichidan",
+    "level": "N4",
+    "meaning": "损坏"
+  },
+  {
+    "id": "vb-224",
+    "surface": "汚す",
+    "reading": "よごす",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "弄脏"
+  },
+  {
+    "id": "vb-225",
+    "surface": "汚れる",
+    "reading": "よごれる",
+    "group": "ichidan",
+    "level": "N4",
+    "meaning": "变脏"
+  },
+  {
+    "id": "vb-226",
+    "surface": "濡れる",
+    "reading": "ぬれる",
+    "group": "ichidan",
+    "level": "N4",
+    "meaning": "淋湿"
+  },
+  {
+    "id": "vb-227",
+    "surface": "乾く",
+    "reading": "かわく",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "变干"
+  },
+  {
+    "id": "vb-228",
+    "surface": "折れる",
+    "reading": "おれる",
+    "group": "ichidan",
+    "level": "N4",
+    "meaning": "折断（自动）"
+  },
+  {
+    "id": "vb-229",
+    "surface": "割れる",
+    "reading": "われる",
+    "group": "ichidan",
+    "level": "N4",
+    "meaning": "碎裂"
+  },
+  {
+    "id": "vb-230",
+    "surface": "割る",
+    "reading": "わる",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "打破/切分"
+  },
+  {
+    "id": "vb-231",
+    "surface": "飾る",
+    "reading": "かざる",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "装饰"
+  },
+  {
+    "id": "vb-232",
+    "surface": "謝る",
+    "reading": "あやまる",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "道歉"
+  },
+  {
+    "id": "vb-233",
+    "surface": "褒める",
+    "reading": "ほめる",
+    "group": "ichidan",
+    "level": "N4",
+    "meaning": "表扬"
+  },
+  {
+    "id": "vb-234",
+    "surface": "叱る",
+    "reading": "しかる",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "斥责"
+  },
+  {
+    "id": "vb-235",
+    "surface": "誘う",
+    "reading": "さそう",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "邀请"
+  },
+  {
+    "id": "vb-236",
+    "surface": "断る",
+    "reading": "ことわる",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "拒绝"
+  },
+  {
+    "id": "vb-237",
+    "surface": "包む",
+    "reading": "つつむ",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "包裹"
+  },
+  {
+    "id": "vb-238",
+    "surface": "畳む",
+    "reading": "たたむ",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "折叠"
+  },
+  {
+    "id": "vb-239",
+    "surface": "量る",
+    "reading": "はかる",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "测量"
+  },
+  {
+    "id": "vb-240",
+    "surface": "数える",
+    "reading": "かぞえる",
+    "group": "ichidan",
+    "level": "N4",
+    "meaning": "数数"
+  },
+  {
+    "id": "vb-241",
+    "surface": "申し込む",
+    "reading": "もうしこむ",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "申请/报名"
+  },
+  {
+    "id": "vb-242",
+    "surface": "引っ越す",
+    "reading": "ひっこす",
+    "group": "godan",
+    "level": "N4",
+    "meaning": "搬家"
+  },
+  {
+    "id": "vb-243",
+    "surface": "卒業する",
+    "reading": "そつぎょうする",
+    "group": "suru_compound",
+    "level": "N4",
+    "meaning": "毕业"
+  },
+  {
+    "id": "vb-244",
+    "surface": "予約する",
+    "reading": "よやくする",
+    "group": "suru_compound",
+    "level": "N4",
+    "meaning": "预约"
+  },
+  {
+    "id": "vb-245",
+    "surface": "翻訳する",
+    "reading": "ほんやくする",
+    "group": "suru_compound",
+    "level": "N4",
+    "meaning": "翻译"
+  },
+  {
+    "id": "vb-246",
+    "surface": "抱える",
+    "reading": "かかえる",
+    "group": "ichidan",
+    "level": "N3",
+    "meaning": "抱着/面临"
+  },
+  {
+    "id": "vb-247",
+    "surface": "加える",
+    "reading": "くわえる",
+    "group": "ichidan",
+    "level": "N3",
+    "meaning": "添加"
+  },
+  {
+    "id": "vb-248",
+    "surface": "支える",
+    "reading": "ささえる",
+    "group": "ichidan",
+    "level": "N3",
+    "meaning": "支撑"
+  },
+  {
+    "id": "vb-249",
+    "surface": "整える",
+    "reading": "ととのえる",
+    "group": "ichidan",
+    "level": "N3",
+    "meaning": "整理/调理"
+  },
+  {
+    "id": "vb-250",
+    "surface": "迎える",
+    "reading": "むかえる",
+    "group": "ichidan",
+    "level": "N3",
+    "meaning": "迎接"
+  },
+  {
+    "id": "vb-251",
+    "surface": "避ける",
+    "reading": "さける",
+    "group": "ichidan",
+    "level": "N3",
+    "meaning": "避免"
+  },
+  {
+    "id": "vb-252",
+    "surface": "溶ける",
+    "reading": "とける",
+    "group": "ichidan",
+    "level": "N3",
+    "meaning": "融化"
+  },
+  {
+    "id": "vb-253",
+    "surface": "溢れる",
+    "reading": "あふれる",
+    "group": "ichidan",
+    "level": "N3",
+    "meaning": "溢出"
+  },
+  {
+    "id": "vb-254",
+    "surface": "含まれる",
+    "reading": "ふくまれる",
+    "group": "ichidan",
+    "level": "N3",
+    "meaning": "被包含"
+  },
+  {
+    "id": "vb-255",
+    "surface": "優れる",
+    "reading": "すぐれる",
+    "group": "ichidan",
+    "level": "N3",
+    "meaning": "优秀"
+  },
+  {
+    "id": "vb-256",
+    "surface": "離れる",
+    "reading": "はなれる",
+    "group": "ichidan",
+    "level": "N3",
+    "meaning": "离开"
+  },
+  {
+    "id": "vb-257",
+    "surface": "訪れる",
+    "reading": "おとずれる",
+    "group": "ichidan",
+    "level": "N3",
+    "meaning": "拜访/到来"
+  },
+  {
+    "id": "vb-258",
+    "surface": "広める",
+    "reading": "ひろめる",
+    "group": "ichidan",
+    "level": "N3",
+    "meaning": "推广"
+  },
+  {
+    "id": "vb-259",
+    "surface": "深める",
+    "reading": "ふかめる",
+    "group": "ichidan",
+    "level": "N3",
+    "meaning": "加深"
+  },
+  {
+    "id": "vb-260",
+    "surface": "高める",
+    "reading": "たかめる",
+    "group": "ichidan",
+    "level": "N3",
+    "meaning": "提高"
+  },
+  {
+    "id": "vb-261",
+    "surface": "弱まる",
+    "reading": "よわまる",
+    "group": "godan",
+    "level": "N3",
+    "meaning": "减弱"
+  },
+  {
+    "id": "vb-262",
+    "surface": "強まる",
+    "reading": "つよまる",
+    "group": "godan",
+    "level": "N3",
+    "meaning": "增强"
+  },
+  {
+    "id": "vb-263",
+    "surface": "広がる",
+    "reading": "ひろがる",
+    "group": "godan",
+    "level": "N3",
+    "meaning": "扩展"
+  },
+  {
+    "id": "vb-264",
+    "surface": "伝わる",
+    "reading": "つたわる",
+    "group": "godan",
+    "level": "N3",
+    "meaning": "流传/传达"
+  },
+  {
+    "id": "vb-265",
+    "surface": "関わる",
+    "reading": "かかわる",
+    "group": "godan",
+    "level": "N3",
+    "meaning": "牵涉/有关"
+  },
+  {
+    "id": "vb-266",
+    "surface": "断ち切る",
+    "reading": "たちきる",
+    "group": "godan",
+    "level": "N3",
+    "meaning": "切断"
+  },
+  {
+    "id": "vb-267",
+    "surface": "振り返る",
+    "reading": "ふりかえる",
+    "group": "godan",
+    "level": "N3",
+    "meaning": "回顾"
+  },
+  {
+    "id": "vb-268",
+    "surface": "取り戻す",
+    "reading": "とりもどす",
+    "group": "godan",
+    "level": "N3",
+    "meaning": "夺回/恢复"
+  },
+  {
+    "id": "vb-269",
+    "surface": "飛び込む",
+    "reading": "とびこむ",
+    "group": "godan",
+    "level": "N3",
+    "meaning": "跳入"
+  },
+  {
+    "id": "vb-270",
+    "surface": "乗り換える",
+    "reading": "のりかえる",
+    "group": "ichidan",
+    "level": "N3",
+    "meaning": "换乘"
+  },
+  {
+    "id": "vb-271",
+    "surface": "支払う",
+    "reading": "しはらう",
+    "group": "godan",
+    "level": "N3",
+    "meaning": "支付"
+  },
+  {
+    "id": "vb-272",
+    "surface": "果たす",
+    "reading": "はたす",
+    "group": "godan",
+    "level": "N3",
+    "meaning": "履行/完成"
+  },
+  {
+    "id": "vb-273",
+    "surface": "評価する",
+    "reading": "ひょうかする",
+    "group": "suru_compound",
+    "level": "N3",
+    "meaning": "评价"
+  },
+  {
+    "id": "vb-274",
+    "surface": "提案する",
+    "reading": "ていあんする",
+    "group": "suru_compound",
+    "level": "N3",
+    "meaning": "提案"
+  },
+  {
+    "id": "vb-275",
+    "surface": "感謝する",
+    "reading": "かんしゃする",
+    "group": "suru_compound",
+    "level": "N3",
+    "meaning": "感谢"
+  },
+  {
+    "id": "vb-276",
+    "surface": "緊張する",
+    "reading": "きんちょうする",
+    "group": "suru_compound",
+    "level": "N3",
+    "meaning": "紧张"
+  },
+  {
+    "id": "vb-277",
+    "surface": "安心する",
+    "reading": "あんしんする",
+    "group": "suru_compound",
+    "level": "N3",
+    "meaning": "放心"
+  },
+  {
+    "id": "vb-278",
+    "surface": "後悔する",
+    "reading": "こうかいする",
+    "group": "suru_compound",
+    "level": "N3",
+    "meaning": "后悔"
+  },
+  {
+    "id": "vb-279",
+    "surface": "覆う",
+    "reading": "おおう",
+    "group": "godan",
+    "level": "N2",
+    "meaning": "覆盖"
+  },
+  {
+    "id": "vb-280",
+    "surface": "整う",
+    "reading": "ととのう",
+    "group": "godan",
+    "level": "N2",
+    "meaning": "齐全/整备"
+  },
+  {
+    "id": "vb-281",
+    "surface": "従う",
+    "reading": "したがう",
+    "group": "godan",
+    "level": "N2",
+    "meaning": "遵从"
+  },
+  {
+    "id": "vb-282",
+    "surface": "逆らう",
+    "reading": "さからう",
+    "group": "godan",
+    "level": "N2",
+    "meaning": "违抗"
+  },
+  {
+    "id": "vb-283",
+    "surface": "味わう",
+    "reading": "あじわう",
+    "group": "godan",
+    "level": "N2",
+    "meaning": "品味"
+  },
+  {
+    "id": "vb-284",
+    "surface": "漂う",
+    "reading": "ただよう",
+    "group": "godan",
+    "level": "N2",
+    "meaning": "漂浮/弥漫"
+  },
+  {
+    "id": "vb-285",
+    "surface": "迷う",
+    "reading": "まよう",
+    "group": "godan",
+    "level": "N2",
+    "meaning": "犹豫/迷路"
+  },
+  {
+    "id": "vb-286",
+    "surface": "争う",
+    "reading": "あらそう",
+    "group": "godan",
+    "level": "N2",
+    "meaning": "争执"
+  },
+  {
+    "id": "vb-287",
+    "surface": "備える",
+    "reading": "そなえる",
+    "group": "ichidan",
+    "level": "N2",
+    "meaning": "配备/防备"
+  },
+  {
+    "id": "vb-288",
+    "surface": "捉える",
+    "reading": "とらえる",
+    "group": "ichidan",
+    "level": "N2",
+    "meaning": "捕捉/理解"
+  },
+  {
+    "id": "vb-289",
+    "surface": "控える",
+    "reading": "ひかえる",
+    "group": "ichidan",
+    "level": "N2",
+    "meaning": "克制/邻近"
+  },
+  {
+    "id": "vb-290",
+    "surface": "添える",
+    "reading": "そえる",
+    "group": "ichidan",
+    "level": "N2",
+    "meaning": "附带/添上"
+  },
+  {
+    "id": "vb-291",
+    "surface": "訴える",
+    "reading": "うったえる",
+    "group": "ichidan",
+    "level": "N2",
+    "meaning": "呼吁/起诉"
+  },
+  {
+    "id": "vb-292",
+    "surface": "捧げる",
+    "reading": "ささげる",
+    "group": "ichidan",
+    "level": "N2",
+    "meaning": "奉献"
+  },
+  {
+    "id": "vb-293",
+    "surface": "溶かす",
+    "reading": "とかす",
+    "group": "godan",
+    "level": "N2",
+    "meaning": "融化（他）"
+  },
+  {
+    "id": "vb-294",
+    "surface": "崩す",
+    "reading": "くずす",
+    "group": "godan",
+    "level": "N2",
+    "meaning": "弄塌/打乱"
+  },
+  {
+    "id": "vb-295",
+    "surface": "削る",
+    "reading": "けずる",
+    "group": "godan",
+    "level": "N2",
+    "meaning": "削减"
+  },
+  {
+    "id": "vb-296",
+    "surface": "絞る",
+    "reading": "しぼる",
+    "group": "godan",
+    "level": "N2",
+    "meaning": "绞/缩小范围"
+  },
+  {
+    "id": "vb-297",
+    "surface": "迫る",
+    "reading": "せまる",
+    "group": "godan",
+    "level": "N2",
+    "meaning": "迫近"
+  },
+  {
+    "id": "vb-298",
+    "surface": "挟む",
+    "reading": "はさむ",
+    "group": "godan",
+    "level": "N2",
+    "meaning": "夹住"
+  },
+  {
+    "id": "vb-299",
+    "surface": "恵む",
+    "reading": "めぐむ",
+    "group": "godan",
+    "level": "N2",
+    "meaning": "赐予"
+  },
+  {
+    "id": "vb-300",
+    "surface": "緩む",
+    "reading": "ゆるむ",
+    "group": "godan",
+    "level": "N2",
+    "meaning": "松弛"
+  },
+  {
+    "id": "vb-301",
+    "surface": "歪む",
+    "reading": "ゆがむ",
+    "group": "godan",
+    "level": "N2",
+    "meaning": "扭曲"
+  },
+  {
+    "id": "vb-302",
+    "surface": "取り組む",
+    "reading": "とりくむ",
+    "group": "godan",
+    "level": "N2",
+    "meaning": "致力于"
+  },
+  {
+    "id": "vb-303",
+    "surface": "見直す",
+    "reading": "みなおす",
+    "group": "godan",
+    "level": "N2",
+    "meaning": "重新审视"
+  },
+  {
+    "id": "vb-304",
+    "surface": "打ち消す",
+    "reading": "うちけす",
+    "group": "godan",
+    "level": "N2",
+    "meaning": "否定/消除"
+  },
+  {
+    "id": "vb-305",
+    "surface": "実施する",
+    "reading": "じっしする",
+    "group": "suru_compound",
+    "level": "N2",
+    "meaning": "实施"
+  },
+  {
+    "id": "vb-306",
+    "surface": "分析する",
+    "reading": "ぶんせきする",
+    "group": "suru_compound",
+    "level": "N2",
+    "meaning": "分析"
+  },
+  {
+    "id": "vb-307",
+    "surface": "改善する",
+    "reading": "かいぜんする",
+    "group": "suru_compound",
+    "level": "N2",
+    "meaning": "改善"
+  },
+  {
+    "id": "vb-308",
+    "surface": "克服する",
+    "reading": "こくふくする",
+    "group": "suru_compound",
+    "level": "N2",
+    "meaning": "克服"
+  },
+  {
+    "id": "vb-309",
+    "surface": "発揮する",
+    "reading": "はっきする",
+    "group": "suru_compound",
+    "level": "N2",
+    "meaning": "发挥"
+  },
+  {
+    "id": "vb-310",
+    "surface": "普及する",
+    "reading": "ふきゅうする",
+    "group": "suru_compound",
+    "level": "N2",
+    "meaning": "普及"
+  },
+  {
+    "id": "vb-311",
+    "surface": "削減する",
+    "reading": "さくげんする",
+    "group": "suru_compound",
+    "level": "N2",
+    "meaning": "削减"
+  },
+  {
+    "id": "vb-312",
+    "surface": "裁く",
+    "reading": "さばく",
+    "group": "godan",
+    "level": "N1",
+    "meaning": "审判/裁断"
+  },
+  {
+    "id": "vb-313",
+    "surface": "欺く",
+    "reading": "あざむく",
+    "group": "godan",
+    "level": "N1",
+    "meaning": "欺骗"
+  },
+  {
+    "id": "vb-314",
+    "surface": "導く",
+    "reading": "みちびく",
+    "group": "godan",
+    "level": "N1",
+    "meaning": "引导"
+  },
+  {
+    "id": "vb-315",
+    "surface": "暴く",
+    "reading": "あばく",
+    "group": "godan",
+    "level": "N1",
+    "meaning": "揭露"
+  },
+  {
+    "id": "vb-316",
+    "surface": "紡ぐ",
+    "reading": "つむぐ",
+    "group": "godan",
+    "level": "N1",
+    "meaning": "纺织/编织"
+  },
+  {
+    "id": "vb-317",
+    "surface": "凌ぐ",
+    "reading": "しのぐ",
+    "group": "godan",
+    "level": "N1",
+    "meaning": "超越/忍耐"
+  },
+  {
+    "id": "vb-318",
+    "surface": "諭す",
+    "reading": "さとす",
+    "group": "godan",
+    "level": "N1",
+    "meaning": "劝导"
+  },
+  {
+    "id": "vb-319",
+    "surface": "施す",
+    "reading": "ほどこす",
+    "group": "godan",
+    "level": "N1",
+    "meaning": "施予/实施"
+  },
+  {
+    "id": "vb-320",
+    "surface": "潤す",
+    "reading": "うるおす",
+    "group": "godan",
+    "level": "N1",
+    "meaning": "滋润"
+  },
+  {
+    "id": "vb-321",
+    "surface": "損ねる",
+    "reading": "そこねる",
+    "group": "ichidan",
+    "level": "N1",
+    "meaning": "损害"
+  },
+  {
+    "id": "vb-322",
+    "surface": "束ねる",
+    "reading": "たばねる",
+    "group": "ichidan",
+    "level": "N1",
+    "meaning": "捆束/统率"
+  },
+  {
+    "id": "vb-323",
+    "surface": "兼ねる",
+    "reading": "かねる",
+    "group": "ichidan",
+    "level": "N1",
+    "meaning": "兼任/难以"
+  },
+  {
+    "id": "vb-324",
+    "surface": "連ねる",
+    "reading": "つらねる",
+    "group": "ichidan",
+    "level": "N1",
+    "meaning": "连缀"
+  },
+  {
+    "id": "vb-325",
+    "surface": "敬う",
+    "reading": "うやまう",
+    "group": "godan",
+    "level": "N1",
+    "meaning": "尊敬"
+  },
+  {
+    "id": "vb-326",
+    "surface": "繕う",
+    "reading": "つくろう",
+    "group": "godan",
+    "level": "N1",
+    "meaning": "修补/粉饰"
+  },
+  {
+    "id": "vb-327",
+    "surface": "養う",
+    "reading": "やしなう",
+    "group": "godan",
+    "level": "N1",
+    "meaning": "培养/抚养"
+  },
+  {
+    "id": "vb-328",
+    "surface": "脅かす",
+    "reading": "おびやかす",
+    "group": "godan",
+    "level": "N1",
+    "meaning": "威胁"
+  },
+  {
+    "id": "vb-329",
+    "surface": "揺るがす",
+    "reading": "ゆるがす",
+    "group": "godan",
+    "level": "N1",
+    "meaning": "动摇"
+  },
+  {
+    "id": "vb-330",
+    "surface": "紛れる",
+    "reading": "まぎれる",
+    "group": "ichidan",
+    "level": "N1",
+    "meaning": "混杂/排遣"
+  },
+  {
+    "id": "vb-331",
+    "surface": "途絶える",
+    "reading": "とだえる",
+    "group": "ichidan",
+    "level": "N1",
+    "meaning": "中断"
+  },
+  {
+    "id": "vb-332",
+    "surface": "廃れる",
+    "reading": "すたれる",
+    "group": "ichidan",
+    "level": "N1",
+    "meaning": "衰微/过时"
+  },
+  {
+    "id": "vb-333",
+    "surface": "捉われる",
+    "reading": "とらわれる",
+    "group": "ichidan",
+    "level": "N1",
+    "meaning": "拘泥/被束缚"
+  },
+  {
+    "id": "vb-334",
+    "surface": "窮める",
+    "reading": "きわめる",
+    "group": "ichidan",
+    "level": "N1",
+    "meaning": "穷究/极尽"
+  },
+  {
+    "id": "vb-335",
+    "surface": "疎んじる",
+    "reading": "うとんじる",
+    "group": "ichidan",
+    "level": "N1",
+    "meaning": "疏远"
+  },
+  {
+    "id": "vb-336",
+    "surface": "論じる",
+    "reading": "ろんじる",
+    "group": "ichidan",
+    "level": "N1",
+    "meaning": "论述"
+  },
+  {
+    "id": "vb-337",
+    "surface": "察する",
+    "reading": "さっする",
+    "group": "suru_compound",
+    "level": "N1",
+    "meaning": "体察/推测"
+  },
+  {
+    "id": "vb-338",
+    "surface": "課する",
+    "reading": "かする",
+    "group": "suru_compound",
+    "level": "N1",
+    "meaning": "课以/施加"
+  },
+  {
+    "id": "vb-339",
+    "surface": "徹する",
+    "reading": "てっする",
+    "group": "suru_compound",
+    "level": "N1",
+    "meaning": "贯彻到底"
+  },
+  {
+    "id": "vb-340",
+    "surface": "帰する",
+    "reading": "きする",
+    "group": "suru_compound",
+    "level": "N1",
+    "meaning": "归于/导致"
+  },
+  {
+    "id": "vb-341",
+    "surface": "是正する",
+    "reading": "ぜせいする",
+    "group": "suru_compound",
+    "level": "N1",
+    "meaning": "纠正"
+  },
+  {
+    "id": "vb-342",
+    "surface": "惹起する",
+    "reading": "じゃっきする",
+    "group": "suru_compound",
+    "level": "N1",
+    "meaning": "引起"
+  },
+  {
+    "id": "vb-343",
+    "surface": "黙認する",
+    "reading": "もくにんする",
+    "group": "suru_compound",
+    "level": "N1",
+    "meaning": "默许"
+  },
+  {
+    "id": "vb-344",
+    "surface": "醸成する",
+    "reading": "じょうせいする",
+    "group": "suru_compound",
+    "level": "N1",
+    "meaning": "酿成/培养"
+  },
+  {
+    "id": "vb-345",
+    "surface": "妥当",
+    "reading": "だとう",
+    "group": "na_adj",
+    "level": "N1",
+    "meaning": "妥当"
+  },
+  {
+    "id": "vb-346",
+    "surface": "緻密",
+    "reading": "ちみつ",
+    "group": "na_adj",
+    "level": "N1",
+    "meaning": "周密"
+  },
+  {
+    "id": "vb-347",
+    "surface": "乏しい",
+    "reading": "とぼしい",
+    "group": "i_adj",
+    "level": "N1",
+    "meaning": "匮乏"
+  },
+  {
+    "id": "vb-348",
+    "surface": "脆い",
+    "reading": "もろい",
+    "group": "i_adj",
+    "level": "N1",
+    "meaning": "脆弱"
+  },
+  {
+    "id": "vb-349",
+    "surface": "鋭い",
+    "reading": "するどい",
+    "group": "i_adj",
+    "level": "N2",
+    "meaning": "锐利"
+  },
+  {
+    "id": "vb-350",
+    "surface": "著しい",
+    "reading": "いちじるしい",
+    "group": "i_adj",
+    "level": "N1",
+    "meaning": "显著"
+  },
+  {
+    "id": "vb-351",
+    "surface": "煩わしい",
+    "reading": "わずらわしい",
+    "group": "i_adj",
+    "level": "N1",
+    "meaning": "繁琐"
+  },
+  {
+    "id": "vb-352",
+    "surface": "清々しい",
+    "reading": "すがすがしい",
+    "group": "i_adj",
+    "level": "N2",
+    "meaning": "清爽"
+  }
+]

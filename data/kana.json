@@ -1,0 +1,1418 @@
+{
+  "basic": [
+    {
+      "hira": "あ",
+      "kata": "ア",
+      "romaji": "a",
+      "row": "a",
+      "mnemonic": "安的草书，像少女鞠躬",
+      "group": "basic"
+    },
+    {
+      "hira": "い",
+      "kata": "イ",
+      "romaji": "i",
+      "row": "i",
+      "mnemonic": "以的简化，两条弧线",
+      "group": "basic"
+    },
+    {
+      "hira": "う",
+      "kata": "ウ",
+      "romaji": "u",
+      "row": "u",
+      "mnemonic": "宇的顶部，像耳朵侧影",
+      "group": "basic"
+    },
+    {
+      "hira": "え",
+      "kata": "エ",
+      "romaji": "e",
+      "row": "e",
+      "mnemonic": "衣的草书，一笔连写",
+      "group": "basic"
+    },
+    {
+      "hira": "お",
+      "kata": "オ",
+      "romaji": "o",
+      "row": "o",
+      "mnemonic": "於的草书，带一点尾钩",
+      "group": "basic"
+    },
+    {
+      "hira": "か",
+      "kata": "カ",
+      "romaji": "ka",
+      "row": "k",
+      "mnemonic": "加的草书，右下一笔",
+      "group": "basic"
+    },
+    {
+      "hira": "き",
+      "kata": "キ",
+      "romaji": "ki",
+      "row": "k",
+      "mnemonic": "幾的简化，像钥匙形状",
+      "group": "basic"
+    },
+    {
+      "hira": "く",
+      "kata": "ク",
+      "romaji": "ku",
+      "row": "k",
+      "mnemonic": "久的简化，像鸟嘴",
+      "group": "basic"
+    },
+    {
+      "hira": "け",
+      "kata": "ケ",
+      "romaji": "ke",
+      "row": "k",
+      "mnemonic": "計的草书，一竖一横弯",
+      "group": "basic"
+    },
+    {
+      "hira": "こ",
+      "kata": "コ",
+      "romaji": "ko",
+      "row": "k",
+      "mnemonic": "己的简化，上下两横",
+      "group": "basic"
+    },
+    {
+      "hira": "さ",
+      "kata": "サ",
+      "romaji": "sa",
+      "row": "s",
+      "mnemonic": "左的草书，和き少一横",
+      "group": "basic"
+    },
+    {
+      "hira": "し",
+      "kata": "シ",
+      "romaji": "shi",
+      "row": "s",
+      "mnemonic": "之的草书，像鱼钩",
+      "group": "basic"
+    },
+    {
+      "hira": "す",
+      "kata": "ス",
+      "romaji": "su",
+      "row": "s",
+      "mnemonic": "寸的草书，打圈向下",
+      "group": "basic"
+    },
+    {
+      "hira": "せ",
+      "kata": "セ",
+      "romaji": "se",
+      "row": "s",
+      "mnemonic": "世的简化，横折竖勾",
+      "group": "basic"
+    },
+    {
+      "hira": "そ",
+      "kata": "ソ",
+      "romaji": "so",
+      "row": "s",
+      "mnemonic": "曾的草书，Z形弯曲",
+      "group": "basic"
+    },
+    {
+      "hira": "た",
+      "kata": "タ",
+      "romaji": "ta",
+      "row": "t",
+      "mnemonic": "太的简化，左十右二",
+      "group": "basic"
+    },
+    {
+      "hira": "ち",
+      "kata": "チ",
+      "romaji": "chi",
+      "row": "t",
+      "mnemonic": "知的简化，像数字5",
+      "group": "basic"
+    },
+    {
+      "hira": "つ",
+      "kata": "ツ",
+      "romaji": "tsu",
+      "row": "t",
+      "mnemonic": "川的草书，海浪弧线",
+      "group": "basic"
+    },
+    {
+      "hira": "て",
+      "kata": "テ",
+      "romaji": "te",
+      "row": "t",
+      "mnemonic": "天的简化，单手抚弧",
+      "group": "basic"
+    },
+    {
+      "hira": "と",
+      "kata": "ト",
+      "romaji": "to",
+      "row": "t",
+      "mnemonic": "止的草书，像脚趾",
+      "group": "basic"
+    },
+    {
+      "hira": "な",
+      "kata": "ナ",
+      "romaji": "na",
+      "row": "n",
+      "mnemonic": "奈的简化，右上带点",
+      "group": "basic"
+    },
+    {
+      "hira": "に",
+      "kata": "ニ",
+      "romaji": "ni",
+      "row": "n",
+      "mnemonic": "仁的草书，竖加两横",
+      "group": "basic"
+    },
+    {
+      "hira": "ぬ",
+      "kata": "ヌ",
+      "romaji": "nu",
+      "row": "n",
+      "mnemonic": "奴的草书，末尾打结",
+      "group": "basic"
+    },
+    {
+      "hira": "ね",
+      "kata": "ネ",
+      "romaji": "ne",
+      "row": "n",
+      "mnemonic": "祢的草书，像猫蜷尾",
+      "group": "basic"
+    },
+    {
+      "hira": "の",
+      "kata": "ノ",
+      "romaji": "no",
+      "row": "n",
+      "mnemonic": "乃的草书，圆满一圈",
+      "group": "basic"
+    },
+    {
+      "hira": "は",
+      "kata": "ハ",
+      "romaji": "ha",
+      "row": "h",
+      "mnemonic": "波的草书，像哈哈笑",
+      "group": "basic"
+    },
+    {
+      "hira": "ひ",
+      "kata": "ヒ",
+      "romaji": "hi",
+      "row": "h",
+      "mnemonic": "比的草书，U形开口",
+      "group": "basic"
+    },
+    {
+      "hira": "ふ",
+      "kata": "フ",
+      "romaji": "fu",
+      "row": "h",
+      "mnemonic": "不的草书，三点成峰",
+      "group": "basic"
+    },
+    {
+      "hira": "へ",
+      "kata": "ヘ",
+      "romaji": "he",
+      "row": "h",
+      "mnemonic": "部的偏旁，像小山坡",
+      "group": "basic"
+    },
+    {
+      "hira": "ほ",
+      "kata": "ホ",
+      "romaji": "ho",
+      "row": "h",
+      "mnemonic": "保的草书，比は多一横",
+      "group": "basic"
+    },
+    {
+      "hira": "ま",
+      "kata": "マ",
+      "romaji": "ma",
+      "row": "m",
+      "mnemonic": "末的草书，两横一结",
+      "group": "basic"
+    },
+    {
+      "hira": "み",
+      "kata": "ミ",
+      "romaji": "mi",
+      "row": "m",
+      "mnemonic": "美的草书，像21连笔",
+      "group": "basic"
+    },
+    {
+      "hira": "む",
+      "kata": "ム",
+      "romaji": "mu",
+      "row": "m",
+      "mnemonic": "武的草书，打圈带点",
+      "group": "basic"
+    },
+    {
+      "hira": "め",
+      "kata": "メ",
+      "romaji": "me",
+      "row": "m",
+      "mnemonic": "女の草书，没有尾结",
+      "group": "basic"
+    },
+    {
+      "hira": "も",
+      "kata": "モ",
+      "romaji": "mo",
+      "row": "m",
+      "mnemonic": "毛的草书，一弯两横",
+      "group": "basic"
+    },
+    {
+      "hira": "や",
+      "kata": "ヤ",
+      "romaji": "ya",
+      "row": "y",
+      "mnemonic": "也的草书，飞燕掠空",
+      "group": "basic"
+    },
+    {
+      "hira": "ゆ",
+      "kata": "ユ",
+      "romaji": "yu",
+      "row": "y",
+      "mnemonic": "由的草书，水中游鱼",
+      "group": "basic"
+    },
+    {
+      "hira": "よ",
+      "kata": "ヨ",
+      "romaji": "yo",
+      "row": "y",
+      "mnemonic": "与的草书，一横一结",
+      "group": "basic"
+    },
+    {
+      "hira": "ら",
+      "kata": "ラ",
+      "romaji": "ra",
+      "row": "r",
+      "mnemonic": "良的草书，像数字5变体",
+      "group": "basic"
+    },
+    {
+      "hira": "り",
+      "kata": "リ",
+      "romaji": "ri",
+      "row": "r",
+      "mnemonic": "利的右旁，两竖轻扬",
+      "group": "basic"
+    },
+    {
+      "hira": "る",
+      "kata": "ル",
+      "romaji": "ru",
+      "row": "r",
+      "mnemonic": "留的草书，末尾回旋",
+      "group": "basic"
+    },
+    {
+      "hira": "れ",
+      "kata": "レ",
+      "romaji": "re",
+      "row": "r",
+      "mnemonic": "礼的草书，外弯收尾",
+      "group": "basic"
+    },
+    {
+      "hira": "ろ",
+      "kata": "ロ",
+      "romaji": "ro",
+      "row": "r",
+      "mnemonic": "呂的草书，不打圈",
+      "group": "basic"
+    },
+    {
+      "hira": "わ",
+      "kata": "ワ",
+      "romaji": "wa",
+      "row": "w",
+      "mnemonic": "和的草书，大圆包容",
+      "group": "basic"
+    },
+    {
+      "hira": "を",
+      "kata": "ヲ",
+      "romaji": "wo",
+      "row": "w",
+      "mnemonic": "遠的草书，宾格助词专用",
+      "group": "basic"
+    },
+    {
+      "hira": "ん",
+      "kata": "ン",
+      "romaji": "n",
+      "row": "n",
+      "mnemonic": "无的草书，鼻音收束",
+      "group": "basic"
+    }
+  ],
+  "dakuten": [
+    {
+      "hira": "が",
+      "kata": "ガ",
+      "romaji": "ga",
+      "base": "か",
+      "mark": "゛",
+      "group": "dakuten"
+    },
+    {
+      "hira": "ぎ",
+      "kata": "ギ",
+      "romaji": "gi",
+      "base": "き",
+      "mark": "゛",
+      "group": "dakuten"
+    },
+    {
+      "hira": "ぐ",
+      "kata": "グ",
+      "romaji": "gu",
+      "base": "く",
+      "mark": "゛",
+      "group": "dakuten"
+    },
+    {
+      "hira": "げ",
+      "kata": "ゲ",
+      "romaji": "ge",
+      "base": "け",
+      "mark": "゛",
+      "group": "dakuten"
+    },
+    {
+      "hira": "ご",
+      "kata": "ゴ",
+      "romaji": "go",
+      "base": "こ",
+      "mark": "゛",
+      "group": "dakuten"
+    },
+    {
+      "hira": "ざ",
+      "kata": "ザ",
+      "romaji": "za",
+      "base": "さ",
+      "mark": "゛",
+      "group": "dakuten"
+    },
+    {
+      "hira": "じ",
+      "kata": "ジ",
+      "romaji": "ji",
+      "base": "し",
+      "mark": "゛",
+      "group": "dakuten"
+    },
+    {
+      "hira": "ず",
+      "kata": "ズ",
+      "romaji": "zu",
+      "base": "す",
+      "mark": "゛",
+      "group": "dakuten"
+    },
+    {
+      "hira": "ぜ",
+      "kata": "ゼ",
+      "romaji": "ze",
+      "base": "せ",
+      "mark": "゛",
+      "group": "dakuten"
+    },
+    {
+      "hira": "ぞ",
+      "kata": "ゾ",
+      "romaji": "zo",
+      "base": "そ",
+      "mark": "゛",
+      "group": "dakuten"
+    },
+    {
+      "hira": "だ",
+      "kata": "ダ",
+      "romaji": "da",
+      "base": "た",
+      "mark": "゛",
+      "group": "dakuten"
+    },
+    {
+      "hira": "ぢ",
+      "kata": "ヂ",
+      "romaji": "ji(di)",
+      "base": "ち",
+      "mark": "゛",
+      "group": "dakuten"
+    },
+    {
+      "hira": "づ",
+      "kata": "ヅ",
+      "romaji": "zu(du)",
+      "base": "つ",
+      "mark": "゛",
+      "group": "dakuten"
+    },
+    {
+      "hira": "で",
+      "kata": "デ",
+      "romaji": "de",
+      "base": "て",
+      "mark": "゛",
+      "group": "dakuten"
+    },
+    {
+      "hira": "ど",
+      "kata": "ド",
+      "romaji": "do",
+      "base": "と",
+      "mark": "゛",
+      "group": "dakuten"
+    },
+    {
+      "hira": "ば",
+      "kata": "バ",
+      "romaji": "ba",
+      "base": "は",
+      "mark": "゛",
+      "group": "dakuten"
+    },
+    {
+      "hira": "び",
+      "kata": "ビ",
+      "romaji": "bi",
+      "base": "ひ",
+      "mark": "゛",
+      "group": "dakuten"
+    },
+    {
+      "hira": "ぶ",
+      "kata": "ブ",
+      "romaji": "bu",
+      "base": "ふ",
+      "mark": "゛",
+      "group": "dakuten"
+    },
+    {
+      "hira": "べ",
+      "kata": "ベ",
+      "romaji": "be",
+      "base": "へ",
+      "mark": "゛",
+      "group": "dakuten"
+    },
+    {
+      "hira": "ぼ",
+      "kata": "ボ",
+      "romaji": "bo",
+      "base": "ほ",
+      "mark": "゛",
+      "group": "dakuten"
+    },
+    {
+      "hira": "ぱ",
+      "kata": "パ",
+      "romaji": "pa",
+      "base": "は",
+      "mark": "゜",
+      "group": "handakuten"
+    },
+    {
+      "hira": "ぴ",
+      "kata": "ピ",
+      "romaji": "pi",
+      "base": "ひ",
+      "mark": "゜",
+      "group": "handakuten"
+    },
+    {
+      "hira": "ぷ",
+      "kata": "プ",
+      "romaji": "pu",
+      "base": "ふ",
+      "mark": "゜",
+      "group": "handakuten"
+    },
+    {
+      "hira": "ぺ",
+      "kata": "ペ",
+      "romaji": "pe",
+      "base": "へ",
+      "mark": "゜",
+      "group": "handakuten"
+    },
+    {
+      "hira": "ぽ",
+      "kata": "ポ",
+      "romaji": "po",
+      "base": "ほ",
+      "mark": "゜",
+      "group": "handakuten"
+    }
+  ],
+  "yoon": [
+    {
+      "hira": "きゃ",
+      "kata": "キャ",
+      "romaji": "kya",
+      "base": "き",
+      "small": "ゃ",
+      "group": "yoon"
+    },
+    {
+      "hira": "きゅ",
+      "kata": "キュ",
+      "romaji": "kyu",
+      "base": "き",
+      "small": "ゅ",
+      "group": "yoon"
+    },
+    {
+      "hira": "きょ",
+      "kata": "キョ",
+      "romaji": "kyo",
+      "base": "き",
+      "small": "ょ",
+      "group": "yoon"
+    },
+    {
+      "hira": "しゃ",
+      "kata": "シャ",
+      "romaji": "sha",
+      "base": "し",
+      "small": "ゃ",
+      "group": "yoon"
+    },
+    {
+      "hira": "しゅ",
+      "kata": "シュ",
+      "romaji": "shu",
+      "base": "し",
+      "small": "ゅ",
+      "group": "yoon"
+    },
+    {
+      "hira": "しょ",
+      "kata": "ショ",
+      "romaji": "sho",
+      "base": "し",
+      "small": "ょ",
+      "group": "yoon"
+    },
+    {
+      "hira": "ちゃ",
+      "kata": "チャ",
+      "romaji": "cha",
+      "base": "ち",
+      "small": "ゃ",
+      "group": "yoon"
+    },
+    {
+      "hira": "ちゅ",
+      "kata": "チュ",
+      "romaji": "chu",
+      "base": "ち",
+      "small": "ゅ",
+      "group": "yoon"
+    },
+    {
+      "hira": "ちょ",
+      "kata": "チョ",
+      "romaji": "cho",
+      "base": "ち",
+      "small": "ょ",
+      "group": "yoon"
+    },
+    {
+      "hira": "にゃ",
+      "kata": "ニャ",
+      "romaji": "nya",
+      "base": "に",
+      "small": "ゃ",
+      "group": "yoon"
+    },
+    {
+      "hira": "にゅ",
+      "kata": "ニュ",
+      "romaji": "nyu",
+      "base": "に",
+      "small": "ゅ",
+      "group": "yoon"
+    },
+    {
+      "hira": "にょ",
+      "kata": "ニョ",
+      "romaji": "nyo",
+      "base": "に",
+      "small": "ょ",
+      "group": "yoon"
+    },
+    {
+      "hira": "ひゃ",
+      "kata": "ヒャ",
+      "romaji": "hya",
+      "base": "ひ",
+      "small": "ゃ",
+      "group": "yoon"
+    },
+    {
+      "hira": "ひゅ",
+      "kata": "ヒュ",
+      "romaji": "hyu",
+      "base": "ひ",
+      "small": "ゅ",
+      "group": "yoon"
+    },
+    {
+      "hira": "ひょ",
+      "kata": "ヒョ",
+      "romaji": "hyo",
+      "base": "ひ",
+      "small": "ょ",
+      "group": "yoon"
+    },
+    {
+      "hira": "みゃ",
+      "kata": "ミャ",
+      "romaji": "mya",
+      "base": "み",
+      "small": "ゃ",
+      "group": "yoon"
+    },
+    {
+      "hira": "みゅ",
+      "kata": "ミュ",
+      "romaji": "myu",
+      "base": "み",
+      "small": "ゅ",
+      "group": "yoon"
+    },
+    {
+      "hira": "みょ",
+      "kata": "ミョ",
+      "romaji": "myo",
+      "base": "み",
+      "small": "ょ",
+      "group": "yoon"
+    },
+    {
+      "hira": "りゃ",
+      "kata": "リャ",
+      "romaji": "rya",
+      "base": "り",
+      "small": "ゃ",
+      "group": "yoon"
+    },
+    {
+      "hira": "りゅ",
+      "kata": "リュ",
+      "romaji": "ryu",
+      "base": "り",
+      "small": "ゅ",
+      "group": "yoon"
+    },
+    {
+      "hira": "りょ",
+      "kata": "リョ",
+      "romaji": "ryo",
+      "base": "り",
+      "small": "ょ",
+      "group": "yoon"
+    },
+    {
+      "hira": "ぎゃ",
+      "kata": "ギャ",
+      "romaji": "gya",
+      "base": "ぎ",
+      "small": "ゃ",
+      "group": "yoon"
+    },
+    {
+      "hira": "ぎゅ",
+      "kata": "ギュ",
+      "romaji": "gyu",
+      "base": "ぎ",
+      "small": "ゅ",
+      "group": "yoon"
+    },
+    {
+      "hira": "ぎょ",
+      "kata": "ギョ",
+      "romaji": "gyo",
+      "base": "ぎ",
+      "small": "ょ",
+      "group": "yoon"
+    },
+    {
+      "hira": "じゃ",
+      "kata": "ジャ",
+      "romaji": "ja",
+      "base": "じ",
+      "small": "ゃ",
+      "group": "yoon"
+    },
+    {
+      "hira": "じゅ",
+      "kata": "ジュ",
+      "romaji": "ju",
+      "base": "じ",
+      "small": "ゅ",
+      "group": "yoon"
+    },
+    {
+      "hira": "じょ",
+      "kata": "ジョ",
+      "romaji": "jo",
+      "base": "じ",
+      "small": "ょ",
+      "group": "yoon"
+    },
+    {
+      "hira": "びゃ",
+      "kata": "ビャ",
+      "romaji": "bya",
+      "base": "び",
+      "small": "ゃ",
+      "group": "yoon"
+    },
+    {
+      "hira": "びゅ",
+      "kata": "ビュ",
+      "romaji": "byu",
+      "base": "び",
+      "small": "ゅ",
+      "group": "yoon"
+    },
+    {
+      "hira": "びょ",
+      "kata": "ビョ",
+      "romaji": "byo",
+      "base": "び",
+      "small": "ょ",
+      "group": "yoon"
+    },
+    {
+      "hira": "ぴゃ",
+      "kata": "ピャ",
+      "romaji": "pya",
+      "base": "ぴ",
+      "small": "ゃ",
+      "group": "yoon"
+    },
+    {
+      "hira": "ぴゅ",
+      "kata": "ピュ",
+      "romaji": "pyu",
+      "base": "ぴ",
+      "small": "ゅ",
+      "group": "yoon"
+    },
+    {
+      "hira": "ぴょ",
+      "kata": "ピョ",
+      "romaji": "pyo",
+      "base": "ぴ",
+      "small": "ょ",
+      "group": "yoon"
+    },
+    {
+      "hira": "ぢゃ",
+      "kata": "ヂャ",
+      "romaji": "ja",
+      "base": "ぢ",
+      "small": "ゃ",
+      "group": "yoon"
+    },
+    {
+      "hira": "ぢゅ",
+      "kata": "ヂュ",
+      "romaji": "ju",
+      "base": "ぢ",
+      "small": "ゅ",
+      "group": "yoon"
+    },
+    {
+      "hira": "ぢょ",
+      "kata": "ヂョ",
+      "romaji": "jo",
+      "base": "ぢ",
+      "small": "ょ",
+      "group": "yoon"
+    }
+  ],
+  "pitch_pairs": [
+    {
+      "id": "p01",
+      "word": "雨",
+      "reading": "あめ",
+      "mora": [
+        "あ",
+        "め"
+      ],
+      "pitch_pattern": [
+        "H",
+        "L"
+      ],
+      "pitch_nucleus": 1,
+      "meaning": "雨（rain）",
+      "pair_word": "飴",
+      "pair_pattern": [
+        "L",
+        "H"
+      ],
+      "audio_hint": "首拍高扬后骤降（頭高型①）",
+      "example": "雨が降っています。"
+    },
+    {
+      "id": "p02",
+      "word": "飴",
+      "reading": "あめ",
+      "mora": [
+        "あ",
+        "め"
+      ],
+      "pitch_pattern": [
+        "L",
+        "H"
+      ],
+      "pitch_nucleus": 0,
+      "meaning": "糖果（candy）",
+      "pair_word": "雨",
+      "pair_pattern": [
+        "H",
+        "L"
+      ],
+      "audio_hint": "低起高平不降（平板型⓪）",
+      "example": "甘い飴を食べる。"
+    },
+    {
+      "id": "p03",
+      "word": "箸",
+      "reading": "はし",
+      "mora": [
+        "は",
+        "し"
+      ],
+      "pitch_pattern": [
+        "H",
+        "L"
+      ],
+      "pitch_nucleus": 1,
+      "meaning": "筷子（chopsticks）",
+      "pair_word": "橋",
+      "pair_pattern": [
+        "L",
+        "H"
+      ],
+      "audio_hint": "首拍重高，第二拍落下（①型）",
+      "example": "お箸で食べます。"
+    },
+    {
+      "id": "p04",
+      "word": "橋",
+      "reading": "はし",
+      "mora": [
+        "は",
+        "し"
+      ],
+      "pitch_pattern": [
+        "L",
+        "H"
+      ],
+      "pitch_nucleus": 2,
+      "meaning": "桥（bridge）",
+      "pair_word": "箸",
+      "pair_pattern": [
+        "H",
+        "L"
+      ],
+      "audio_hint": "低起升至末拍（接が下降，②型）",
+      "example": "橋を渡ります。"
+    },
+    {
+      "id": "p05",
+      "word": "端",
+      "reading": "はし",
+      "mora": [
+        "は",
+        "し"
+      ],
+      "pitch_pattern": [
+        "L",
+        "H"
+      ],
+      "pitch_nucleus": 0,
+      "meaning": "边缘/一端（edge）",
+      "pair_word": "橋",
+      "pair_pattern": [
+        "L",
+        "H"
+      ],
+      "audio_hint": "平板不降，接助词继续高平（⓪型）",
+      "example": "道の端を歩く。"
+    },
+    {
+      "id": "p06",
+      "word": "鮭",
+      "reading": "さけ",
+      "mora": [
+        "さ",
+        "け"
+      ],
+      "pitch_pattern": [
+        "H",
+        "L"
+      ],
+      "pitch_nucleus": 1,
+      "meaning": "三文鱼（salmon）",
+      "pair_word": "酒",
+      "pair_pattern": [
+        "L",
+        "H"
+      ],
+      "audio_hint": "首拍高起下落（①型）",
+      "example": "焼き鮭定食。"
+    },
+    {
+      "id": "p07",
+      "word": "酒",
+      "reading": "さけ",
+      "mora": [
+        "さ",
+        "け"
+      ],
+      "pitch_pattern": [
+        "L",
+        "H"
+      ],
+      "pitch_nucleus": 0,
+      "meaning": "酒（sake）",
+      "pair_word": "鮭",
+      "pair_pattern": [
+        "H",
+        "L"
+      ],
+      "audio_hint": "低起平升（⓪型）",
+      "example": "お酒は控えめに。"
+    },
+    {
+      "id": "p08",
+      "word": "柿",
+      "reading": "かき",
+      "mora": [
+        "か",
+        "き"
+      ],
+      "pitch_pattern": [
+        "L",
+        "H"
+      ],
+      "pitch_nucleus": 0,
+      "meaning": "柿子（persimmon）",
+      "pair_word": "牡蠣",
+      "pair_pattern": [
+        "H",
+        "L"
+      ],
+      "audio_hint": "低起平升（⓪型）",
+      "example": "秋は柿が美味しい。"
+    },
+    {
+      "id": "p09",
+      "word": "牡蠣",
+      "reading": "かき",
+      "mora": [
+        "か",
+        "き"
+      ],
+      "pitch_pattern": [
+        "H",
+        "L"
+      ],
+      "pitch_nucleus": 1,
+      "meaning": "牡蛎（oyster）",
+      "pair_word": "柿",
+      "pair_pattern": [
+        "L",
+        "H"
+      ],
+      "audio_hint": "首拍高降（①型）",
+      "example": "広島の牡蠣。"
+    },
+    {
+      "id": "p10",
+      "word": "雲",
+      "reading": "くも",
+      "mora": [
+        "く",
+        "も"
+      ],
+      "pitch_pattern": [
+        "H",
+        "L"
+      ],
+      "pitch_nucleus": 1,
+      "meaning": "云（cloud）",
+      "pair_word": "蜘蛛",
+      "pair_pattern": [
+        "L",
+        "H"
+      ],
+      "audio_hint": "首拍高降（①型）",
+      "example": "白い雲が浮かぶ。"
+    },
+    {
+      "id": "p11",
+      "word": "蜘蛛",
+      "reading": "くも",
+      "mora": [
+        "く",
+        "も"
+      ],
+      "pitch_pattern": [
+        "L",
+        "H"
+      ],
+      "pitch_nucleus": 0,
+      "meaning": "蜘蛛（spider）",
+      "pair_word": "雲",
+      "pair_pattern": [
+        "H",
+        "L"
+      ],
+      "audio_hint": "低起高平（⓪型）",
+      "example": "蜘蛛の巣がある。"
+    },
+    {
+      "id": "p12",
+      "word": "神",
+      "reading": "かみ",
+      "mora": [
+        "か",
+        "み"
+      ],
+      "pitch_pattern": [
+        "H",
+        "L"
+      ],
+      "pitch_nucleus": 1,
+      "meaning": "神明（kami）",
+      "pair_word": "紙",
+      "pair_pattern": [
+        "L",
+        "H"
+      ],
+      "audio_hint": "首拍高降（①型）",
+      "example": "神様に祈る。"
+    },
+    {
+      "id": "p13",
+      "word": "紙",
+      "reading": "かみ",
+      "mora": [
+        "か",
+        "み"
+      ],
+      "pitch_pattern": [
+        "L",
+        "H"
+      ],
+      "pitch_nucleus": 2,
+      "meaning": "纸张（paper）",
+      "pair_word": "神",
+      "pair_pattern": [
+        "H",
+        "L"
+      ],
+      "audio_hint": "尾高型②（接が时下降）",
+      "example": "紙に名前を書く。"
+    },
+    {
+      "id": "p14",
+      "word": "今",
+      "reading": "いま",
+      "mora": [
+        "い",
+        "ま"
+      ],
+      "pitch_pattern": [
+        "H",
+        "L"
+      ],
+      "pitch_nucleus": 1,
+      "meaning": "现在（now）",
+      "pair_word": "居間",
+      "pair_pattern": [
+        "L",
+        "H"
+      ],
+      "audio_hint": "首拍高降（①型）",
+      "example": "今すぐ行きます。"
+    },
+    {
+      "id": "p15",
+      "word": "居間",
+      "reading": "いま",
+      "mora": [
+        "い",
+        "ま"
+      ],
+      "pitch_pattern": [
+        "L",
+        "H"
+      ],
+      "pitch_nucleus": 2,
+      "meaning": "起居室（living room）",
+      "pair_word": "今",
+      "pair_pattern": [
+        "H",
+        "L"
+      ],
+      "audio_hint": "低起升至末拍（②型）",
+      "example": "居間で休む。"
+    },
+    {
+      "id": "p16",
+      "word": "花",
+      "reading": "はな",
+      "mora": [
+        "は",
+        "な"
+      ],
+      "pitch_pattern": [
+        "L",
+        "H"
+      ],
+      "pitch_nucleus": 2,
+      "meaning": "花（flower）",
+      "pair_word": "鼻",
+      "pair_pattern": [
+        "L",
+        "H"
+      ],
+      "audio_hint": "尾高②（花が → 低高低）",
+      "example": "桜の花が咲いた。"
+    },
+    {
+      "id": "p17",
+      "word": "桜",
+      "reading": "さくら",
+      "mora": [
+        "さ",
+        "く",
+        "ら"
+      ],
+      "pitch_pattern": [
+        "L",
+        "H",
+        "H"
+      ],
+      "pitch_nucleus": 0,
+      "meaning": "樱花（cherry blossom）",
+      "pair_word": "心",
+      "pair_pattern": [
+        "L",
+        "H",
+        "L"
+      ],
+      "audio_hint": "三拍低起高平（⓪型）",
+      "example": "桜が満開です。"
+    },
+    {
+      "id": "p18",
+      "word": "心",
+      "reading": "こころ",
+      "mora": [
+        "こ",
+        "こ",
+        "ろ"
+      ],
+      "pitch_pattern": [
+        "L",
+        "H",
+        "L"
+      ],
+      "pitch_nucleus": 2,
+      "meaning": "心/内心（heart）",
+      "pair_word": "桜",
+      "pair_pattern": [
+        "L",
+        "H",
+        "H"
+      ],
+      "audio_hint": "中高型②：低→高→低",
+      "example": "心が温まる。"
+    },
+    {
+      "id": "p19",
+      "word": "命",
+      "reading": "いのち",
+      "mora": [
+        "い",
+        "の",
+        "ち"
+      ],
+      "pitch_pattern": [
+        "H",
+        "L",
+        "L"
+      ],
+      "pitch_nucleus": 1,
+      "meaning": "生命（life）",
+      "pair_word": "心",
+      "pair_pattern": [
+        "L",
+        "H",
+        "L"
+      ],
+      "audio_hint": "头高①：高→低→低",
+      "example": "命を大切にする。"
+    },
+    {
+      "id": "p20",
+      "word": "言葉",
+      "reading": "ことば",
+      "mora": [
+        "こ",
+        "と",
+        "ば"
+      ],
+      "pitch_pattern": [
+        "L",
+        "H",
+        "H"
+      ],
+      "pitch_nucleus": 3,
+      "meaning": "语言/话语（word）",
+      "pair_word": "卵",
+      "pair_pattern": [
+        "L",
+        "H",
+        "L"
+      ],
+      "audio_hint": "尾高③：低→高→高（助词降）",
+      "example": "優しい言葉をかける。"
+    },
+    {
+      "id": "p21",
+      "word": "卵",
+      "reading": "たまご",
+      "mora": [
+        "た",
+        "ま",
+        "ご"
+      ],
+      "pitch_pattern": [
+        "L",
+        "H",
+        "L"
+      ],
+      "pitch_nucleus": 2,
+      "meaning": "鸡蛋（egg）",
+      "pair_word": "言葉",
+      "pair_pattern": [
+        "L",
+        "H",
+        "H"
+      ],
+      "audio_hint": "中高②：低→高→低",
+      "example": "卵を二つ買う。"
+    },
+    {
+      "id": "p22",
+      "word": "電車",
+      "reading": "でんしゃ",
+      "mora": [
+        "で",
+        "ん",
+        "しゃ"
+      ],
+      "pitch_pattern": [
+        "L",
+        "H",
+        "H"
+      ],
+      "pitch_nucleus": 0,
+      "meaning": "电车（train）",
+      "pair_word": "天気",
+      "pair_pattern": [
+        "H",
+        "L",
+        "L"
+      ],
+      "audio_hint": "平板⓪：低→高→高",
+      "example": "電車で通学する。"
+    },
+    {
+      "id": "p23",
+      "word": "天気",
+      "reading": "てんき",
+      "mora": [
+        "て",
+        "ん",
+        "き"
+      ],
+      "pitch_pattern": [
+        "H",
+        "L",
+        "L"
+      ],
+      "pitch_nucleus": 1,
+      "meaning": "天气（weather）",
+      "pair_word": "電車",
+      "pair_pattern": [
+        "L",
+        "H",
+        "H"
+      ],
+      "audio_hint": "头高①：高→低→低",
+      "example": "今日はいい天気だ。"
+    },
+    {
+      "id": "p24",
+      "word": "日本",
+      "reading": "にほん",
+      "mora": [
+        "に",
+        "ほ",
+        "ん"
+      ],
+      "pitch_pattern": [
+        "L",
+        "H",
+        "L"
+      ],
+      "pitch_nucleus": 2,
+      "meaning": "日本（Japan）",
+      "pair_word": "桜",
+      "pair_pattern": [
+        "L",
+        "H",
+        "H"
+      ],
+      "audio_hint": "中高②：低→高→低",
+      "example": "日本へ旅行したい。"
+    }
+  ]
+}

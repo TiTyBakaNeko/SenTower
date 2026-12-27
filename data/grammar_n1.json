@@ -1,0 +1,1753 @@
+[
+  {
+    "id": "g-n1-001",
+    "level": "N1",
+    "pattern": "～を皮切りに",
+    "connection": "名词 + を皮切りに",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "以…为开端，之后接连发生。",
+    "example_jp": "この公演を皮切りに、全国ツアーが始まる。",
+    "example_zh": "以这场公演为开端，全国巡演开始了。",
+    "distractors": [
+      "～が早いか",
+      "～ともなると",
+      "～んがため"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n1-002",
+    "level": "N1",
+    "pattern": "～を境に",
+    "connection": "名词 + を境に",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "以…为分界线，前后发生变化。",
+    "example_jp": "三十歳を境に、考え方が変わった。",
+    "example_zh": "以三十岁为界，想法变了。",
+    "distractors": [
+      "～や否や",
+      "～あっての",
+      "～ともあれ"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n1-003",
+    "level": "N1",
+    "pattern": "～をよそに",
+    "connection": "名词 + をよそに",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "不顾…，无视周围的状况。",
+    "example_jp": "心配をよそに、彼は平気な顔をしている。",
+    "example_zh": "不顾大家的担心，他一脸若无其事。",
+    "distractors": [
+      "～そばから",
+      "～ずくめ",
+      "～であれ"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n1-004",
+    "level": "N1",
+    "pattern": "～を踏まえて",
+    "connection": "名词 + を踏まえて",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "基于…，以此为前提。",
+    "example_jp": "調査結果を踏まえて、方針を決めた。",
+    "example_zh": "基于调查结果决定了方针。",
+    "distractors": [
+      "～なり",
+      "～なりに",
+      "～であろうと"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n1-005",
+    "level": "N1",
+    "pattern": "～に至る",
+    "connection": "名词／动词辞书形 + に至る",
+    "connection_type": "noun_or_verb",
+    "register": "written",
+    "meaning": "达到…的地步，直到…。",
+    "example_jp": "話し合いの結果、合意に至った。",
+    "example_zh": "协商的结果达成了共识。",
+    "distractors": [
+      "～べく",
+      "～ともあろう",
+      "～たるもの"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n1-006",
+    "level": "N1",
+    "pattern": "～に至るまで",
+    "connection": "名词 + に至るまで",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "甚至连…都，强调范围之广。",
+    "example_jp": "衣類に至るまで、全部新しくした。",
+    "example_zh": "连衣物都全部换了新的。",
+    "distractors": [
+      "～んばかりに",
+      "～を余儀なくされる",
+      "～なりとも"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n1-007",
+    "level": "N1",
+    "pattern": "～に先駆けて",
+    "connection": "名词 + に先駆けて",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "领先于…，在…之前先做。",
+    "example_jp": "他社に先駆けて新製品を発表した。",
+    "example_zh": "抢在其他公司之前发布了新产品。",
+    "distractors": [
+      "～ずにはいられない",
+      "～を余儀なくさせる",
+      "～なり～なり"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n1-008",
+    "level": "N1",
+    "pattern": "～が早いか",
+    "connection": "动词た形 + が早いか",
+    "connection_type": "verb_ta",
+    "register": "written",
+    "meaning": "刚一…就…，强调几乎同时。",
+    "example_jp": "ベルが鳴るが早いか、学生は飛び出した。",
+    "example_zh": "铃声刚一响，学生就冲了出去。",
+    "distractors": [
+      "～ないではおかない",
+      "～を禁じ得ない",
+      "～に至っては"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n1-009",
+    "level": "N1",
+    "pattern": "～や否や",
+    "connection": "动词辞书形 + や否や",
+    "connection_type": "verb_dict",
+    "register": "formal",
+    "meaning": "刚一…就…，书面语。",
+    "example_jp": "家に着くや否や、雨が降り出した。",
+    "example_zh": "刚到家就下起雨来。",
+    "distractors": [
+      "～までもなく",
+      "～に足りない",
+      "～に至っても"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n1-010",
+    "level": "N1",
+    "pattern": "～そばから",
+    "connection": "动词辞书形／た形 + そばから",
+    "connection_type": "verb_ta",
+    "register": "written",
+    "meaning": "刚…就…，强调反复、屡屡。",
+    "example_jp": "片付けるそばから、子どもが散らかす。",
+    "example_zh": "刚收拾好，孩子就弄乱。",
+    "distractors": [
+      "～にたえない",
+      "～に値しない",
+      "～を顧みず"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n1-011",
+    "level": "N1",
+    "pattern": "～なり",
+    "connection": "动词辞书形 + なり",
+    "connection_type": "verb_dict",
+    "register": "written",
+    "meaning": "刚…就立刻…。",
+    "example_jp": "部屋に入るなり、泣き出した。",
+    "example_zh": "刚进房间就哭了起来。",
+    "distractors": [
+      "～にたえる",
+      "～べからず",
+      "～をものともせず"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n1-012",
+    "level": "N1",
+    "pattern": "～べく",
+    "connection": "动词辞书形 + べく",
+    "connection_type": "verb_dict",
+    "register": "formal",
+    "meaning": "为了…，书面语。",
+    "example_jp": "真相を明らかにすべく、調査を始めた。",
+    "example_zh": "为了查明真相，开始调查。",
+    "distractors": [
+      "～ながらに",
+      "～まじき",
+      "～を押して"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n1-013",
+    "level": "N1",
+    "pattern": "～んばかりに",
+    "connection": "动词ない形去ない + んばかりに",
+    "connection_type": "verb_nai",
+    "register": "written",
+    "meaning": "几乎要…似的，程度夸张。",
+    "example_jp": "泣かんばかりに頼まれた。",
+    "example_zh": "被求到几乎要哭出来的地步。",
+    "distractors": [
+      "～ともなると",
+      "～んがため",
+      "～をしりめに"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n1-014",
+    "level": "N1",
+    "pattern": "～ずにはいられない",
+    "connection": "动词ない形去ない + ずにはいられない",
+    "connection_type": "verb_nai",
+    "register": "written",
+    "meaning": "不禁…，忍不住…。",
+    "example_jp": "その話を聞いて、笑わずにはいられなかった。",
+    "example_zh": "听了那话忍不住笑了。",
+    "distractors": [
+      "～あっての",
+      "～ともあれ",
+      "～をなおざりに"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n1-015",
+    "level": "N1",
+    "pattern": "～ないではおかない",
+    "connection": "动词ない形 + ないではおかない",
+    "connection_type": "verb_nai",
+    "register": "written",
+    "meaning": "必然使…，一定会让人…。",
+    "example_jp": "この映画は観客を感動させないではおかない。",
+    "example_zh": "这部电影必然让观众感动。",
+    "distractors": [
+      "～ずくめ",
+      "～であれ",
+      "～を蔑ろに"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n1-016",
+    "level": "N1",
+    "pattern": "～までもなく",
+    "connection": "动词辞书形 + までもなく",
+    "connection_type": "verb_dict",
+    "register": "written",
+    "meaning": "不必…也，显而易见。",
+    "example_jp": "言うまでもなく、彼が一番だ。",
+    "example_zh": "不用说，他是最好的。",
+    "distractors": [
+      "～なりに",
+      "～であろうと",
+      "～にひきかえ"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n1-017",
+    "level": "N1",
+    "pattern": "～にたえない",
+    "connection": "名词／动词辞书形 + にたえない",
+    "connection_type": "noun_or_verb",
+    "register": "written",
+    "meaning": "不堪…，非常…（多接感情词）。",
+    "example_jp": "ご協力に感謝の念にたえません。",
+    "example_zh": "对各位的协助不胜感激。",
+    "distractors": [
+      "～ともあろう",
+      "～たるもの",
+      "～にも増して"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n1-018",
+    "level": "N1",
+    "pattern": "～にたえる",
+    "connection": "名词／动词辞书形 + にたえる",
+    "connection_type": "noun_or_verb",
+    "register": "written",
+    "meaning": "值得…，经得起…。",
+    "example_jp": "この作品は鑑賞にたえる。",
+    "example_zh": "这件作品值得欣赏。",
+    "distractors": [
+      "～を余儀なくされる",
+      "～なりとも",
+      "～と相まって"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n1-019",
+    "level": "N1",
+    "pattern": "～ながらに",
+    "connection": "名词 + ながらに",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "保持…的状态，如「昔ながら」。",
+    "example_jp": "彼は生まれながらに才能があった。",
+    "example_zh": "他生来就有才能。",
+    "distractors": [
+      "～を余儀なくさせる",
+      "～なり～なり",
+      "～とあって"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n1-020",
+    "level": "N1",
+    "pattern": "～ともなると",
+    "connection": "名词 + ともなると",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "一旦到了…的地步，情况就不一样。",
+    "example_jp": "社長ともなると、責任も大きい。",
+    "example_zh": "一旦当上社长，责任也大。",
+    "distractors": [
+      "～を禁じ得ない",
+      "～に至っては",
+      "～とあれば"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n1-021",
+    "level": "N1",
+    "pattern": "～あっての",
+    "connection": "名词 + あっての + 名词",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "有…才有…。",
+    "example_jp": "お客様あっての店です。",
+    "example_zh": "有顾客才有这家店。",
+    "distractors": [
+      "～に足りない",
+      "～に至っても",
+      "～ゆえに"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n1-022",
+    "level": "N1",
+    "pattern": "～ずくめ",
+    "connection": "名词 + ずくめ",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "全是…，清一色。",
+    "example_jp": "今日はいいことずくめだった。",
+    "example_zh": "今天净是好事。",
+    "distractors": [
+      "～に値しない",
+      "～を顧みず",
+      "～ゆえの"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n1-023",
+    "level": "N1",
+    "pattern": "～なりに",
+    "connection": "名词／形容词 + なりに",
+    "connection_type": "adjective",
+    "register": "written",
+    "meaning": "以…自己的方式，与之相应。",
+    "example_jp": "子どもなりに考えている。",
+    "example_zh": "孩子有孩子的想法。",
+    "distractors": [
+      "～べからず",
+      "～をものともせず",
+      "～ばこそ"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n1-024",
+    "level": "N1",
+    "pattern": "～ともあろう",
+    "connection": "名词 + ともあろう + 名词",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "堂堂…竟然…，带责备语气。",
+    "example_jp": "あの政治家ともあろう人が、そんなことをするとは。",
+    "example_zh": "堂堂那样的政治家竟然做那种事。",
+    "distractors": [
+      "～まじき",
+      "～を押して",
+      "～すら"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n1-025",
+    "level": "N1",
+    "pattern": "～を余儀なくされる",
+    "connection": "名词 + を余儀なくされる",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示被迫处于某种境地，「不得不…」。",
+    "example_jp": "台風で、多くの住民が避難を余儀なくされた。",
+    "example_zh": "因台风许多居民被迫避难。",
+    "distractors": [
+      "～んがため",
+      "～をしりめに",
+      "～だに"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n1-026",
+    "level": "N1",
+    "pattern": "～を余儀なくさせる",
+    "connection": "名词 + を余儀なくさせる",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示使某人不得不…。",
+    "example_jp": "人手不足が、計画の延期を余儀なくさせた。",
+    "example_zh": "人手不足迫使计划延期。",
+    "distractors": [
+      "～ともあれ",
+      "～をなおざりに",
+      "～たりとも"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n1-027",
+    "level": "N1",
+    "pattern": "～を禁じ得ない",
+    "connection": "名词 + を禁じ得ない",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示禁不住产生某种感情。",
+    "example_jp": "彼の努力には、敬意を禁じ得ない。",
+    "example_zh": "对他的努力不禁生出敬意。",
+    "distractors": [
+      "～であれ",
+      "～を蔑ろに",
+      "～が最後"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n1-028",
+    "level": "N1",
+    "pattern": "～に足りない",
+    "connection": "名词／动词辞书形 + に足りない",
+    "connection_type": "noun_or_verb",
+    "register": "written",
+    "meaning": "表示「不值得…」。",
+    "example_jp": "それはわざわざ話すに足りないことだ。",
+    "example_zh": "那是不值得特意一提的事。",
+    "distractors": [
+      "～であろうと",
+      "～にひきかえ",
+      "～てからというもの"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n1-029",
+    "level": "N1",
+    "pattern": "～に値しない",
+    "connection": "名词 + に値しない",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示不配、不值得。",
+    "example_jp": "そんな噂は、信用に値しない。",
+    "example_zh": "那种传言不值得相信。",
+    "distractors": [
+      "～たるもの",
+      "～にも増して",
+      "～てこのかた"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n1-030",
+    "level": "N1",
+    "pattern": "～べからず",
+    "connection": "动词辞书形 + べからず",
+    "connection_type": "verb_dict",
+    "register": "written",
+    "meaning": "表示禁止，「不可…」，古风。",
+    "example_jp": "関係者以外、立入るべからず。",
+    "example_zh": "非相关人员禁止入内。",
+    "distractors": [
+      "～なりとも",
+      "～と相まって",
+      "～ずとも"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n1-031",
+    "level": "N1",
+    "pattern": "～まじき",
+    "connection": "动词辞书形 + まじき + 名词",
+    "connection_type": "noun_or_verb",
+    "register": "formal",
+    "meaning": "表示「不应有的…」，书面。",
+    "example_jp": "教師にあるまじき行為だ。",
+    "example_zh": "这是教师不应有的行为。",
+    "distractors": [
+      "～なり～なり",
+      "～とあって",
+      "～ないまでも"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n1-032",
+    "level": "N1",
+    "pattern": "～んがため",
+    "connection": "动词ない形 + んがため",
+    "connection_type": "verb_nai",
+    "register": "written",
+    "meaning": "表示「为了…而」，强目的。",
+    "example_jp": "生き残らんがために、彼は手段を選ばなかった。",
+    "example_zh": "为了生存下去，他不择手段。",
+    "distractors": [
+      "～に至っては",
+      "～とあれば",
+      "～までだ"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n1-033",
+    "level": "N1",
+    "pattern": "～ともあれ",
+    "connection": "名词 + ともあれ",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示「总之、不管怎样」。",
+    "example_jp": "結果はともあれ、よく頑張った。",
+    "example_zh": "结果暂且不论，你努力了。",
+    "distractors": [
+      "～に至っても",
+      "～ゆえに",
+      "～までのことだ"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n1-034",
+    "level": "N1",
+    "pattern": "～であれ",
+    "connection": "名词 + であれ",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示「即使是…也」。",
+    "example_jp": "どんな理由であれ、遅刻は許されない。",
+    "example_zh": "不管什么理由，迟到都不被允许。",
+    "distractors": [
+      "～を顧みず",
+      "～ゆえの",
+      "～としたところで"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n1-035",
+    "level": "N1",
+    "pattern": "～であろうと",
+    "connection": "名词／普通形 + であろうと",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示「不管…都」。",
+    "example_jp": "相手が誰であろうと、礼を尽くすべきだ。",
+    "example_zh": "不管对方是谁都应该礼貌。",
+    "distractors": [
+      "～をものともせず",
+      "～ばこそ",
+      "～にせよ～にせよ"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n1-036",
+    "level": "N1",
+    "pattern": "～たるもの",
+    "connection": "名词 + たるもの",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示「身为…（就应…）」。",
+    "example_jp": "学生たるもの、勉強を第一にすべきだ。",
+    "example_zh": "身为学生应以学习为先。",
+    "distractors": [
+      "～を押して",
+      "～すら",
+      "～といい～といい"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n1-037",
+    "level": "N1",
+    "pattern": "～なりとも",
+    "connection": "名词 + なりとも",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示「…之类也行」。",
+    "example_jp": "一言なりとも、声をかけてほしかった。",
+    "example_zh": "哪怕一句话也好，希望你说一声。",
+    "distractors": [
+      "～をしりめに",
+      "～だに",
+      "～かれ～かれ"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n1-038",
+    "level": "N1",
+    "pattern": "～なり～なり",
+    "connection": "名词 + なり + 名词 + なり",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示「…也好…也好」，举例建议。",
+    "example_jp": "電話なりメールなり、連絡をください。",
+    "example_zh": "打电话或发邮件都行，请联系我。",
+    "distractors": [
+      "～をなおざりに",
+      "～たりとも",
+      "～いかんで"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n1-039",
+    "level": "N1",
+    "pattern": "～に至っては",
+    "connection": "名词 + に至っては",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示「至于…（更甚）」。",
+    "example_jp": "兄は優秀だが、弟に至っては全く勉強しない。",
+    "example_zh": "哥哥很优秀，至于弟弟完全不学习。",
+    "distractors": [
+      "～を蔑ろに",
+      "～が最後",
+      "～いかんによっては"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n1-040",
+    "level": "N1",
+    "pattern": "～に至っても",
+    "connection": "名词 + に至っても",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示「到了…地步也」。",
+    "example_jp": "今に至っても、彼は謝罪していない。",
+    "example_zh": "到了现在他仍未道歉。",
+    "distractors": [
+      "～にひきかえ",
+      "～てからというもの",
+      "～いかんにかかわらず"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n1-041",
+    "level": "N1",
+    "pattern": "～を顧みず",
+    "connection": "名词 + を顧みず",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示不顾…。",
+    "example_jp": "危険を顧みず、彼は川に飛び込んだ。",
+    "example_zh": "不顾危险，他跳进河里。",
+    "distractors": [
+      "～にも増して",
+      "～てこのかた",
+      "～を限りに"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n1-042",
+    "level": "N1",
+    "pattern": "～をものともせず",
+    "connection": "名词 + をものともせず",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示不把…当回事。",
+    "example_jp": "大雨をものともせず、試合は続いた。",
+    "example_zh": "不把大雨当回事，比赛继续。",
+    "distractors": [
+      "～と相まって",
+      "～ずとも",
+      "～をもって"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n1-043",
+    "level": "N1",
+    "pattern": "～を押して",
+    "connection": "名词 + を押して",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示排除困难硬要做。",
+    "example_jp": "病気を押して、会議に出席した。",
+    "example_zh": "带病出席了会议。",
+    "distractors": [
+      "～とあって",
+      "～ないまでも",
+      "～ともすれば"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n1-044",
+    "level": "N1",
+    "pattern": "～をしりめに",
+    "connection": "名词 + をしりめに",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示无视、不顾。",
+    "example_jp": "批判をしりめに、彼は政策を進めた。",
+    "example_zh": "无视批评推进了政策。",
+    "distractors": [
+      "～とあれば",
+      "～までだ",
+      "～やむを得ず"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n1-045",
+    "level": "N1",
+    "pattern": "～をなおざりに",
+    "connection": "名词 + をなおざりに",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示轻视、忽视。",
+    "example_jp": "宿題をなおざりにして、ゲームばかりしている。",
+    "example_zh": "把作业搁在一边光打游戏。",
+    "distractors": [
+      "～ゆえに",
+      "～までのことだ",
+      "～やむにやまれず"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n1-046",
+    "level": "N1",
+    "pattern": "～を蔑ろに",
+    "connection": "名词 + を蔑ろに",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示蔑视、不当回事。",
+    "example_jp": "相手の気持ちを蔑ろにしてはいけない。",
+    "example_zh": "不能无视对方的心情。",
+    "distractors": [
+      "～ゆえの",
+      "～としたところで",
+      "～に忍びない"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n1-047",
+    "level": "N1",
+    "pattern": "～にひきかえ",
+    "connection": "名词 + にひきかえ",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示与…形成鲜明对照。",
+    "example_jp": "兄は慎重なのにひきかえ、弟は大胆だ。",
+    "example_zh": "哥哥谨慎，弟弟却大胆。",
+    "distractors": [
+      "～ばこそ",
+      "～にせよ～にせよ",
+      "～をおいてほかにない"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n1-048",
+    "level": "N1",
+    "pattern": "～にも増して",
+    "connection": "名词 + にも増して",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示「比…更加」。",
+    "example_jp": "今年は例年にも増して、観光客が多い。",
+    "example_zh": "今年比往年游客更多。",
+    "distractors": [
+      "～すら",
+      "～といい～といい",
+      "～ならいざしらず"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n1-049",
+    "level": "N1",
+    "pattern": "～と相まって",
+    "connection": "名词 + と相まって",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示与…相辅相成。",
+    "example_jp": "好天と相まって、行楽地は賑わった。",
+    "example_zh": "加上好天气，游玩地很热闹。",
+    "distractors": [
+      "～だに",
+      "～かれ～かれ",
+      "～はいざしらず"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n1-050",
+    "level": "N1",
+    "pattern": "～とあって",
+    "connection": "普通形 + とあって",
+    "connection_type": "general",
+    "register": "written",
+    "meaning": "表示「正因为…（所以特别）」。",
+    "example_jp": "人気歌手のコンサートとあって、会場は満員だった。",
+    "example_zh": "因为是人气歌手的演唱会，会场满员。",
+    "distractors": [
+      "～たりとも",
+      "～いかんで",
+      "～とはいいながら"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n1-051",
+    "level": "N1",
+    "pattern": "～とあれば",
+    "connection": "名词 + とあれば",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示「如果是…的话（就特别）」。",
+    "example_jp": "彼の頼みとあれば、断れない。",
+    "example_zh": "如果是他的请求就不好拒绝。",
+    "distractors": [
+      "～が最後",
+      "～いかんによっては",
+      "～にあらず"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n1-052",
+    "level": "N1",
+    "pattern": "～ゆえに",
+    "connection": "普通形 + ゆえに",
+    "connection_type": "general",
+    "register": "formal",
+    "meaning": "表示原因，「因为…」，书面。",
+    "example_jp": "準備不足ゆえに、失敗した。",
+    "example_zh": "因准备不足而失败。",
+    "distractors": [
+      "～てからというもの",
+      "～いかんにかかわらず",
+      "～にあたらず"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n1-053",
+    "level": "N1",
+    "pattern": "～ゆえの",
+    "connection": "名词 + ゆえの + 名词",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示「因…而导致的…」。",
+    "example_jp": "若さゆえの過ちだ。",
+    "example_zh": "这是年轻导致的过错。",
+    "distractors": [
+      "～てこのかた",
+      "～を限りに",
+      "～ゆえんか"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n1-054",
+    "level": "N1",
+    "pattern": "～ばこそ",
+    "connection": "普通形 + ばこそ",
+    "connection_type": "general",
+    "register": "written",
+    "meaning": "表示「正因为…才…」。",
+    "example_jp": "愛があればこそ、厳しくもできる。",
+    "example_zh": "正因为有爱才严格。",
+    "distractors": [
+      "～ずとも",
+      "～をもって",
+      "～かとおもいきや"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n1-055",
+    "level": "N1",
+    "pattern": "～すら",
+    "connection": "名词 + すら",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示「连…都」，强调。",
+    "example_jp": "忙しくて、食事すら取れない。",
+    "example_zh": "忙得连饭都吃不上。",
+    "distractors": [
+      "～ないまでも",
+      "～ともすれば",
+      "～とばかりに"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n1-056",
+    "level": "N1",
+    "pattern": "～だに",
+    "connection": "名词／动词辞书形 + だに",
+    "connection_type": "noun_or_verb",
+    "register": "formal",
+    "meaning": "表示「连…都（就）」，书面。",
+    "example_jp": "想像だにしなかった結果になった。",
+    "example_zh": "出现了连想都没想过的结果。",
+    "distractors": [
+      "～までだ",
+      "～やむを得ず",
+      "～にたる"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n1-057",
+    "level": "N1",
+    "pattern": "～たりとも",
+    "connection": "数量 + たりとも + 否定",
+    "connection_type": "general",
+    "register": "written",
+    "meaning": "表示「即使…也不」，强调极小量。",
+    "example_jp": "一円たりとも無駄にできない。",
+    "example_zh": "一日元也不能浪费。",
+    "distractors": [
+      "～までのことだ",
+      "～やむにやまれず",
+      "～のいたり"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n1-058",
+    "level": "N1",
+    "pattern": "～が最後",
+    "connection": "动词た形 + が最後",
+    "connection_type": "verb_ta",
+    "register": "written",
+    "meaning": "表示「一旦…就（完了）」。",
+    "example_jp": "彼に頼んだが最後、何もできなくなる。",
+    "example_zh": "一旦求他，就什么也做不成了。",
+    "distractors": [
+      "～としたところで",
+      "～に忍びない",
+      "～のきわみ"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n1-059",
+    "level": "N1",
+    "pattern": "～てからというもの",
+    "connection": "动词て形 + からというもの",
+    "connection_type": "verb_te",
+    "register": "written",
+    "meaning": "表示自…以来一直。",
+    "example_jp": "子供が生まれてからというもの、休日もない。",
+    "example_zh": "自从孩子出生以来，连休息日都没有。",
+    "distractors": [
+      "～にせよ～にせよ",
+      "～をおいてほかにない",
+      "～のあまり"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n1-060",
+    "level": "N1",
+    "pattern": "～てこのかた",
+    "connection": "动词て形 + このかた",
+    "connection_type": "verb_te",
+    "register": "formal",
+    "meaning": "表示「自…以来」，书面。",
+    "example_jp": "留学してこのかた、一度も帰国していない。",
+    "example_zh": "留学以来一次也没回国。",
+    "distractors": [
+      "～といい～といい",
+      "～ならいざしらず",
+      "～つ～つ"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n1-061",
+    "level": "N1",
+    "pattern": "～ずとも",
+    "connection": "动词ない形 + ずとも",
+    "connection_type": "verb_nai",
+    "register": "written",
+    "meaning": "表示「即使不…也」。",
+    "example_jp": "言わずとも、分かっているだろう。",
+    "example_zh": "就算不说，你也明白吧。",
+    "distractors": [
+      "～かれ～かれ",
+      "～はいざしらず",
+      "～つある"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n1-062",
+    "level": "N1",
+    "pattern": "～ないまでも",
+    "connection": "动词ない形 + ないまでも",
+    "connection_type": "verb_nai",
+    "register": "written",
+    "meaning": "表示「即使不…至少也…」。",
+    "example_jp": "毎日でないまでも、週に一度は運動したい。",
+    "example_zh": "即使不是每天，也想每周运动一次。",
+    "distractors": [
+      "～いかんで",
+      "～とはいいながら",
+      "～んとする"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n1-063",
+    "level": "N1",
+    "pattern": "～までだ",
+    "connection": "动词辞书形 + までだ",
+    "connection_type": "verb_dict",
+    "register": "written",
+    "meaning": "表示「只能…而已」。",
+    "example_jp": "断られたら、あきらめるまでだ。",
+    "example_zh": "被拒绝的话，只能放弃。",
+    "distractors": [
+      "～いかんによっては",
+      "～にあらず",
+      "～んとす"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n1-064",
+    "level": "N1",
+    "pattern": "～までのことだ",
+    "connection": "动词辞书形 + までのことだ",
+    "connection_type": "verb_dict",
+    "register": "written",
+    "meaning": "表示「不过是…罢了」。",
+    "example_jp": "失敗しても、やり直すまでのことだ。",
+    "example_zh": "就算失败，重新来过就是了。",
+    "distractors": [
+      "～いかんにかかわらず",
+      "～にあたらず",
+      "～たらんとする"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n1-065",
+    "level": "N1",
+    "pattern": "～としたところで",
+    "connection": "名词 + としたところで",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示「即使（假设）…也」。",
+    "example_jp": "今から走ったところで、間に合わない。",
+    "example_zh": "现在跑也来不及。",
+    "distractors": [
+      "～を限りに",
+      "～ゆえんか",
+      "～ともなしに"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n1-066",
+    "level": "N1",
+    "pattern": "～にせよ～にせよ",
+    "connection": "名词 + にせよ + 名词 + にせよ",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示「无论…还是…」。",
+    "example_jp": "賛成にせよ反対にせよ、意見を聞かせてほしい。",
+    "example_zh": "赞成也好反对也好，想听听你的意见。",
+    "distractors": [
+      "～をもって",
+      "～かとおもいきや",
+      "～であろうが"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n1-067",
+    "level": "N1",
+    "pattern": "～といい～といい",
+    "connection": "名词 + といい + 名词 + といい",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示「无论是…还是…」，评价。",
+    "example_jp": "味といい、盛り付けといい、見事だ。",
+    "example_zh": "无论是味道还是摆盘都很出色。",
+    "distractors": [
+      "～ともすれば",
+      "～とばかりに",
+      "～なかれ"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n1-068",
+    "level": "N1",
+    "pattern": "～かれ～かれ",
+    "connection": "形容词干 + かれ + 形容词干 + かれ",
+    "connection_type": "adjective",
+    "register": "written",
+    "meaning": "表示「或…或…」，常用「多かれ少なかれ」。",
+    "example_jp": "多かれ少なかれ、誰にでも悩みはある。",
+    "example_zh": "或多或少谁都有烦恼。",
+    "distractors": [
+      "～やむを得ず",
+      "～にたる",
+      "～ずして"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n1-069",
+    "level": "N1",
+    "pattern": "～いかんで",
+    "connection": "名词 + の + いかんで",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示「取决于…」。",
+    "example_jp": "結果のいかんで、処分を決める。",
+    "example_zh": "取决于结果来决定处分。",
+    "distractors": [
+      "～やむにやまれず",
+      "～のいたり",
+      "～んがゆえに"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n1-070",
+    "level": "N1",
+    "pattern": "～いかんによっては",
+    "connection": "名词 + の + いかんによっては",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示「根据…情况（也有可能）」。",
+    "example_jp": "天候のいかんによっては、中止もあり得る。",
+    "example_zh": "根据天气情况也可能取消。",
+    "distractors": [
+      "～に忍びない",
+      "～のきわみ",
+      "～をさしおいて"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n1-071",
+    "level": "N1",
+    "pattern": "～いかんにかかわらず",
+    "connection": "名词 + の + いかんにかかわらず",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示「无论…如何」。",
+    "example_jp": "理由のいかんにかかわらず、規則は守るべきだ。",
+    "example_zh": "不管什么理由都应该守规则。",
+    "distractors": [
+      "～をおいてほかにない",
+      "～のあまり",
+      "～を押し切って"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n1-072",
+    "level": "N1",
+    "pattern": "～を限りに",
+    "connection": "名词 + を限りに",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示以…为最后期限、截止。",
+    "example_jp": "今日を限りに、タバコをやめる。",
+    "example_zh": "从今天起戒烟。",
+    "distractors": [
+      "～ならいざしらず",
+      "～つ～つ",
+      "～こととて"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n1-073",
+    "level": "N1",
+    "pattern": "～をもって",
+    "connection": "名词 + をもって",
+    "connection_type": "noun",
+    "register": "formal",
+    "meaning": "表示「以…（为手段/期限）」，正式。",
+    "example_jp": "本日をもって、閉店いたします。",
+    "example_zh": "本店今日起停业。",
+    "distractors": [
+      "～はいざしらず",
+      "～つある",
+      "～を皮切りに"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n1-074",
+    "level": "N1",
+    "pattern": "～ともすれば",
+    "connection": "句子 + ともすれば",
+    "connection_type": "general",
+    "register": "written",
+    "meaning": "表示「动不动就…」。",
+    "example_jp": "ともすれば、努力を忘れがちだ。",
+    "example_zh": "人容易忘记努力。",
+    "distractors": [
+      "～とはいいながら",
+      "～んとする",
+      "～を境に"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n1-075",
+    "level": "N1",
+    "pattern": "～やむを得ず",
+    "connection": "动词辞书形／句子 + やむを得ず",
+    "connection_type": "verb_dict",
+    "register": "written",
+    "meaning": "表示「不得已、只好」。",
+    "example_jp": "台風で、やむを得ず試合を中止した。",
+    "example_zh": "因台风不得不中止比赛。",
+    "distractors": [
+      "～にあらず",
+      "～んとす",
+      "～をよそに"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n1-076",
+    "level": "N1",
+    "pattern": "～やむにやまれず",
+    "connection": "句子 + やむにやまれず",
+    "connection_type": "general",
+    "register": "written",
+    "meaning": "表示「情不自禁、迫不得已」。",
+    "example_jp": "彼はやむにやまれず、故郷を離れた。",
+    "example_zh": "他迫不得已离开了故乡。",
+    "distractors": [
+      "～にあたらず",
+      "～たらんとする",
+      "～を踏まえて"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n1-077",
+    "level": "N1",
+    "pattern": "～に忍びない",
+    "connection": "动词辞书形 + に忍びない",
+    "connection_type": "verb_dict",
+    "register": "written",
+    "meaning": "表示「不忍心…」。",
+    "example_jp": "彼の顔を見るに忍びない。",
+    "example_zh": "不忍心看他的脸。",
+    "distractors": [
+      "～ゆえんか",
+      "～ともなしに",
+      "～に至る"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n1-078",
+    "level": "N1",
+    "pattern": "～をおいてほかにない",
+    "connection": "名词 + をおいてほかにない",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示「除了…没有别的」。",
+    "example_jp": "この仕事を任せられるのは、彼をおいてほかにいない。",
+    "example_zh": "能托付这工作的除了他没有别人。",
+    "distractors": [
+      "～かとおもいきや",
+      "～であろうが",
+      "～に至るまで"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n1-079",
+    "level": "N1",
+    "pattern": "～ならいざしらず",
+    "connection": "名词 + ならいざしらず",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示「如果是…还情有可原」。",
+    "example_jp": "子供ならいざしらず、大人がそんなことをするとは。",
+    "example_zh": "小孩还罢了，大人竟做这种事。",
+    "distractors": [
+      "～とばかりに",
+      "～なかれ",
+      "～に先駆けて"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n1-080",
+    "level": "N1",
+    "pattern": "～はいざしらず",
+    "connection": "名词 + はいざしらず",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示「…暂且不论」。",
+    "example_jp": "昔はいざしらず、今は違う。",
+    "example_zh": "过去暂且不论，现在不同了。",
+    "distractors": [
+      "～にたる",
+      "～ずして",
+      "～が早いか"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n1-081",
+    "level": "N1",
+    "pattern": "～とはいいながら",
+    "connection": "普通形 + とはいいながら",
+    "connection_type": "general",
+    "register": "written",
+    "meaning": "表示「虽说…（但）」。",
+    "example_jp": "安いとはいいながら、品質は悪くない。",
+    "example_zh": "虽说便宜，品质不差。",
+    "distractors": [
+      "～のいたり",
+      "～んがゆえに",
+      "～や否や"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n1-082",
+    "level": "N1",
+    "pattern": "～にあらず",
+    "connection": "名词 + にあらず",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示「不是…」，文言。",
+    "example_jp": "これは偶然にあらず、必然だ。",
+    "example_zh": "这不是偶然而是必然。",
+    "distractors": [
+      "～のきわみ",
+      "～をさしおいて",
+      "～そばから"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n1-083",
+    "level": "N1",
+    "pattern": "～にあたらず",
+    "connection": "动词辞书形 + にあたらず",
+    "connection_type": "verb_dict",
+    "register": "written",
+    "meaning": "表示「不值得…」。",
+    "example_jp": "わざわざ説明するにあたらず。",
+    "example_zh": "不值得特意说明。",
+    "distractors": [
+      "～のあまり",
+      "～を押し切って",
+      "～なり"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n1-084",
+    "level": "N1",
+    "pattern": "～ゆえんか",
+    "connection": "名词／普通形 + ゆえんか",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示「大概是因为…吧」。",
+    "example_jp": "人気のゆえんか、店は満員だった。",
+    "example_zh": "大概是因为有人气，店里满员。",
+    "distractors": [
+      "～つ～つ",
+      "～こととて",
+      "～べく"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n1-085",
+    "level": "N1",
+    "pattern": "～かとおもいきや",
+    "connection": "普通形 + かと思いきや",
+    "connection_type": "general",
+    "register": "written",
+    "meaning": "表示「本以为…却」。",
+    "example_jp": "もう帰ったかと思いきや、まだ残っていた。",
+    "example_zh": "以为已经回去了，结果还在。",
+    "distractors": [
+      "～つある",
+      "～を皮切りに",
+      "～んばかりに"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n1-086",
+    "level": "N1",
+    "pattern": "～とばかりに",
+    "connection": "句子 + とばかりに",
+    "connection_type": "general",
+    "register": "written",
+    "meaning": "表示「简直像在说…似的」。",
+    "example_jp": "彼は待っていたとばかりに、立ち上がった。",
+    "example_zh": "他像早就等着似的站了起来。",
+    "distractors": [
+      "～んとする",
+      "～を境に",
+      "～ずにはいられない"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n1-087",
+    "level": "N1",
+    "pattern": "～にたる",
+    "connection": "名词／动词辞书形 + に足る",
+    "connection_type": "noun_or_verb",
+    "register": "written",
+    "meaning": "表示「足以…」。",
+    "example_jp": "彼の発言は信頼に足る。",
+    "example_zh": "他的发言足以信赖。",
+    "distractors": [
+      "～んとす",
+      "～をよそに",
+      "～ないではおかない"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n1-088",
+    "level": "N1",
+    "pattern": "～のいたり",
+    "connection": "名词 + の至り",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示「至极、非常」，多用于正面。",
+    "example_jp": "若気の至りで、失礼しました。",
+    "example_zh": "因年轻气盛失礼了。",
+    "distractors": [
+      "～たらんとする",
+      "～を踏まえて",
+      "～までもなく"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n1-089",
+    "level": "N1",
+    "pattern": "～のきわみ",
+    "connection": "名词 + の極み",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示「…之极」。",
+    "example_jp": "贅沢の極みのような生活だ。",
+    "example_zh": "那是极致奢侈的生活。",
+    "distractors": [
+      "～ともなしに",
+      "～に至る",
+      "～にたえない"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n1-090",
+    "level": "N1",
+    "pattern": "～のあまり",
+    "connection": "名词の／动词た形 + のあまり",
+    "connection_type": "noun_or_verb",
+    "register": "written",
+    "meaning": "表示「因过于…而」。",
+    "example_jp": "驚きのあまり、声も出なかった。",
+    "example_zh": "因过于惊讶说不出话。",
+    "distractors": [
+      "～であろうが",
+      "～に至るまで",
+      "～にたえる"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n1-091",
+    "level": "N1",
+    "pattern": "～つ～つ",
+    "connection": "动词ます形去ます + つ + 动词ます形去ます + つ",
+    "connection_type": "verb_masu",
+    "register": "written",
+    "meaning": "表示两个动作交替反复。",
+    "example_jp": "二人は持ちつ持たれつの関係だ。",
+    "example_zh": "两人是互相扶持的关系。",
+    "distractors": [
+      "～なかれ",
+      "～に先駆けて",
+      "～ながらに"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n1-092",
+    "level": "N1",
+    "pattern": "～つある",
+    "connection": "动词ます形去ます + つある",
+    "connection_type": "verb_masu",
+    "register": "written",
+    "meaning": "表示动作正在进行、逐渐。",
+    "example_jp": "景気は回復しつつある。",
+    "example_zh": "经济正在恢复中。",
+    "distractors": [
+      "～ずして",
+      "～が早いか",
+      "～ともなると"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n1-093",
+    "level": "N1",
+    "pattern": "～んとする",
+    "connection": "动词ない形去ない + んとする",
+    "connection_type": "verb_nai",
+    "register": "written",
+    "meaning": "表示「正要…、即将…」。",
+    "example_jp": "日が沈まんとするころ、家に着いた。",
+    "example_zh": "太阳快落山时到了家。",
+    "distractors": [
+      "～んがゆえに",
+      "～や否や",
+      "～あっての"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n1-094",
+    "level": "N1",
+    "pattern": "～んとす",
+    "connection": "动词ない形去ない + んとす",
+    "connection_type": "verb_nai",
+    "register": "written",
+    "meaning": "表示「想要…」，文言。",
+    "example_jp": "彼は何かを言わんとして、やめた。",
+    "example_zh": "他想要说什么又停下了。",
+    "distractors": [
+      "～をさしおいて",
+      "～そばから",
+      "～ずくめ"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n1-095",
+    "level": "N1",
+    "pattern": "～たらんとする",
+    "connection": "动词ない形去ない + たらんとする",
+    "connection_type": "verb_nai",
+    "register": "written",
+    "meaning": "表示「想成为…的」。",
+    "example_jp": "リーダーたらんとする者は、まず聞き手であれ。",
+    "example_zh": "想当领导者的人首先要会倾听。",
+    "distractors": [
+      "～を押し切って",
+      "～なり",
+      "～なりに"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n1-096",
+    "level": "N1",
+    "pattern": "～ともなしに",
+    "connection": "动词辞书形 + ともなしに",
+    "connection_type": "verb_dict",
+    "register": "written",
+    "meaning": "表示「无意中、并非特意」。",
+    "example_jp": "聞くともなしに、隣の話を聞いていた。",
+    "example_zh": "并非特意地听着旁边的话。",
+    "distractors": [
+      "～こととて",
+      "～べく",
+      "～ともあろう"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n1-097",
+    "level": "N1",
+    "pattern": "～であろうが",
+    "connection": "名词／普通形 + であろうが",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示「不管是…」。",
+    "example_jp": "誰であろうが、規則は守るべきだ。",
+    "example_zh": "不管是谁都该守规则。",
+    "distractors": [
+      "～を皮切りに",
+      "～んばかりに",
+      "～を余儀なくされる"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n1-098",
+    "level": "N1",
+    "pattern": "～なかれ",
+    "connection": "动词辞书形 + なかれ",
+    "connection_type": "verb_dict",
+    "register": "written",
+    "meaning": "表示「勿…」，文言。",
+    "example_jp": "慌てるなかれ、まず落ち着け。",
+    "example_zh": "别慌，先冷静。",
+    "distractors": [
+      "～を境に",
+      "～ずにはいられない",
+      "～を余儀なくさせる"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n1-099",
+    "level": "N1",
+    "pattern": "～ずして",
+    "connection": "动词ない形去ない + ずして",
+    "connection_type": "verb_nai",
+    "register": "written",
+    "meaning": "表示「不…就（不能）」。",
+    "example_jp": "努力せずして、成功はあり得ない。",
+    "example_zh": "不努力不可能成功。",
+    "distractors": [
+      "～をよそに",
+      "～ないではおかない",
+      "～を禁じ得ない"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n1-100",
+    "level": "N1",
+    "pattern": "～んがゆえに",
+    "connection": "动词ない形去ない + んがゆえに",
+    "connection_type": "verb_nai",
+    "register": "written",
+    "meaning": "表示「因为…」，文言。",
+    "example_jp": "知らんがゆえに、誤解が生じた。",
+    "example_zh": "因为不知道才产生误解。",
+    "distractors": [
+      "～を踏まえて",
+      "～までもなく",
+      "～に足りない"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n1-101",
+    "level": "N1",
+    "pattern": "～をさしおいて",
+    "connection": "名词 + をさしおいて",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示「撇开…（先）」。",
+    "example_jp": "内緒の話を、本人をさしおいてするのはよくない。",
+    "example_zh": "背着本人说悄悄话不好。",
+    "distractors": [
+      "～に至る",
+      "～にたえない",
+      "～に値しない"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n1-102",
+    "level": "N1",
+    "pattern": "～を押し切って",
+    "connection": "名词 + を押し切って",
+    "connection_type": "noun",
+    "register": "written",
+    "meaning": "表示「不顾…强行」。",
+    "example_jp": "反対を押し切って、計画を進めた。",
+    "example_zh": "不顾反对推进了计划。",
+    "distractors": [
+      "～に至るまで",
+      "～にたえる",
+      "～べからず"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n1-103",
+    "level": "N1",
+    "pattern": "～こととて",
+    "connection": "普通形 + こととて",
+    "connection_type": "general",
+    "register": "written",
+    "meaning": "表示「因为…（所以请谅解）」。",
+    "example_jp": "初めてのこととて、至らぬ点もあろうかと思います。",
+    "example_zh": "因为初次，恐有不足之处。",
+    "distractors": [
+      "～に先駆けて",
+      "～ながらに",
+      "～まじき"
+    ],
+    "bucket": 1
+  }
+]

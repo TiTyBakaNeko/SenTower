@@ -1,0 +1,7 @@
+.godot/
+*.import.tmp
+.ga-tmp/
+__pycache__/
+*.pyc
+build/*.apk
+build/*.idsig

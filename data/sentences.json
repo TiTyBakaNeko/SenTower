@@ -1,0 +1,4758 @@
+[
+  {
+    "id": "surg-n3-1",
+    "level": "N3",
+    "ruleTag": "syntax_n3_relative_clause",
+    "title": "商务邮件主干剥离",
+    "hint": "找出修饰「資料」的定语从句并点击斩切，让真正的「主语 → 谓语」露出来。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "昨日の会議で部長が修正を求めた",
+        "reading": "きのうのかいぎでぶちょうがしゅうせいをもとめた",
+        "role": "modifier",
+        "label": "定语从句（修饰資料）"
+      },
+      {
+        "id": "s2",
+        "text": "資料は、",
+        "reading": "しりょうは、",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "今日中に確認したうえで",
+        "reading": "きょうじゅうにかくにんしたうえで",
+        "role": "modifier",
+        "label": "附带条件状语"
+      },
+      {
+        "id": "s4",
+        "text": "取引先へ送付します。",
+        "reading": "とりひきさきへそうふします。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "資料は 取引先へ送付します。",
+    "translation": "昨天会议上部长要求修改的那份资料，将在今天内确认完毕后发送给客户。",
+    "question": "把修饰语全部折叠后，这句话最核心的行动是什么？",
+    "options": [
+      {
+        "text": "把资料发送给客户",
+        "correct": true,
+        "feedback": "精准！主干就是「資料は取引先へ送付します」。"
+      },
+      {
+        "text": "部长今天要开会",
+        "correct": false,
+        "feedback": "「昨日の会議で部長が…」只是用来限定哪一份资料的定语从句。"
+      },
+      {
+        "text": "客户要求修改资料",
+        "correct": false,
+        "feedback": "要求修改的是「部長」，接收资料的才是「取引先」。"
+      }
+    ]
+  },
+  {
+    "id": "surg-n3-2",
+    "level": "N3",
+    "ruleTag": "syntax_n3_relative_clause",
+    "title": "通勤广播信息提取",
+    "hint": "斩切掉原因从句与细节限定，直指核心通知。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "先ほど発生した信号点検の影響で、",
+        "reading": "さきほどはっせいしたしんごうてんけんのえいきょうで、",
+        "role": "modifier",
+        "label": "原因状语"
+      },
+      {
+        "id": "s2",
+        "text": "新宿方面へ向かう快速電車は",
+        "reading": "しんじゅくほうめんへむかうかいそくでんしゃは",
+        "role": "core",
+        "label": "主语（快速电车）"
+      },
+      {
+        "id": "s3",
+        "text": "ただいま約10分ほど",
+        "reading": "ただいまやくじゅっぷんほど",
+        "role": "modifier",
+        "label": "程度副词"
+      },
+      {
+        "id": "s4",
+        "text": "遅れて運転しております。",
+        "reading": "おくれてうんてんしております。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "快速電車は 遅れて運転しております。",
+    "translation": "受刚才发生的信号检修影响，开往新宿方向的快速电车目前晚点约 10 分钟运行。",
+    "question": "这则广播最核心的现状是？",
+    "options": [
+      {
+        "text": "开往新宿的快速电车正在晚点运行",
+        "correct": true,
+        "feedback": "准确！「遅れて運転しております」是运行中但晚点，并未停运。"
+      },
+      {
+        "text": "电车因信号故障全面停运",
+        "correct": false,
+        "feedback": "原文是「遅れて運転」，不是「運転見合わせ（停运）」。"
+      },
+      {
+        "text": "10 分钟后才开始检修信号",
+        "correct": false,
+        "feedback": "「先ほど発生した」是刚才已经发生，10 分钟是晚点时长。"
+      }
+    ]
+  },
+  {
+    "id": "surg-n2-1",
+    "level": "N2",
+    "ruleTag": "syntax_n2_newspaper_clause",
+    "title": "银座报社社论：削减定语丛林",
+    "hint": "报纸句子常在主语前堆砌长定语。切掉两个修饰段，锁定真正的判断。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "少子高齢化が急速に進む地方都市において、",
+        "reading": "しょうしこうれいかがきゅうそくにすすむちほうとしにおいて、",
+        "role": "modifier",
+        "label": "背景舞台（において）"
+      },
+      {
+        "id": "s2",
+        "text": "公共交通網の維持は",
+        "reading": "こうきょうこうつうもうのいじは",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "単なる採算性の問題にとどまらず、",
+        "reading": "たんなるさいさんせいのもんだいにとどまらず、",
+        "role": "modifier",
+        "label": "递进铺垫（にとどまらず）"
+      },
+      {
+        "id": "s4",
+        "text": "住民の生活基盤を守る死活問題となっている。",
+        "reading": "じゅうみんのせいかつきばんをまもるしかつもんだいとなっている。",
+        "role": "core",
+        "label": "核心论断"
+      }
+    ],
+    "coreSummary": "公共交通網の維持は 死活問題となっている。",
+    "translation": "在少子老龄化急速推进的地方城市中，维持公共交通网已不仅限于盈亏问题，而成为守护居民生活基础的生死攸关的问题。",
+    "question": "剥离铺垫后，社论作者的真正论断是？",
+    "options": [
+      {
+        "text": "维持地方公共交通网已是关乎居民生计的生死问题",
+        "correct": true,
+        "feedback": "漂亮！「にとどまらず」后面的「死活問題となっている」才是作者核心主张。"
+      },
+      {
+        "text": "地方交通只需要解决盈利亏损问题",
+        "correct": false,
+        "feedback": "「採算性の問題にとどまらず」恰恰否定了“只是盈亏问题”。"
+      },
+      {
+        "text": "应当因老龄化废除地方公共交通",
+        "correct": false,
+        "feedback": "原文强调的是「維持（维持）」的重要性，与废除相反。"
+      }
+    ]
+  },
+  {
+    "id": "surg-n2-2",
+    "level": "N2",
+    "ruleTag": "syntax_n2_newspaper_clause",
+    "title": "研讨会论文：识别「〜わけではない」",
+    "hint": "斩切让步和举例从句，注意句尾的部分否定！",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "AI翻訳の精度が飛躍的に向上したとはいえ、",
+        "reading": "えーあいほんやくのせいどがひやくてきにこうじょうしたとはいえ、",
+        "role": "modifier",
+        "label": "让步从句（とはいえ）"
+      },
+      {
+        "id": "s2",
+        "text": "外国語を学ぶ意義が",
+        "reading": "がいこくごをまなぶいぎが",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "ただちにすべて",
+        "reading": "ただちにすべて",
+        "role": "modifier",
+        "label": "副词限定"
+      },
+      {
+        "id": "s4",
+        "text": "失われたわけではない。",
+        "reading": "うしなわれたわけではない。",
+        "role": "core",
+        "label": "核心谓语（部分否定）"
+      }
+    ],
+    "coreSummary": "外国語を学ぶ意義が 失われたわけではない。",
+    "translation": "虽说 AI 翻译的精度飞跃提升，但学习外语的意义也并非立刻就全部丧失了。",
+    "question": "作者对“学习外语的意义”持什么立场？",
+    "options": [
+      {
+        "text": "并没有因为 AI 翻译进步就完全丧失意义",
+        "correct": true,
+        "feedback": "抓得极准！「とはいえ」让步 +「わけではない」部分否定是 N2/N1 议论文最经典骨架。"
+      },
+      {
+        "text": "AI 翻译的精度还没有提高",
+        "correct": false,
+        "feedback": "作者在「とはいえ」前承认了 AI 翻译精度已大幅提升。"
+      },
+      {
+        "text": "今后已经完全不需要学习外语了",
+        "correct": false,
+        "feedback": "漏看了句尾的否定「わけではない」！日语结论一定在最后。"
+      }
+    ]
+  },
+  {
+    "id": "surg-n1-1",
+    "level": "N1",
+    "ruleTag": "syntax_n1_nested_clauses",
+    "title": "京都古籍馆：N1 多重嵌套学术长句",
+    "hint": "连续斩切两层插入修饰与限定从句，露出 N1 句尾真正的主张！",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "一見すると非効率に思われる手作業の修復工程こそが、",
+        "reading": "いっけんするとひこうりつにおもわれるてさぎょうのしゅうふくこうていこそが、",
+        "role": "core",
+        "label": "强调主语（こそが）"
+      },
+      {
+        "id": "s2",
+        "text": "数百年前の紙の繊維に刻まれた微細な歴史的痕跡を",
+        "reading": "すうひゃくねんまえのかみのせんいにきざまれたびさいなれきしてきこんせきを",
+        "role": "modifier",
+        "label": "长定语修饰宾语"
+      },
+      {
+        "id": "s3",
+        "text": "損なうことなく後世へ伝えるうえで、",
+        "reading": "そこなうことなくこうせいへつたえるうえで、",
+        "role": "modifier",
+        "label": "条件/目的（うえで）"
+      },
+      {
+        "id": "s4",
+        "text": "不可欠な役割を果たしているのである。",
+        "reading": "ふかけつなやくわりをはたしているのである。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "手作業の修復工程こそが 不可欠な役割を果たしている。",
+    "translation": "乍看低效的手工修复工序，恰恰是在无损传承数百年前纸张纤维所铭刻的细微历史痕迹方面，发挥着不可或缺的作用。",
+    "question": "斩开中间两层修饰后，全句的核心主干命题是？",
+    "options": [
+      {
+        "text": "手工修复工序发挥着不可或缺的作用",
+        "correct": true,
+        "feedback": "一刀见骨！「こそが」锁定强调主语，「不可欠な役割を果たしている」收束谓语。"
+      },
+      {
+        "text": "手工修复效率太低，必须改为机械化",
+        "correct": false,
+        "feedback": "「一見すると非効率に思われる」只是“乍看如此”的铺垫，不是作者结论。"
+      },
+      {
+        "text": "古籍纸张的纤维已经无法修复",
+        "correct": false,
+        "feedback": "「損なうことなく（不损毁地）」表示能够无损传承。"
+      }
+    ]
+  },
+  {
+    "id": "surg-n1-2",
+    "level": "N1",
+    "ruleTag": "syntax_n1_nested_clauses",
+    "title": "法政文献：双重否定与强调骨架",
+    "hint": "切掉背景条件与比喻插入，看穿「〜ないとも言いきれない」的慎重肯定！",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "制度設計の細部におけるわずかな曖昧さが、",
+        "reading": "せいどせっけいのさいぶにおけるわずかなあいまいさが、",
+        "role": "core",
+        "label": "主语（微小模糊）"
+      },
+      {
+        "id": "s2",
+        "text": "現場の運用を重ねる過程で次第に増幅し、",
+        "reading": "げんばのうんようをかさねるかていでしだいにぞうふくし、",
+        "role": "modifier",
+        "label": "过程状语"
+      },
+      {
+        "id": "s3",
+        "text": "当初想定されていなかった深刻な不均衡を",
+        "reading": "とうしょそうていされていなかったしんこくなふきんこうを",
+        "role": "modifier",
+        "label": "定语修饰宾语"
+      },
+      {
+        "id": "s4",
+        "text": "招きかねないとも言いきれるわけではないが、警戒を要する。",
+        "reading": "まねきかねないともいいきれるわけではないが、けいかいをようする。",
+        "role": "core",
+        "label": "核心结论（需要警惕）"
+      }
+    ],
+    "coreSummary": "わずかな曖昧さが 不均衡を招く恐れがあり、警戒を要する。",
+    "translation": "制度设计细节中微小的模糊之处，在反复执行的现场过程中逐渐放大，虽不能断言必然招致当初未预料到的严重失衡，但仍须保持警惕。",
+    "question": "这段 N1 法政文献的核心警示是？",
+    "options": [
+      {
+        "text": "制度细节的微小模糊可能放大失衡，需要警惕",
+        "correct": true,
+        "feedback": "N1 满级解剖！穿透层层谨慎措辞，精准抓住了「警戒を要する」。"
+      },
+      {
+        "text": "制度设计完全不需要在意细节模糊",
+        "correct": false,
+        "feedback": "与「警戒を要する」完全相反。"
+      },
+      {
+        "text": "作者断言一定会立刻引发严重失衡",
+        "correct": false,
+        "feedback": "原文用了「言い切れるわけではない」做学术克制，并非绝对断言。"
+      }
+    ]
+  },
+  {
+    "id": "surg-n3-3",
+    "level": "N3",
+    "ruleTag": "syntax_n3_relative",
+    "title": "旅馆预约变更通知",
+    "hint": "斩切限定时间和原因的修饰语，抓住核心变更内容。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "来週の金曜日に予定していた",
+        "reading": "",
+        "role": "modifier",
+        "label": "定语从句"
+      },
+      {
+        "id": "s2",
+        "text": "温泉旅行は、",
+        "reading": "",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "台風接近のため",
+        "reading": "",
+        "role": "modifier",
+        "label": "原因状语"
+      },
+      {
+        "id": "s4",
+        "text": "翌週へ延期になりました。",
+        "reading": "",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "温泉旅行は 翌週へ延期になりました。",
+    "translation": "原定于下周五的温泉旅行因台风临近而延期至下下周。",
+    "question": "剥离修饰语后，核心结论是什么？",
+    "options": [
+      {
+        "text": "温泉旅行延期到下下周了",
+        "correct": true,
+        "feedback": "精准抓住了主语「温泉旅行」与谓语「延期になりました」。"
+      },
+      {
+        "text": "台风下周五一定会登陆",
+        "correct": false,
+        "feedback": "台风只是延期原因，不是核心事件。"
+      },
+      {
+        "text": "温泉旅行彻底取消了",
+        "correct": false,
+        "feedback": "是「延期」而非取消。"
+      }
+    ]
+  },
+  {
+    "id": "surg-n3-4",
+    "level": "N3",
+    "ruleTag": "syntax_n3_relative",
+    "title": "书店推荐语剖析",
+    "hint": "斩切修饰「小説」的长定语从句，锁定主语与结果。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "先月発売されたばかりでSNSで話題の",
+        "reading": "",
+        "role": "modifier",
+        "label": "长定语从句"
+      },
+      {
+        "id": "s2",
+        "text": "その小説は、",
+        "reading": "",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "わずか一週間で",
+        "reading": "",
+        "role": "modifier",
+        "label": "时间状语"
+      },
+      {
+        "id": "s4",
+        "text": "売り切れてしまった。",
+        "reading": "",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "その小説は 売り切れてしまった。",
+    "translation": "上个月刚发售、在社交网络引发热议的那本小说，仅仅一周就售罄了。",
+    "question": "这句话最核心的事实是？",
+    "options": [
+      {
+        "text": "那本小说已经卖光了",
+        "correct": true,
+        "feedback": "正确！主干即「その小説は売り切れてしまった」。"
+      },
+      {
+        "text": "小说下周才开始发售",
+        "correct": false,
+        "feedback": "原文是「先月発売されたばかり」。"
+      },
+      {
+        "text": "SNS 上没人讨论这本书",
+        "correct": false,
+        "feedback": "原文是「SNSで話題」。"
+      }
+    ]
+  },
+  {
+    "id": "surg-n2-3",
+    "level": "N2",
+    "ruleTag": "syntax_n2_concession",
+    "title": "新闻社论·远程办公",
+    "hint": "斩切让步从句与方式状语，找出企业最终的决策。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "社員間の意思疎通が難しくなる懸念があるものの、",
+        "reading": "",
+        "role": "modifier",
+        "label": "让步从句"
+      },
+      {
+        "id": "s2",
+        "text": "多くの企業は",
+        "reading": "",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "人材確保の観点から",
+        "reading": "",
+        "role": "modifier",
+        "label": "视角状语"
+      },
+      {
+        "id": "s4",
+        "text": "在宅勤務制度を継続している。",
+        "reading": "",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "多くの企業は 在宅勤務制度を継続している。",
+    "translation": "尽管存在员工间沟通变难的担忧，但许多企业出于确保人才的考量仍在继续实行居家办公制度。",
+    "question": "许多企业最终采取了什么做法？",
+    "options": [
+      {
+        "text": "继续维持居家办公制度",
+        "correct": true,
+        "feedback": "精准！让步从句后的主干才是作者强调的现状。"
+      },
+      {
+        "text": "全面废除了居家办公",
+        "correct": false,
+        "feedback": "与「継続している」完全相反。"
+      },
+      {
+        "text": "认为员工间沟通毫无问题",
+        "correct": false,
+        "feedback": "原文明确承认「懸念がある」。"
+      }
+    ]
+  },
+  {
+    "id": "surg-n2-4",
+    "level": "N2",
+    "ruleTag": "syntax_n2_basis",
+    "title": "大图书馆·新规说明",
+    "hint": "斩切依据状语和对象限定，直指新系统提供的核心功能。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "利用者から寄せられた多数の要望を踏まえ、",
+        "reading": "",
+        "role": "modifier",
+        "label": "依据状语"
+      },
+      {
+        "id": "s2",
+        "text": "当館は",
+        "reading": "",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "来月一日より",
+        "reading": "",
+        "role": "modifier",
+        "label": "时间起点"
+      },
+      {
+        "id": "s4",
+        "text": "夜間開館を試験的に導入する。",
+        "reading": "",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "当館は 夜間開館を試験的に導入する。",
+    "translation": "基于读者提出的众多建议，本馆将于下月一日起试行夜间开馆。",
+    "question": "图书馆的核心举措是什么？",
+    "options": [
+      {
+        "text": "试行夜间开馆",
+        "correct": true,
+        "feedback": "准确！「試験的に導入する」即试行引入。"
+      },
+      {
+        "text": "下个月开始闭馆修缮",
+        "correct": false,
+        "feedback": "与夜间开馆相反。"
+      },
+      {
+        "text": "不再接受读者建议",
+        "correct": false,
+        "feedback": "原文是「要望を踏まえ」。"
+      }
+    ]
+  },
+  {
+    "id": "surg-n2-5",
+    "level": "N2",
+    "ruleTag": "syntax_n2_contrast",
+    "title": "科技评论·AI 与学习",
+    "hint": "斩切条件状语与修饰语，锁定工具价值的核心条件。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "どれほど高度な翻訳機が普及しようとも、",
+        "reading": "",
+        "role": "modifier",
+        "label": "让步条件从句"
+      },
+      {
+        "id": "s2",
+        "text": "異文化の機微を深く理解する力は",
+        "reading": "",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "自らの語学学習なしには",
+        "reading": "",
+        "role": "modifier",
+        "label": "否定条件状语"
+      },
+      {
+        "id": "s4",
+        "text": "決して身につかない。",
+        "reading": "",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "異文化の機微を深く理解する力は 決して身につかない。",
+    "translation": "无论多么先进的翻译机普及，深入理解异文化细微之处的能力若不靠自身语言学习也绝无法掌握。",
+    "question": "作者的核心观点是？",
+    "options": [
+      {
+        "text": "没有自身语言学习就无法掌握深层文化理解力",
+        "correct": true,
+        "feedback": "抓得非常准！"
+      },
+      {
+        "text": "翻译机已经完全取代了语言学习",
+        "correct": false,
+        "feedback": "与作者论点完全相反。"
+      },
+      {
+        "text": "翻译机今后不会普及",
+        "correct": false,
+        "feedback": "原文是让步假设，并未否定普及。"
+      }
+    ]
+  },
+  {
+    "id": "surg-n2-6",
+    "level": "N2",
+    "ruleTag": "syntax_n2_cause",
+    "title": "经济简报·观光复苏",
+    "hint": "斩切原因与程度修饰语，锁定地方商店街的变化。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "海外からの観光客が急増した影響により、",
+        "reading": "",
+        "role": "modifier",
+        "label": "原因状语"
+      },
+      {
+        "id": "s2",
+        "text": "長らく静かだった港町の商店街は",
+        "reading": "",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "かつてないほど",
+        "reading": "",
+        "role": "modifier",
+        "label": "程度副词"
+      },
+      {
+        "id": "s4",
+        "text": "活気を取り戻しつつある。",
+        "reading": "",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "港町の商店街は 活気を取り戻しつつある。",
+    "translation": "受海外游客激增的影响，沉寂已久的港町商店街正前所未有地恢复活力。",
+    "question": "港町商店街目前处于什么状态？",
+    "options": [
+      {
+        "text": "正在逐渐恢复活力",
+        "correct": true,
+        "feedback": "「〜つつある」表示变化正在持续进行中。"
+      },
+      {
+        "text": "已经彻底关门歇业",
+        "correct": false,
+        "feedback": "与「活気を取り戻す」相反。"
+      },
+      {
+        "text": "海外游客正在急剧减少",
+        "correct": false,
+        "feedback": "原文是「急増」。"
+      }
+    ]
+  },
+  {
+    "id": "surg-n2-7",
+    "level": "N2",
+    "ruleTag": "syntax_n2_formal",
+    "title": "学术摘要·记忆曲线",
+    "hint": "斩切比较状语与限定语，找出最高效的学习策略。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "一度に長時間詰め込むよりも、",
+        "reading": "",
+        "role": "modifier",
+        "label": "比较状语"
+      },
+      {
+        "id": "s2",
+        "text": "忘却曲線に沿って間隔を空ける復習法が",
+        "reading": "",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "長期記憶の定着において",
+        "reading": "",
+        "role": "modifier",
+        "label": "领域限定"
+      },
+      {
+        "id": "s4",
+        "text": "圧倒的に優れている。",
+        "reading": "",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "間隔を空ける復習法が 圧倒的に優れている。",
+    "translation": "相比一次性长时间填鸭式背诵，顺应遗忘曲线的间隔复习法在长期记忆巩固方面具有压倒性优势。",
+    "question": "研究结论认为哪种方法更优？",
+    "options": [
+      {
+        "text": "按遗忘曲线间隔复习远胜于突击死记",
+        "correct": true,
+        "feedback": "完美提炼了主干与对比结论。"
+      },
+      {
+        "text": "一次性连续背诵十小时效果最好",
+        "correct": false,
+        "feedback": "与「詰め込むよりも」相反。"
+      },
+      {
+        "text": "长期记忆不需要任何复习",
+        "correct": false,
+        "feedback": "强调的正是间隔复习法。"
+      }
+    ]
+  },
+  {
+    "id": "surg-n1-3",
+    "level": "N1",
+    "ruleTag": "syntax_n1_formal",
+    "title": "古京文献·匠人精神",
+    "hint": "斩切修饰「伝統技術」的定语与背景状语，锁定核心命题。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "効率のみを追い求める現代社会の風潮をよそに、",
+        "reading": "",
+        "role": "modifier",
+        "label": "背景状语（をよそに）"
+      },
+      {
+        "id": "s2",
+        "text": "古京の職人たちは",
+        "reading": "",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "数百年受け継がれてきた手仕事の技を",
+        "reading": "",
+        "role": "modifier",
+        "label": "宾语长定语"
+      },
+      {
+        "id": "s4",
+        "text": "頑なに守り続けている。",
+        "reading": "",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "古京の職人たちは 技を頑なに守り続けている。",
+    "translation": "不顾只追求效率的现代社会风潮，古京的匠人们依然执着地守护着传承数百年的手工技艺。",
+    "question": "古京匠人们的核心行为是什么？",
+    "options": [
+      {
+        "text": "执着地继续守护传承数百年的手工技艺",
+        "correct": true,
+        "feedback": "精准！识破了「〜をよそに」的陪衬结构。"
+      },
+      {
+        "text": "顺应潮流全面改用机器生产",
+        "correct": false,
+        "feedback": "「よそに」表示不顾现代效率风潮。"
+      },
+      {
+        "text": "已经放弃了传统技艺",
+        "correct": false,
+        "feedback": "与「守り続けている」相反。"
+      }
+    ]
+  },
+  {
+    "id": "surg-n1-4",
+    "level": "N1",
+    "ruleTag": "syntax_n1_yoginaku",
+    "title": "法政评论·政策修订",
+    "hint": "斩切原因与范围状语，直指被迫采取的措施。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "想定を大きく上回る人口減少の進行に伴い、",
+        "reading": "",
+        "role": "modifier",
+        "label": "伴随原因"
+      },
+      {
+        "id": "s2",
+        "text": "地方自治体の多くは",
+        "reading": "",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "従来の行政サービスの抜本的な見直しを",
+        "reading": "",
+        "role": "modifier",
+        "label": "宾语短语"
+      },
+      {
+        "id": "s4",
+        "text": "余儀なくされている。",
+        "reading": "",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "地方自治体の多くは 見直しを余儀なくされている。",
+    "translation": "随着远超预期的人口减少进程，许多地方政府被迫对传统行政服务进行根本性重新审视。",
+    "question": "许多地方政府正面临什么处境？",
+    "options": [
+      {
+        "text": "被迫彻底重新审视传统行政服务",
+        "correct": true,
+        "feedback": "精准抓住了 N1 核心句型「〜を余儀なくされる」。"
+      },
+      {
+        "text": "主动扩大了所有传统行政服务",
+        "correct": false,
+        "feedback": "是被迫重新审视，而非主动扩大。"
+      },
+      {
+        "text": "人口增长超出了预期",
+        "correct": false,
+        "feedback": "原文是「人口減少」。"
+      }
+    ]
+  },
+  {
+    "id": "surg-n1-5",
+    "level": "N1",
+    "ruleTag": "syntax_n1_literary",
+    "title": "美学随笔·留白之美",
+    "hint": "斩切对比修饰与限定从句，找出日本美学的核心本质。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "すべてを言葉で語り尽くすのではなく、",
+        "reading": "",
+        "role": "modifier",
+        "label": "否定对比状语"
+      },
+      {
+        "id": "s2",
+        "text": "聞き手の想像に委ねる「余白」こそが",
+        "reading": "",
+        "role": "core",
+        "label": "强调主语（こそ）"
+      },
+      {
+        "id": "s3",
+        "text": "古来より日本の文学において",
+        "reading": "",
+        "role": "modifier",
+        "label": "时空限定"
+      },
+      {
+        "id": "s4",
+        "text": "最も重んじられてきた。",
+        "reading": "",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "「余白」こそが 最も重んじられてきた。",
+    "translation": "并非用言语道尽一切，而是交由听者想象的“留白”，自古以来在日本文学中最受推崇。",
+    "question": "日本文学自古最重视的是什么？",
+    "options": [
+      {
+        "text": "留给读者/听者想象空间的“留白”",
+        "correct": true,
+        "feedback": "「こそ」凸显核心主语「余白」。"
+      },
+      {
+        "text": "把所有细节都用文字写透",
+        "correct": false,
+        "feedback": "原文明确否定「語り尽くすのではなく」。"
+      },
+      {
+        "text": "只重视现代网络文学",
+        "correct": false,
+        "feedback": "原文是「古来より」。"
+      }
+    ]
+  },
+  {
+    "id": "surg-n1-6",
+    "level": "N1",
+    "ruleTag": "syntax_n1_logic",
+    "title": "哲思论文·语言与思维",
+    "hint": "斩切让步和补充说明，锁定语言与思维的关系。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "言葉は単なる意思伝達の道具に過ぎないと思われがちだが、",
+        "reading": "",
+        "role": "modifier",
+        "label": "通念让步从句"
+      },
+      {
+        "id": "s2",
+        "text": "私たちが世界をどのように切り取るかは",
+        "reading": "",
+        "role": "core",
+        "label": "主语从句"
+      },
+      {
+        "id": "s3",
+        "text": "母語や習得した語彙の体系に",
+        "reading": "",
+        "role": "modifier",
+        "label": "对象状语"
+      },
+      {
+        "id": "s4",
+        "text": "深く規定されている。",
+        "reading": "",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "世界をどう切り取るかは 語彙の体系に深く規定されている。",
+    "translation": "虽然人们往往认为语言不过是传达意思的工具，但我们如何切分认知世界，其实深深受到母语及习得词汇体系的制约。",
+    "question": "作者借这句话反驳了通念并指出什么？",
+    "options": [
+      {
+        "text": "语言与词汇体系深刻塑造了我们认知世界的方式",
+        "correct": true,
+        "feedback": "非常精准！N1 论述文最常考“先破通念、后立主干”。"
+      },
+      {
+        "text": "语言只是纯粹的沟通工具，不影响思维",
+        "correct": false,
+        "feedback": "这是作者在前半句要反驳的通念。"
+      },
+      {
+        "text": "学外语会让人忘记母语",
+        "correct": false,
+        "feedback": "文中并未提及。"
+      }
+    ]
+  },
+  {
+    "id": "surg-n1-7",
+    "level": "N1",
+    "ruleTag": "syntax_n1_policy",
+    "title": "环境白皮书·能源转型",
+    "hint": "斩切条件与时间修饰，抓出不可回避的核心行动。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "目先のコスト増に対する産業界の反発が根強いとはいえ、",
+        "reading": "",
+        "role": "modifier",
+        "label": "让步从句（とはいえ）"
+      },
+      {
+        "id": "s2",
+        "text": "持続可能な社会を実現するためには",
+        "reading": "",
+        "role": "modifier",
+        "label": "目的状语"
+      },
+      {
+        "id": "s3",
+        "text": "再生可能エネルギーへの段階的移行を",
+        "reading": "",
+        "role": "core",
+        "label": "核心宾语"
+      },
+      {
+        "id": "s4",
+        "text": "断行せざるを得ない。",
+        "reading": "",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "再生可能エネルギーへの移行を 断行せざるを得ない。",
+    "translation": "尽管产业界对眼前成本增加的抵触依然强烈，但为了实现可持续发展社会，不得不坚决推进向可再生能源的阶段性转型。",
+    "question": "白皮书的核心立场是？",
+    "options": [
+      {
+        "text": "必须坚决推进向可再生能源转型",
+        "correct": true,
+        "feedback": "「とはいえ」后的「断行せざるを得ない」才是决定性立场。"
+      },
+      {
+        "text": "因为成本太高应该放弃转型",
+        "correct": false,
+        "feedback": "与主干完全相反。"
+      },
+      {
+        "text": "产业界全力支持立即提价",
+        "correct": false,
+        "feedback": "原文是「反発が根強い」。"
+      }
+    ]
+  },
+  {
+    "id": "sent-ext-n3-1",
+    "level": "N3",
+    "title": "定语从句剥离·古书店偶遇",
+    "hint": "斩切修饰「本」的定语从句与时间状语，留下主干！",
+    "ruleTag": "surgery:n3-relative",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "先週雨の中を歩いて見つけた",
+        "role": "modifier",
+        "label": "定语从句"
+      },
+      {
+        "id": "s2",
+        "text": "古い本が、",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "実は百年前の",
+        "role": "modifier",
+        "label": "修饰语"
+      },
+      {
+        "id": "s4",
+        "text": "貴重な日記だった。",
+        "role": "core",
+        "label": "谓语"
+      }
+    ],
+    "coreSummary": "古い本が貴重な日記だった",
+    "question": "这句话的核心意思是什么？",
+    "translation": "上周冒雨散步时找到的一本旧书，其实是一百年前的珍贵日记。",
+    "options": [
+      {
+        "text": "那本旧书其实是珍贵的日记",
+        "correct": true,
+        "feedback": "精准！剥离“上周冒雨找到的”和“百年前的”修饰语，主干一目了然。"
+      },
+      {
+        "text": "上周冒雨去买了新日记本",
+        "correct": false,
+        "feedback": "「見つけた古い本」是找到的旧书，并非新买。"
+      },
+      {
+        "text": "一百年前这里下过一场大雨",
+        "correct": false,
+        "feedback": "把两个修饰语错误拼凑在一起了。"
+      }
+    ]
+  },
+  {
+    "id": "sent-ext-n3-2",
+    "level": "N3",
+    "title": "原因状语剥离·电车延误",
+    "hint": "斩切表原因与时间的修饰成分，找出最终通知的主干。",
+    "ruleTag": "surgery:n3-cause",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "台風の影響でダイヤが大きく乱れたため、",
+        "role": "modifier",
+        "label": "原因从句"
+      },
+      {
+        "id": "s2",
+        "text": "午後の会議は",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "急遽オンライン形式へ",
+        "role": "modifier",
+        "label": "状语"
+      },
+      {
+        "id": "s4",
+        "text": "変更された。",
+        "role": "core",
+        "label": "被动谓语"
+      }
+    ],
+    "coreSummary": "午後の会議は変更された",
+    "question": "下午的会议发生了什么变化？",
+    "translation": "由于受台风影响列车时刻表大幅紊乱，下午的会议临时改为线上举行。",
+    "options": [
+      {
+        "text": "会议被临时改为线上形式",
+        "correct": true,
+        "feedback": "完全正确！「急遽オンライン形式へ変更された」。"
+      },
+      {
+        "text": "会议被直接取消了",
+        "correct": false,
+        "feedback": "文中是「変更された」（变更），并非「中止された」。"
+      },
+      {
+        "text": "台风导致线上网络中断",
+        "correct": false,
+        "feedback": "台风导致的是列车时刻表（ダイヤ）紊乱。"
+      }
+    ]
+  },
+  {
+    "id": "sent-ext-n2-1",
+    "level": "N2",
+    "title": "让步从句剥离·职场提案",
+    "hint": "斩切「〜にもかかわらず」让步从句与方式状语，定位结论主干。",
+    "ruleTag": "surgery:n2-concession",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "準備期間が極めて短かったにもかかわらず、",
+        "role": "modifier",
+        "label": "让步从句"
+      },
+      {
+        "id": "s2",
+        "text": "若手チームは",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "緻密な市場データをもとに",
+        "role": "modifier",
+        "label": "依据状语"
+      },
+      {
+        "id": "s4",
+        "text": "説得力ある企画を完成させた。",
+        "role": "core",
+        "label": "谓语"
+      }
+    ],
+    "coreSummary": "若手チームは説得力ある企画を完成させた",
+    "question": "年轻团队最终取得了怎样的成果？",
+    "translation": "尽管准备时间极其短暂，年轻团队仍基于周密的市场数据完成了极具说服力的企划。",
+    "options": [
+      {
+        "text": "完成了极具说服力的企划",
+        "correct": true,
+        "feedback": "精准！让步从句强调困难，主干落在「完成させた」。"
+      },
+      {
+        "text": "因时间太短不得不放弃市场调研",
+        "correct": false,
+        "feedback": "相反，他们基于「緻密な市場データ」完成了企划。"
+      },
+      {
+        "text": "申请延长了企划准备时间",
+        "correct": false,
+        "feedback": "文中未提及延期申请。"
+      }
+    ]
+  },
+  {
+    "id": "sent-ext-n2-2",
+    "level": "N2",
+    "title": "双层定语剥离·环境报告",
+    "hint": "斩切修饰「調査結果」的长定语和范围状语，提炼核心发现。",
+    "ruleTag": "surgery:n2-nested-mod",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "過去十年にわたり沿岸部で継続された",
+        "role": "modifier",
+        "label": "长定语从句"
+      },
+      {
+        "id": "s2",
+        "text": "生態調査の結果は、",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "海水温上昇の深刻さを",
+        "role": "modifier",
+        "label": "宾语修饰"
+      },
+      {
+        "id": "s4",
+        "text": "明確に裏付けている。",
+        "role": "core",
+        "label": "谓语"
+      }
+    ],
+    "coreSummary": "生態調査の結果は明確に裏付けている",
+    "question": "这份生态调查结果起到了什么作用？",
+    "translation": "过去十年在沿岸地区持续开展的生态调查结果，明确佐证了海水温度上升的严峻性。",
+    "options": [
+      {
+        "text": "明确佐证了海水升温的严峻性",
+        "correct": true,
+        "feedback": "「裏付ける」是 N2 高频核心动词，意为“佐证、提供依据”。"
+      },
+      {
+        "text": "否定了海水温度上升的假说",
+        "correct": false,
+        "feedback": "「裏付ける」是证实而非否定。"
+      },
+      {
+        "text": "宣布沿岸调查将终止十年",
+        "correct": false,
+        "feedback": "「十年にわたり継続された」是指已经持续了十年。"
+      }
+    ]
+  },
+  {
+    "id": "sent-ext-n2-3",
+    "level": "N2",
+    "title": "逆接对比剥离·传统工艺",
+    "hint": "斩切前项让步与背景状语，锁定作者真正担忧的主干。",
+    "ruleTag": "surgery:n2-contrast",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "海外での評価が年々高まっている一方で、",
+        "role": "modifier",
+        "label": "对比从句"
+      },
+      {
+        "id": "s2",
+        "text": "伝統工芸の現場では",
+        "role": "core",
+        "label": "主语/场所"
+      },
+      {
+        "id": "s3",
+        "text": "深刻な後継者不足が",
+        "role": "modifier",
+        "label": "具体问题"
+      },
+      {
+        "id": "s4",
+        "text": "存続を脅かしている。",
+        "role": "core",
+        "label": "谓语"
+      }
+    ],
+    "coreSummary": "伝統工芸の現場では存続を脅かしている",
+    "question": "传统工艺现场目前面临的核心危机是什么？",
+    "translation": "在海外评价逐年提高的同时，传统工艺现场却因严重的接班人短缺而威胁到其存续。",
+    "options": [
+      {
+        "text": "接班人严重短缺威胁其存续",
+        "correct": true,
+        "feedback": "「存続を脅かす」（威胁存续）是新闻与阅读高频搭配！"
+      },
+      {
+        "text": "海外市场对其评价大幅下滑",
+        "correct": false,
+        "feedback": "前句明确说明海外评价「年々高まっている」。"
+      },
+      {
+        "text": "原材料出口受到严格限制",
+        "correct": false,
+        "feedback": "文中并未提及原材料出口问题。"
+      }
+    ]
+  },
+  {
+    "id": "sent-ext-n1-1",
+    "level": "N1",
+    "title": "N1 评论长文·技术与伦理",
+    "hint": "斩切「〜をよそに」与插入语，直击作者批判的焦点主干。",
+    "ruleTag": "surgery:n1-editorial",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "倫理的配慮を求める専門家の警鐘をよそに、",
+        "role": "modifier",
+        "label": "N1句型从句"
+      },
+      {
+        "id": "s2",
+        "text": "商業利用の拡大が",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "法整備の歩みを遥かに上回る速度で",
+        "role": "modifier",
+        "label": "程度状语"
+      },
+      {
+        "id": "s4",
+        "text": "先行し続けている。",
+        "role": "core",
+        "label": "谓语"
+      }
+    ],
+    "coreSummary": "商業利用の拡大が先行し続けている",
+    "question": "作者对当前商业利用扩张的态度与判断是什么？",
+    "translation": "无视专家要求重视伦理考量的警钟，商业利用的扩张正以远超立法步伐的速度持续超前。",
+    "options": [
+      {
+        "text": "商业扩张无视专家警钟，远远跑在立法前面",
+        "correct": true,
+        "feedback": "「〜をよそに」（无视/不顾）+「先行し続ける」，N1社论经典结构！"
+      },
+      {
+        "text": "立法速度过快阻碍了商业技术进步",
+        "correct": false,
+        "feedback": "正好相反，是商业扩张「法整備の歩みを上回る速度で先行」。"
+      },
+      {
+        "text": "专家与企业已就伦理规范达成全面共识",
+        "correct": false,
+        "feedback": "「警鐘をよそに」说明警钟被置若罔闻。"
+      }
+    ]
+  },
+  {
+    "id": "sent-ext-n1-2",
+    "level": "N1",
+    "title": "N1 古京文献·制度改革",
+    "hint": "斩切前提条件与让步修饰，提取最终被迫采取的举措主干。",
+    "ruleTag": "surgery:n1-formal",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "人口構造の急激な変化を前にして、",
+        "role": "modifier",
+        "label": "背景状语"
+      },
+      {
+        "id": "s2",
+        "text": "従来の社会保障制度は",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "抜本的な再構築を",
+        "role": "modifier",
+        "label": "宾语"
+      },
+      {
+        "id": "s4",
+        "text": "余儀なくされている。",
+        "role": "core",
+        "label": "N1谓语"
+      }
+    ],
+    "coreSummary": "従来の社会保障制度は余儀なくされている",
+    "question": "传统社会保障制度目前处于什么处境？",
+    "translation": "面对人口结构的急剧变化，原有的社会保障制度被迫进行根本性的重构。",
+    "options": [
+      {
+        "text": "被迫进行根本性的重构",
+        "correct": true,
+        "feedback": "「抜本的な再構築を余儀なくされる」是 N1 政经阅读必考句式！"
+      },
+      {
+        "text": "已被证明无需任何调整即可持续",
+        "correct": false,
+        "feedback": "与「抜本的な再構築」完全相反。"
+      },
+      {
+        "text": "主动提前完成了所有改革目标",
+        "correct": false,
+        "feedback": "「余儀なくされる」强调客观形势所迫。"
+      }
+    ]
+  },
+  {
+    "id": "sent-ext-n1-3",
+    "level": "N1",
+    "title": "N1 哲学随笔·语言之本质",
+    "hint": "斩切否定铺垫与比喻修饰，把握“语言本质”的核心断言。",
+    "ruleTag": "surgery:n1-essay",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "単なる情報伝達の道具にとどまらず、",
+        "role": "modifier",
+        "label": "N1递进从句"
+      },
+      {
+        "id": "s2",
+        "text": "言葉とは",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "人間の思考そのものを形づくる",
+        "role": "modifier",
+        "label": "定语从句"
+      },
+      {
+        "id": "s4",
+        "text": "器にほかならない。",
+        "role": "core",
+        "label": "N1断定谓语"
+      }
+    ],
+    "coreSummary": "言葉とは器にほかならない",
+    "question": "作者认为语言的本质是什么？",
+    "translation": "语言绝不仅止于信息传递的工具，它无非就是塑造人类思考本身的容器。",
+    "options": [
+      {
+        "text": "语言正是塑造人类思考本身的容器",
+        "correct": true,
+        "feedback": "「〜にとどまらず」+「〜にほかならない」双 N1 句型完美衔接！"
+      },
+      {
+        "text": "语言只是一种普通的信息传递工具",
+        "correct": false,
+        "feedback": "「道具にとどまらず」明确否定了“仅仅是工具”。"
+      },
+      {
+        "text": "人类的思考完全独立于语言之外",
+        "correct": false,
+        "feedback": "文中强调语言「思考そのものを形づくる」。"
+      }
+    ]
+  },
+  {
+    "id": "surg-n3-ex1",
+    "level": "N3",
+    "ruleTag": "syntax_n3_relative_clause",
+    "title": "电车遗失物招领",
+    "hint": "斩切定语与地点状语，锁定物品的去向。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "今朝の通勤電車に置き忘れてしまった",
+        "reading": "けさのつうきんでんしゃにおきわすれてしまった",
+        "role": "modifier",
+        "label": "长定语从句"
+      },
+      {
+        "id": "s2",
+        "text": "青い傘は、",
+        "reading": "あおいかさは、",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "先ほど駅員さんの連絡により",
+        "reading": "さきほどえきいんさんのれんらくにより",
+        "role": "modifier",
+        "label": "原因/渠道状语"
+      },
+      {
+        "id": "s4",
+        "text": "無事に見つかりました。",
+        "reading": "ぶじにみつかりました。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "青い傘は 無事に見つかりました。",
+    "translation": "今天早上忘在通勤电车上的那把蓝伞，刚刚接到站务员联系，已经平安找到了。",
+    "question": "这句话的核心结果是什么？",
+    "options": [
+      {
+        "text": "那把蓝伞平安找到了",
+        "correct": true,
+        "feedback": "精准！主干就是「青い傘は無事に見つかりました」。"
+      },
+      {
+        "text": "蓝伞彻底弄丢了",
+        "correct": false,
+        "feedback": "「見つかりました」表示已经找到。"
+      },
+      {
+        "text": "站务员忘带雨伞了",
+        "correct": false,
+        "feedback": "是说话人忘在电车上的，站务员只是联系告知。"
+      }
+    ]
+  },
+  {
+    "id": "surg-n3-ex2",
+    "level": "N3",
+    "ruleTag": "syntax_n3_relative_clause",
+    "title": "京都茶屋营业告示",
+    "hint": "切掉修饰「抹茶ケーキ」与时间条件的词块。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "宇治の茶葉を贅沢に使って焼き上げた",
+        "reading": "うじのちゃばをぜいたくにつかってやきあげた",
+        "role": "modifier",
+        "label": "定语从句"
+      },
+      {
+        "id": "s2",
+        "text": "季節限定の抹茶ケーキは、",
+        "reading": "きせつげんていのまっちゃけーきは、",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "週末の午後に限り",
+        "reading": "しゅうまつのおごにかぎり",
+        "role": "modifier",
+        "label": "条件限定"
+      },
+      {
+        "id": "s4",
+        "text": "店内でお召し上がりいただけます。",
+        "reading": "てんないでおめしあがりいただけます。",
+        "role": "core",
+        "label": "核心谓语（敬语）"
+      }
+    ],
+    "coreSummary": "抹茶ケーキは 店内でお召し上がりいただけます。",
+    "translation": "奢华选用宇治茶叶烘焙的季节限定抹茶蛋糕，仅限周末下午可在店内享用。",
+    "question": "斩去修饰后，核心告知是什么？",
+    "options": [
+      {
+        "text": "抹茶蛋糕可以在店内享用",
+        "correct": true,
+        "feedback": "准确！「お召し上がりいただけます」是「食べられます」的敬语。"
+      },
+      {
+        "text": "茶屋周末全天停业",
+        "correct": false,
+        "feedback": "「週末の午後に限り」恰恰说明周末下午提供。"
+      },
+      {
+        "text": "抹茶蛋糕只允许外带",
+        "correct": false,
+        "feedback": "原文写的是「店内で（在店内）」。"
+      }
+    ]
+  },
+  {
+    "id": "surg-n3-ex3",
+    "level": "N3",
+    "ruleTag": "syntax_n3_relative_clause",
+    "title": "社团合宿日程通知",
+    "hint": "斩切地点变更说明的修饰语，抓住集合时间。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "当初体育館のロビーで予定していた",
+        "reading": "とうしょたいいくかんのろびーでよていしていた",
+        "role": "modifier",
+        "label": "过去定语"
+      },
+      {
+        "id": "s2",
+        "text": "明日の集合場所は、",
+        "reading": "あすのしゅうごうばしょは、",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "施設点検が長引いているため",
+        "reading": "しせつてんけんがながびいているため",
+        "role": "modifier",
+        "label": "原因状语"
+      },
+      {
+        "id": "s4",
+        "text": "正門前の広場に変更されます。",
+        "reading": "せいもんまえのひろばにへんこうされます。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "明日の集合場所は 正門前の広場に変更されます。",
+    "translation": "原定于体育馆大厅的明天集合地点，因设施检修延长而变更为正门前广场。",
+    "question": "明天最终的集合安排是？",
+    "options": [
+      {
+        "text": "改为在正门前广场集合",
+        "correct": true,
+        "feedback": "精准！主干是「集合場所は正門前の広場に変更されます」。"
+      },
+      {
+        "text": "仍在体育馆大厅集合",
+        "correct": false,
+        "feedback": "体育馆大厅是「当初予定していた」的原地点。"
+      },
+      {
+        "text": "明天的活动取消",
+        "correct": false,
+        "feedback": "只变更了集合地点，未取消活动。"
+      }
+    ]
+  },
+  {
+    "id": "surg-n2-ex1",
+    "level": "N2",
+    "ruleTag": "syntax_n2_newspaper_clause",
+    "title": "环保包装推行社论",
+    "hint": "斩切背景状语与递进修饰，锁定零售行业的趋势。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "プラスチックごみの削減が国際的な課題となるなか、",
+        "reading": "ぷらすちっくごみのさくげんがこくさいてきなかだいとなるなか、",
+        "role": "modifier",
+        "label": "背景状语（なか）"
+      },
+      {
+        "id": "s2",
+        "text": "国内の主要小売チェーンは",
+        "reading": "こくないのしゅようこうりちぇーんは",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "コスト増を覚悟のうえで",
+        "reading": "こすとぞうをかくごのうえで",
+        "role": "modifier",
+        "label": "条件状语（うえで）"
+      },
+      {
+        "id": "s4",
+        "text": "紙製容器への切り替えを加速している。",
+        "reading": "かみせいようきへのきりかえをかそくしている。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "主要小売チェーンは 紙製容器への切り替えを加速している。",
+    "translation": "在削减塑料垃圾成为国际课题的背景下，国内主要零售连锁企业不惜承担成本上升，正加速转向纸质容器。",
+    "question": "零售企业正在推进的核心行动是？",
+    "options": [
+      {
+        "text": "加速改用纸质容器",
+        "correct": true,
+        "feedback": "精准捕捉「紙製容器への切り替えを加速している」！"
+      },
+      {
+        "text": "放弃环保以削减成本",
+        "correct": false,
+        "feedback": "原文是「コスト増を覚悟のうえで（明知成本上升仍）」。"
+      },
+      {
+        "text": "增加塑料袋的使用",
+        "correct": false,
+        "feedback": "与主旨完全相反。"
+      }
+    ]
+  },
+  {
+    "id": "surg-n2-ex2",
+    "level": "N2",
+    "ruleTag": "syntax_n2_newspaper_clause",
+    "title": "城市绿化的长期价值",
+    "hint": "切掉举例与修饰，看清「にとどまらない」之后的判断。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "都心部に設けられた大規模な屋上庭園は、",
+        "reading": "としんぶにもうけられただいきぼなおくじょうていえんは、",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s2",
+        "text": "単なる市民の憩いの場という枠にとどまらず、",
+        "reading": "たんなるしみんのいこいのばというわくにとどまらず、",
+        "role": "modifier",
+        "label": "递进铺垫"
+      },
+      {
+        "id": "s3",
+        "text": "夏のヒートアイランド現象を緩和するうえで",
+        "reading": "なつのひーとあいらんどげんしょうをかんわするうえで",
+        "role": "modifier",
+        "label": "作用限定"
+      },
+      {
+        "id": "s4",
+        "text": "大きな役割を担っている。",
+        "reading": "おおきなやくわりをになっている。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "屋上庭園は 大きな役割を担っている。",
+    "translation": "设于市中心的大型屋顶花园不仅局限于市民休憩场所，在缓解夏季热岛效应方面也承担着重要作用。",
+    "question": "屋顶花园被强调的核心价值是？",
+    "options": [
+      {
+        "text": "承担着重要的环境调节作用",
+        "correct": true,
+        "feedback": "「役割を担っている」正是核心谓语！"
+      },
+      {
+        "text": "仅仅是一个散步休息的场所",
+        "correct": false,
+        "feedback": "「単なる〜にとどまらず」否定了“仅仅如此”。"
+      },
+      {
+        "text": "加剧了夏季市中心的高温",
+        "correct": false,
+        "feedback": "「緩和する」是缓解，不是加剧。"
+      }
+    ]
+  },
+  {
+    "id": "surg-n2-ex3",
+    "level": "N2",
+    "ruleTag": "syntax_n2_newspaper_clause",
+    "title": "传统文化与现代设计",
+    "hint": "斩切让步和修饰，直达设计师的新理念。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "伝統工芸の技法を守ることの難しさにもかかわらず、",
+        "reading": "でんとうこうげいのぎほうをまもることのむずかしさにもかかわらず、",
+        "role": "modifier",
+        "label": "让步状语"
+      },
+      {
+        "id": "s2",
+        "text": "若い世代の職人たちは",
+        "reading": "わかいせだいのしょくにんたちは",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "現代の暮らしに馴染む形へと",
+        "reading": "げんだいのくらしになじむかたちへと",
+        "role": "modifier",
+        "label": "方向修饰"
+      },
+      {
+        "id": "s4",
+        "text": "新たな価値を再構築しつつある。",
+        "reading": "あらたなかちをさいこうちくしつつある。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "若い職人たちは 新たな価値を再構築しつつある。",
+    "translation": "尽管守护传统工艺技法颇为艰难，年轻一代匠人正朝着融入现代生活的形态重构其新价值。",
+    "question": "年轻一代匠人正在做什么？",
+    "options": [
+      {
+        "text": "正在重构传统工艺的新价值",
+        "correct": true,
+        "feedback": "抓得准！「〜つつある」表示正在持续推进。"
+      },
+      {
+        "text": "已经放弃传承传统技法",
+        "correct": false,
+        "feedback": "与「再構築しつつある」相反。"
+      },
+      {
+        "text": "拒绝一切现代生活元素",
+        "correct": false,
+        "feedback": "原文写的是「現代の暮らしに馴染む形へと」。"
+      }
+    ]
+  },
+  {
+    "id": "surg-n2-ex4",
+    "level": "N2",
+    "ruleTag": "syntax_n2_newspaper_clause",
+    "title": "读书习惯的调查报告",
+    "hint": "斩切条件修饰，锁定电子书与纸质书的共存结论。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "スマートフォンでの読書が広く定着した現在でも、",
+        "reading": "すまーとふぉんでのどくしょがひろくていちゃくしたげんざいでも、",
+        "role": "modifier",
+        "label": "让步时间状语"
+      },
+      {
+        "id": "s2",
+        "text": "紙の書籍を手に取る読者は",
+        "reading": "かみのしょせきをてにとるどくしゃは",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "愛着や集中しやすさを理由に",
+        "reading": "あいちゃくやしゅうちゅうしやすさをりゆうに",
+        "role": "modifier",
+        "label": "原因修饰"
+      },
+      {
+        "id": "s4",
+        "text": "一定数を維持し続けている。",
+        "reading": "いっていすうをいじしつづけている。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "紙の書籍の読者は 一定数を維持し続けている。",
+    "translation": "即便在手机阅读广泛普及的今天，出于喜爱与易于专注等理由，手捧纸质书的读者依然保持着一定数量。",
+    "question": "调查报告得出的核心现状是？",
+    "options": [
+      {
+        "text": "纸质书读者依然维持着一定规模",
+        "correct": true,
+        "feedback": "准确！「一定数を維持し続けている」。"
+      },
+      {
+        "text": "纸质书读者已经彻底归零",
+        "correct": false,
+        "feedback": "与原文相反。"
+      },
+      {
+        "text": "手机阅读尚未普及",
+        "correct": false,
+        "feedback": "原文明确说「広く定着した」。"
+      }
+    ]
+  },
+  {
+    "id": "surg-n1-ex1",
+    "level": "N1",
+    "ruleTag": "syntax_n1_nested_clauses",
+    "title": "哲学散文：语言与思考边界",
+    "hint": "剥离嵌套比喻与条件修饰，锁定「〜ずにはいられない」的必然判断。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "思考という営みそのものが言葉の網目に支えられている以上、",
+        "reading": "しこうといういとなみそのものがことばのあみめにささえられているいじょう、",
+        "role": "modifier",
+        "label": "前提状语（以上）"
+      },
+      {
+        "id": "s2",
+        "text": "我々は",
+        "reading": "われわれは",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "表現の精密さを磨き上げる努力を",
+        "reading": "ひょうげんのせいみつさをみがきあげるどりょくを",
+        "role": "modifier",
+        "label": "长宾语修饰"
+      },
+      {
+        "id": "s4",
+        "text": "怠らずに歩み続けざるを得ないのである。",
+        "reading": "おこたらずにあゆみつづけざるをえないのである。",
+        "role": "core",
+        "label": "核心谓语（ざるを得ない）"
+      }
+    ],
+    "coreSummary": "我々は 努力を怠らず歩み続けざるを得ない。",
+    "translation": "既然思考这一行为本身依托于语言的网格，我们便不得不毫不懈怠地持续打磨表达的精密性。",
+    "question": "作者用「〜ざるを得ない」表达了什么？",
+    "options": [
+      {
+        "text": "我们不得不持续打磨表达的精密性",
+        "correct": true,
+        "feedback": "漂亮！「〜ざるを得ない」即“不得不”，常接古语未然形。"
+      },
+      {
+        "text": "我们可以完全抛弃语言去思考",
+        "correct": false,
+        "feedback": "与前提「言葉の網目に支えられている以上」矛盾。"
+      },
+      {
+        "text": "表达越模糊越有利于思考",
+        "correct": false,
+        "feedback": "原文强调「精密さを磨き上げる」。"
+      }
+    ]
+  },
+  {
+    "id": "surg-n1-ex2",
+    "level": "N1",
+    "ruleTag": "syntax_n1_nested_clauses",
+    "title": "社会学论考：制度与信任成本",
+    "hint": "切掉中间两层定语与附带说明，抓住最终论点。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "透明性の高い合意形成の仕組みを欠いた組織は、",
+        "reading": "とうめいせいのたかいごういけいせいのしくみをかいたそしきは、",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s2",
+        "text": "たとえ短期的な成果を挙げたとしても、",
+        "reading": "たとえたんきてきなせいかをあげたとしても、",
+        "role": "modifier",
+        "label": "让步假设（たとえ〜ても）"
+      },
+      {
+        "id": "s3",
+        "text": "構成員相互の信頼が次第に損なわれ、",
+        "reading": "こうせいいんそうごのしんらいがしだいにそこなわれ、",
+        "role": "modifier",
+        "label": "中间过程"
+      },
+      {
+        "id": "s4",
+        "text": "長期的な存続は危ぶまれる。",
+        "reading": "ちょうきてきなそんぞくはあやぶまれる。",
+        "role": "core",
+        "label": "核心论断"
+      }
+    ],
+    "coreSummary": "仕組みを欠いた組織は 長期的な存続が危ぶまれる。",
+    "translation": "缺乏高透明共识形成机制的组织，即便能取得短期成果，成员间的信任也会逐渐受损，其长期存续岌岌可危。",
+    "question": "核心论断在警告什么？",
+    "options": [
+      {
+        "text": "缺乏透明机制的组织难以长期存续",
+        "correct": true,
+        "feedback": "精准！剥离让步与过程后直达「存続は危ぶまれる」。"
+      },
+      {
+        "text": "只要短期成绩好就不需要共识机制",
+        "correct": false,
+        "feedback": "「たとえ〜としても」恰恰否定了短期成果的豁免权。"
+      },
+      {
+        "text": "透明机制会破坏成员间信任",
+        "correct": false,
+        "feedback": "逻辑正好写反了。"
+      }
+    ]
+  },
+  {
+    "id": "surg-n1-ex3",
+    "level": "N1",
+    "ruleTag": "syntax_n1_nested_clauses",
+    "title": "古典美学：留白与想象力",
+    "hint": "斩切插入的对比句，提炼「余白こそが」后的主旨。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "すべてを言葉や線で埋め尽くすのではなく、",
+        "reading": "すべてをことばやせんでうめつくすのではなく、",
+        "role": "modifier",
+        "label": "对比否定"
+      },
+      {
+        "id": "s2",
+        "text": "あえて残された静かな余白こそが、",
+        "reading": "あえてのこされたしずかなよはくこそが、",
+        "role": "core",
+        "label": "强调主语（こそが）"
+      },
+      {
+        "id": "s3",
+        "text": "鑑賞者それぞれの記憶と響き合うことで、",
+        "reading": "かんしょうしゃそれぞれのきおくとひびきあうことで、",
+        "role": "modifier",
+        "label": "方式状语"
+      },
+      {
+        "id": "s4",
+        "text": "作品に底知れぬ奥行きをもたらす。",
+        "reading": "さくひんにそこしれぬおくゆきをもたらす。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "静かな余白こそが 作品に奥行きをもたらす。",
+    "translation": "并非用文字与线条填满一切，恰恰是刻意留下的静谧留白，通过与每位观者的记忆共鸣，为作品带来深邃的层次。",
+    "question": "这段美学评述的核心观点是？",
+    "options": [
+      {
+        "text": "刻意留下的留白赋予作品深邃的层次感",
+        "correct": true,
+        "feedback": "一针见血！「こそが」锁定「静かな余白」。"
+      },
+      {
+        "text": "好作品必须填满每一寸画面",
+        "correct": false,
+        "feedback": "与「埋め尽くすのではなく」相反。"
+      },
+      {
+        "text": "留白会导致观者无法产生共鸣",
+        "correct": false,
+        "feedback": "原文写的是「記憶と響き合う」。"
+      }
+    ]
+  },
+  {
+    "id": "surg-n1-ex4",
+    "level": "N1",
+    "ruleTag": "syntax_n1_nested_clauses",
+    "title": "科学史随笔：偶然与必然",
+    "hint": "斩切状语与定语，把握「〜なくして〜ない」双重否定。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "歴史を塗り替えてきた画期的な発見も、",
+        "reading": "れきしをぬりかえてきたかっきてきなはっけんも、",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s2",
+        "text": "単なる幸運の産物に見えるかもしれないが、",
+        "reading": "たんなるこううんのさんぶつにみえるかもしれないが、",
+        "role": "modifier",
+        "label": "让步推测"
+      },
+      {
+        "id": "s3",
+        "text": "長年にわたる地道な検証の積み重ねなくしては、",
+        "reading": "ながねんにわたるじみちなけんしょうのつみかさねなくしては、",
+        "role": "modifier",
+        "label": "必要条件（なくしては）"
+      },
+      {
+        "id": "s4",
+        "text": "決して結実することはなかったのである。",
+        "reading": "けっしてけつじつすることはなかったのである。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "画期的な発見も 地道な検証なくしては結実しなかった。",
+    "translation": "改写历史的划时代发现或许乍看只是好运的产物，但若没有长年脚踏实地的验证积累，绝不可能结出硕果。",
+    "question": "划时代发现得以实现的关键前提是？",
+    "options": [
+      {
+        "text": "长年脚踏实地的验证积累",
+        "correct": true,
+        "feedback": "精准识破了「〜なくしては〜ない」的必要条件结构！"
+      },
+      {
+        "text": "完全依赖偶然的运气",
+        "correct": false,
+        "feedback": "只是「見えるかもしれないが」的表象。"
+      },
+      {
+        "text": "无需验证即可立即成功",
+        "correct": false,
+        "feedback": "与句意完全相反。"
+      }
+    ]
+  },
+  {
+    "id": "surg-n1-ex5",
+    "level": "N1",
+    "ruleTag": "syntax_n1_nested_clauses",
+    "title": "外交公文：协议与妥协",
+    "hint": "切掉修饰从句与让步铺垫，直取核心承诺。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "双方の主張が鋭く対立する争点を抱えつつも、",
+        "reading": "そうほうのしゅちょうがするどくたいりつするそうてんをかかえつつも、",
+        "role": "modifier",
+        "label": "让步状语（つつも）"
+      },
+      {
+        "id": "s2",
+        "text": "当事国代表団は",
+        "reading": "とうじこくだいひょうだんは",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "地域全体の安定を損なわないための現実的妥協として、",
+        "reading": "ちいきぜんたいのあんていをそこなわないためのげんじつてきだきょうとして、",
+        "role": "modifier",
+        "label": "目的/定位"
+      },
+      {
+        "id": "s4",
+        "text": "段階的な協議の継続に合意した。",
+        "reading": "だんかいてきなきょうぎのけいぞくにごういした。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "代表団は 協議の継続に合意した。",
+    "translation": "尽管双方在争点上主张尖锐对立，作为避免损害地区整体稳定的务实妥协，当事国代表团仍就分阶段持续磋商达成了共识。",
+    "question": "代表团最终达成的共识是什么？",
+    "options": [
+      {
+        "text": "同意分阶段继续开展磋商",
+        "correct": true,
+        "feedback": "一刀精准！核心谓语为「段階的な協議の継続に合意した」。"
+      },
+      {
+        "text": "宣布彻底中断所有谈判",
+        "correct": false,
+        "feedback": "与「継続に合意した」相反。"
+      },
+      {
+        "text": "双方已毫无分歧地解决全部争点",
+        "correct": false,
+        "feedback": "原文开头仍明确说「争点を抱えつつも」。"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-01",
+    "level": "N3",
+    "ruleTag": "syntax_n3_stage2",
+    "title": "职场周报整理",
+    "hint": "定语与时间状语并列，抓核心提交行为。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "先週から皆で進めていた",
+        "reading": "せんしゅうからみなですすめていた",
+        "role": "modifier",
+        "label": "定语从句"
+      },
+      {
+        "id": "s2",
+        "text": "新商品の企画書は、",
+        "reading": "しんしょうひんのきかくしょは、",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "明日の午前中までに",
+        "reading": "あすのごぜんちゅうまでに",
+        "role": "modifier",
+        "label": "截止时间"
+      },
+      {
+        "id": "s4",
+        "text": "課長へ提出してください。",
+        "reading": "かちょうへていしゅつしてください。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "新商品の企画書は、 課長へ提出してください。",
+    "translation": "新商品企划书请在明天上午前提交给课长。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "提交企划书给课长",
+        "correct": true,
+        "feedback": "精准！主干为「新商品の企画書は、 課長へ提出してください。」。"
+      },
+      {
+        "text": "下周再开始做企画",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "课长负责写企画书",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-02",
+    "level": "N3",
+    "ruleTag": "syntax_n3_stage2",
+    "title": "图书馆借阅提示",
+    "hint": "切掉限定范围的修饰语，抓住归还期限。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "夏休み期間中に貸し出された",
+        "reading": "なつやすみきかんちゅうにかしだされた",
+        "role": "modifier",
+        "label": "定语从句"
+      },
+      {
+        "id": "s2",
+        "text": "特別図書は、",
+        "reading": "とくべつとしょは、",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "通常の返却日とは異なり",
+        "reading": "つうじょうのへんきゃくびとはことなり",
+        "role": "modifier",
+        "label": "对比状语"
+      },
+      {
+        "id": "s4",
+        "text": "九月五日までに返却が必要です。",
+        "reading": "くがついつかまでにへんきゃくがひつようです。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "特別図書は、 九月五日までに返却が必要です。",
+    "translation": "暑假期间借出的特别图书须在9月5日前归还。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "特别图书须在9月5日前归还",
+        "correct": true,
+        "feedback": "精准！主干为「特別図書は、 九月五日までに返却が必要です。」。"
+      },
+      {
+        "text": "所有图书永久免还",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "九月五日才开始借书",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-03",
+    "level": "N3",
+    "ruleTag": "syntax_n3_stage2",
+    "title": "咖啡馆限定菜单",
+    "hint": "斩切制作工艺定语与附带条件。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "自家焙煎の豆を丁寧に挽いて淹れた",
+        "reading": "じかばいせんのまめをていねいにひいていれた",
+        "role": "modifier",
+        "label": "定语从句"
+      },
+      {
+        "id": "s2",
+        "text": "季節のブレンドは、",
+        "reading": "きせつのぶれんどは、",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "毎朝十時から数量限定で",
+        "reading": "まいあさじゅうじからすうりょうげんていで",
+        "role": "modifier",
+        "label": "时间/数量状语"
+      },
+      {
+        "id": "s4",
+        "text": "提供しております。",
+        "reading": "ていきょうしております。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "季節のブレンドは、 提供しております。",
+    "translation": "自家烘焙手冲的季节拼配咖啡每日10点起限量供应。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "季节拼配咖啡限量供应",
+        "correct": true,
+        "feedback": "精准！主干为「季節のブレンドは、 提供しております。」。"
+      },
+      {
+        "text": "只在晚上十点开门",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "店里不卖咖啡",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-04",
+    "level": "N3",
+    "ruleTag": "syntax_n3_stage2",
+    "title": "音乐会改期通知",
+    "hint": "剥离原因与地点状语，锁定最终变动。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "先日の大雨による設備点検のため、",
+        "reading": "せんじつのおおあめによるせつびてんけんのため、",
+        "role": "modifier",
+        "label": "原因状语"
+      },
+      {
+        "id": "s2",
+        "text": "今週末のピアノ演奏会は",
+        "reading": "こんしゅうまつのぴあのえんそうかいは",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "来月の第二日曜日へ",
+        "reading": "らいげつのだいにちようびへ",
+        "role": "modifier",
+        "label": "变更目标"
+      },
+      {
+        "id": "s4",
+        "text": "延期することになりました。",
+        "reading": "えんきすることになりました。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "今週末のピアノ演奏会は 延期することになりました。",
+    "translation": "受前日暴雨设备检修影响，本周末钢琴演奏会延期至下月第二个周日。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "钢琴演奏会延期举行",
+        "correct": true,
+        "feedback": "精准！主干为「今週末のピアノ演奏会は 延期することになりました。」。"
+      },
+      {
+        "text": "演奏会彻底取消",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "改在户外举办",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-05",
+    "level": "N3",
+    "ruleTag": "syntax_n3_stage2",
+    "title": "电车换乘广播",
+    "hint": "切掉背景提醒，看清哪趟车停靠。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "ホームの混雑緩和のため、",
+        "reading": "ほーむのこんざつかんわのため、",
+        "role": "modifier",
+        "label": "目的状语"
+      },
+      {
+        "id": "s2",
+        "text": "この駅を出発する急行列車は",
+        "reading": "このえきをしゅっぱつするきゅうこうれっしゃは",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "通常より二分ほど早く",
+        "reading": "つうじょうよりにふんほどはやく",
+        "role": "modifier",
+        "label": "时间状语"
+      },
+      {
+        "id": "s4",
+        "text": "隣のホームから発車します。",
+        "reading": "となりのほーむからはっしゃします。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "この駅を出発する急行列車は 隣のホームから発車します。",
+    "translation": "为缓解站台拥挤，本急行列车将从相邻站台提前约两分钟发车。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "急行列车改由相邻站台发车",
+        "correct": true,
+        "feedback": "精准！主干为「この駅を出発する急行列車は 隣のホームから発車します。」。"
+      },
+      {
+        "text": "列车停止运营",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "晚点半小时",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-06",
+    "level": "N3",
+    "ruleTag": "syntax_n3_stage2",
+    "title": "社团招新海报",
+    "hint": "剥离条件和鼓励性修饰。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "楽器の経験がまったくなくても、",
+        "reading": "がっきのけいけんがまったくなくても、",
+        "role": "modifier",
+        "label": "让步条件"
+      },
+      {
+        "id": "s2",
+        "text": "音楽が好きな一年生なら",
+        "reading": "おんがくがすきないちねんせいなら",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "放課後の体験見学に",
+        "reading": "ほうかごのたいけんけんがくに",
+        "role": "modifier",
+        "label": "场景状语"
+      },
+      {
+        "id": "s4",
+        "text": "誰でも参加できます。",
+        "reading": "だれでもさんかできます。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "音楽が好きな一年生なら 誰でも参加できます。",
+    "translation": "即使毫无乐器经验，只要喜欢音乐的一年级生都能参加放学后体验。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "喜欢音乐的新生都能参加",
+        "correct": true,
+        "feedback": "精准！主干为「音楽が好きな一年生なら 誰でも参加できます。」。"
+      },
+      {
+        "text": "只招专业演奏者",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "禁止体验参观",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-07",
+    "level": "N3",
+    "ruleTag": "syntax_n3_stage2",
+    "title": "健康体检通知",
+    "hint": "剥离注意事项，抓出必须做的行动。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "明日の健康診断を受診される方は、",
+        "reading": "あすのけんこうしんだんをじゅしんされるかたは、",
+        "role": "modifier",
+        "label": "主语"
+      },
+      {
+        "id": "s2",
+        "text": "正確な数値を得るために",
+        "reading": "せいかくなすうちをえるために",
+        "role": "core",
+        "label": "目的状语"
+      },
+      {
+        "id": "s3",
+        "text": "当日の朝食を取らずに",
+        "reading": "とうじつのちょうしょくをとらずに",
+        "role": "modifier",
+        "label": "否定方式"
+      },
+      {
+        "id": "s4",
+        "text": "お越しください。",
+        "reading": "おこしください。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "正確な数値を得るために お越しください。",
+    "translation": "明天参加体检者请勿吃早饭直接前来。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "请空腹前来参加体检",
+        "correct": true,
+        "feedback": "精准！主干为「正確な数値を得るために お越しください。」。"
+      },
+      {
+        "text": "必须吃饱早饭再体检",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "体检改为下午",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-08",
+    "level": "N3",
+    "ruleTag": "syntax_n3_stage2",
+    "title": "气象预报提醒",
+    "hint": "剥离时间背景，锁定气温变化。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "西から強い寒気が流れ込む影響で、",
+        "reading": "にしからつよいかんきがながれこむえいきょうで、",
+        "role": "modifier",
+        "label": "原因状语"
+      },
+      {
+        "id": "s2",
+        "text": "今夜から明日にかけて気温は",
+        "reading": "こんやからあすにかけてきおんは",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "平年を大きく下回るほど",
+        "reading": "へいねんをおおきくしたまわるほど",
+        "role": "modifier",
+        "label": "程度状语"
+      },
+      {
+        "id": "s4",
+        "text": "急激に冷え込むでしょう。",
+        "reading": "きゅうげきにひえこむでしょう。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "今夜から明日にかけて気温は 急激に冷え込むでしょう。",
+    "translation": "受冷空气南下影响，今晚至明日气温将骤降。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "气温将大幅骤降",
+        "correct": true,
+        "feedback": "精准！主干为「今夜から明日にかけて気温は 急激に冷え込むでしょう。」。"
+      },
+      {
+        "text": "明天将会异常炎热",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "全年温暖如春",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-09",
+    "level": "N3",
+    "ruleTag": "syntax_n3_stage2",
+    "title": "网购退货说明",
+    "hint": "剥离期限条件，抓准核心限制。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "一度開封して使用した商品は、",
+        "reading": "いちどかいふうしてしようしたしょうひんは、",
+        "role": "modifier",
+        "label": "主语"
+      },
+      {
+        "id": "s2",
+        "text": "初期不良の場合を除き",
+        "reading": "しょきふりょうのばあいをのぞき",
+        "role": "core",
+        "label": "例外条件"
+      },
+      {
+        "id": "s3",
+        "text": "原則として",
+        "reading": "げんそくとして",
+        "role": "modifier",
+        "label": "副词修饰"
+      },
+      {
+        "id": "s4",
+        "text": "返品を受け付けられません。",
+        "reading": "へんぴんをうけつけられません。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "初期不良の場合を除き 返品を受け付けられません。",
+    "translation": "已拆封使用的商品除质量缺陷外原则上不予退货。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "拆封使用商品原则上不可退货",
+        "correct": true,
+        "feedback": "精准！主干为「初期不良の場合を除き 返品を受け付けられません。」。"
+      },
+      {
+        "text": "随时无条件全额退款",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "质量有问题也不管",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-10",
+    "level": "N3",
+    "ruleTag": "syntax_n3_stage2",
+    "title": "旅行社集合公告",
+    "hint": "剥离地点描述，抓住集合时间。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "駅前の赤い時計台の前にある",
+        "reading": "えきまえのあかいとけいだいのまえにある",
+        "role": "modifier",
+        "label": "定语从句"
+      },
+      {
+        "id": "s2",
+        "text": "観光バス乗り場は、",
+        "reading": "かんこうばすのりばは、",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "出発十五分前の八時四十五分に",
+        "reading": "しゅっぱつじゅうごふんまえのはちじよんじゅうごふんに",
+        "role": "modifier",
+        "label": "时间状语"
+      },
+      {
+        "id": "s4",
+        "text": "受付を開始します。",
+        "reading": "うけつけをかいしします。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "観光バス乗り場は、 受付を開始します。",
+    "translation": "红色钟楼前的观光巴士站于8点45分开始签到。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "巴士站8点45分开始签到",
+        "correct": true,
+        "feedback": "精准！主干为「観光バス乗り場は、 受付を開始します。」。"
+      },
+      {
+        "text": "9点45分才开始",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "没有集合地点",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-11",
+    "level": "N3",
+    "ruleTag": "syntax_n3_stage2",
+    "title": "料理教室指南",
+    "hint": "斩切火候说明，提炼关键步骤。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "弱火でじっくりと炒めた玉ねぎに、",
+        "reading": "よわびでじっくりといためたたまねぎに、",
+        "role": "modifier",
+        "label": "定语对象"
+      },
+      {
+        "id": "s2",
+        "text": "水と調味料を加えて",
+        "reading": "みずとちょうみりょうをくわえて",
+        "role": "core",
+        "label": "方式状语"
+      },
+      {
+        "id": "s3",
+        "text": "蓋をしたまま十分ほど",
+        "reading": "ふたをしたままじゅっぷんほど",
+        "role": "modifier",
+        "label": "持续状语"
+      },
+      {
+        "id": "s4",
+        "text": "煮込むのがコツです。",
+        "reading": "にこむのがこつです。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "水と調味料を加えて 煮込むのがコツです。",
+    "translation": "在慢炒的洋葱里加水调料盖盖炖十分钟是秘诀。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "秘诀是盖盖炖煮十分钟",
+        "correct": true,
+        "feedback": "精准！主干为「水と調味料を加えて 煮込むのがコツです。」。"
+      },
+      {
+        "text": "全程大火爆炒",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "不能加任何调料",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-12",
+    "level": "N3",
+    "ruleTag": "syntax_n3_stage2",
+    "title": "书店新刊推荐",
+    "hint": "斩切作者经历定语，锁定上市消息。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "十年ぶりに新作を執筆した",
+        "reading": "じゅうねんぶりにしんさくをしっぴつした",
+        "role": "modifier",
+        "label": "定语从句"
+      },
+      {
+        "id": "s2",
+        "text": "あの人気作家による長編小説は、",
+        "reading": "あのにんきさっかによるちょうへんしょうせつは、",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "全国の主要書店で",
+        "reading": "ぜんこくのしゅようしょてんで",
+        "role": "modifier",
+        "label": "场所状语"
+      },
+      {
+        "id": "s4",
+        "text": "来週一斉に発売されます。",
+        "reading": "らいしゅういっせいにはつばいされます。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "あの人気作家による長編小説は、 来週一斉に発売されます。",
+    "translation": "那位十年未出新作的人气作家的新长篇下周全国同步发售。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "新长篇下周全国发售",
+        "correct": true,
+        "feedback": "精准！主干为「あの人気作家による長編小説は、 来週一斉に発売されます。」。"
+      },
+      {
+        "text": "已绝版停止销售",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "只在网络上连载",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-13",
+    "level": "N3",
+    "ruleTag": "syntax_n3_stage2",
+    "title": "校园网络维护",
+    "hint": "斩切时间范围与原因，抓核心影响。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "セキュリティ更新作業に伴い、",
+        "reading": "せきゅりてぃこうしんさぎょうにともない、",
+        "role": "modifier",
+        "label": "原因状语"
+      },
+      {
+        "id": "s2",
+        "text": "学内Wi-Fiは",
+        "reading": "がくないわいふぁいは",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "深夜二時から四時までの間",
+        "reading": "しんやにじからよじまでのあいだ",
+        "role": "modifier",
+        "label": "时间范围"
+      },
+      {
+        "id": "s4",
+        "text": "一時的に利用できません。",
+        "reading": "いちじてきにりようできません。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "学内Wi-Fiは 一時的に利用できません。",
+    "translation": "配合安全更新，校内Wi-Fi凌晨2至4点暂时不可用。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "校内Wi-Fi将短暂中断",
+        "correct": true,
+        "feedback": "精准！主干为「学内Wi-Fiは 一時的に利用できません。」。"
+      },
+      {
+        "text": "全校永久断网",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "白天下线检修",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-14",
+    "level": "N3",
+    "ruleTag": "syntax_n3_stage2",
+    "title": "日语角活动预告",
+    "hint": "剥离程度与参与者限定，锁定内容。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "まだ敬語に自信がない初級者でも、",
+        "reading": "まだけいごにじしんがないしょきゅうしゃでも、",
+        "role": "modifier",
+        "label": "让步主语"
+      },
+      {
+        "id": "s2",
+        "text": "日本人ボランティアと一緒に",
+        "reading": "にほんじんぼらんてぃあといっしょに",
+        "role": "core",
+        "label": "伴随状语"
+      },
+      {
+        "id": "s3",
+        "text": "お茶を飲みながら気軽に",
+        "reading": "おちゃをのみながらきがるに",
+        "role": "modifier",
+        "label": "方式状语"
+      },
+      {
+        "id": "s4",
+        "text": "会話を楽しむことができます。",
+        "reading": "かいわをたのしむことができます。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "日本人ボランティアと一緒に 会話を楽しむことができます。",
+    "translation": "即使还不擅长敬语的初学者也能轻松喝茶聊天。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "初学者也能轻松参加会话交流",
+        "correct": true,
+        "feedback": "精准！主干为「日本人ボランティアと一緒に 会話を楽しむことができます。」。"
+      },
+      {
+        "text": "仅限N1通过者",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "禁止交谈",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-15",
+    "level": "N3",
+    "ruleTag": "syntax_n3_stage2",
+    "title": "物业垃圾分类提示",
+    "hint": "切掉背景说明，确认投放时间。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "燃えるごみの収集日である火曜日は、",
+        "reading": "もえるごみのしゅうしゅうびであるかようびは、",
+        "role": "modifier",
+        "label": "主语"
+      },
+      {
+        "id": "s2",
+        "text": "カラスの被害を防ぐため",
+        "reading": "からすのひがいをふせぐため",
+        "role": "core",
+        "label": "目的状语"
+      },
+      {
+        "id": "s3",
+        "text": "前日の夜ではなく当日の朝八時までに",
+        "reading": "ぜんじつのよるではなくとうじつのあさはちじまでに",
+        "role": "modifier",
+        "label": "时间规定"
+      },
+      {
+        "id": "s4",
+        "text": "指定場所へ出してください。",
+        "reading": "していばしょへだしてください。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "カラスの被害を防ぐため 指定場所へ出してください。",
+    "translation": "周二可燃垃圾请勿前夜投放，须于当日早8点前放至指定处。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "周二早8点前投放垃圾",
+        "correct": true,
+        "feedback": "精准！主干为「カラスの被害を防ぐため 指定場所へ出してください。」。"
+      },
+      {
+        "text": "前一天半夜扔出",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "周二不收垃圾",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-16",
+    "level": "N3",
+    "ruleTag": "syntax_n3_stage2",
+    "title": "便利店积分活动",
+    "hint": "剥离条件限制，提炼回馈。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "アプリ画面をレジで提示されたお客様には、",
+        "reading": "あぷりがめんをれじでていじされたおきゃくさまには、",
+        "role": "modifier",
+        "label": "对象状语"
+      },
+      {
+        "id": "s2",
+        "text": "通常ポイントに加えて",
+        "reading": "つうじょうぽいんとにくわえて",
+        "role": "core",
+        "label": "附加条件"
+      },
+      {
+        "id": "s3",
+        "text": "期間限定で二倍のポイントが",
+        "reading": "きかんげんていでにばいのぽいんとが",
+        "role": "modifier",
+        "label": "核心主语"
+      },
+      {
+        "id": "s4",
+        "text": "付与されます。",
+        "reading": "ふよされます。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "通常ポイントに加えて 付与されます。",
+    "translation": "结账出示App画面的顾客可额外获得双倍限时积分。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "出示App可获双倍积分",
+        "correct": true,
+        "feedback": "精准！主干为「通常ポイントに加えて 付与されます。」。"
+      },
+      {
+        "text": "无法使用任何积分",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "需要额外付费",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-17",
+    "level": "N2",
+    "ruleTag": "syntax_n2_stage2",
+    "title": "经济白皮书：数字化转型",
+    "hint": "切掉背景与让步，提取企业趋势。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "人手不足が深刻化する国内市場において、",
+        "reading": "ひとでぶそくがしんこくかするこくないしじょうにおいて、",
+        "role": "modifier",
+        "label": "背景状语"
+      },
+      {
+        "id": "s2",
+        "text": "中小企業の多くは",
+        "reading": "ちゅうしょうきぎょうのおおくは",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "初期費用の負担を抱えつつも",
+        "reading": "しょきひようのふたんをかかえつつも",
+        "role": "modifier",
+        "label": "让步状语"
+      },
+      {
+        "id": "s4",
+        "text": "業務の自動化に踏み切りつつある。",
+        "reading": "ぎょうむのじどうかにはふみきりつつある。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "中小企業の多くは 業務の自動化に踏み切りつつある。",
+    "translation": "在人手短缺加剧的国内市场，众多中小企业正着手业务自动化。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "中小企业正推进自动化",
+        "correct": true,
+        "feedback": "精准！主干为「中小企業の多くは 業務の自動化に踏み切りつつある。」。"
+      },
+      {
+        "text": "放弃一切数字设备",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "人手已全面过剩",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-18",
+    "level": "N2",
+    "ruleTag": "syntax_n2_stage2",
+    "title": "文化评论：方言的保存",
+    "hint": "剥离递进铺垫，直达作者评价。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "各地の方言は単なる意思伝達の手段にとどまらず、",
+        "reading": "かくちのほうげんはたんなるいしでんたつのしゅだんにとどまらず、",
+        "role": "modifier",
+        "label": "递进铺垫"
+      },
+      {
+        "id": "s2",
+        "text": "その土地の風土と記憶を映し出す",
+        "reading": "そのとちのふうどときおくをうつしだす",
+        "role": "core",
+        "label": "定语"
+      },
+      {
+        "id": "s3",
+        "text": "かけがえのない無形文化財として",
+        "reading": "かけがえのないむけいぶんかざいとして",
+        "role": "modifier",
+        "label": "定位状语"
+      },
+      {
+        "id": "s4",
+        "text": "再評価されるべきである。",
+        "reading": "さいひょうかされるべきである。",
+        "role": "core",
+        "label": "核心论断"
+      }
+    ],
+    "coreSummary": "その土地の風土と記憶を映し出す 再評価されるべきである。",
+    "translation": "各地方言不仅是沟通工具，更应作为珍贵的无形文化遗产被重新评价。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "方言应作为文化遗产重新评价",
+        "correct": true,
+        "feedback": "精准！主干为「その土地の風土と記憶を映し出す 再評価されるべきである。」。"
+      },
+      {
+        "text": "方言应当全部废止",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "方言毫无文化价值",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-19",
+    "level": "N2",
+    "ruleTag": "syntax_n2_stage2",
+    "title": "教育社论：探究学习",
+    "hint": "切掉比较对象，捕捉核心倡导。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "決められた答えを暗記するだけの学習よりも、",
+        "reading": "きめられたこたえをあんきするだけのがくしゅうよりも、",
+        "role": "modifier",
+        "label": "比较状语"
+      },
+      {
+        "id": "s2",
+        "text": "自ら問いを立てて検証する姿勢こそが、",
+        "reading": "みずからといをたててけんしょうするしせいこそが、",
+        "role": "core",
+        "label": "强调主语"
+      },
+      {
+        "id": "s3",
+        "text": "変化の激しい時代を生き抜くうえで",
+        "reading": "へんかのはげしいじだいをいきぬくうえで",
+        "role": "modifier",
+        "label": "条件限定"
+      },
+      {
+        "id": "s4",
+        "text": "決定的な力となる。",
+        "reading": "けっていてきなちからとなる。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "自ら問いを立てて検証する姿勢こそが、 決定的な力となる。",
+    "translation": "比起死记答案，主动提问并验证的态度才是适应剧变时代的关键。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "自主提问验证的态度最为关键",
+        "correct": true,
+        "feedback": "精准！主干为「自ら問いを立てて検証する姿勢こそが、 決定的な力となる。」。"
+      },
+      {
+        "text": "死记硬背才是最强能力",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "无需关心时代变化",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-20",
+    "level": "N2",
+    "ruleTag": "syntax_n2_stage2",
+    "title": "都市交通：自行车道",
+    "hint": "剥离原因与对象，抓准城市举措。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "環境負荷の低減と市民の健康増進を踏まえ、",
+        "reading": "かんきょうふかのていげんとしみんのけんこうぞうしんをふまえ、",
+        "role": "modifier",
+        "label": "依据状语"
+      },
+      {
+        "id": "s2",
+        "text": "市当局は",
+        "reading": "しとうきょくは",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "主要幹線道路の整備にあわせて",
+        "reading": "しゅようかんせんどうろのせいびにあわせて",
+        "role": "modifier",
+        "label": "伴随状语"
+      },
+      {
+        "id": "s4",
+        "text": "専用自転車レーンの拡充を決めた。",
+        "reading": "せんようじてんしゃれーんのかくじゅうをきめた。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "市当局は 専用自転車レーンの拡充を決めた。",
+    "translation": "出于环保与健康考量，市政府决定扩建专用自行车道。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "市政府决定扩建自行车道",
+        "correct": true,
+        "feedback": "精准！主干为「市当局は 専用自転車レーンの拡充を決めた。」。"
+      },
+      {
+        "text": "禁止市民骑自行车",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "拆除主要干道",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-21",
+    "level": "N2",
+    "ruleTag": "syntax_n2_stage2",
+    "title": "科学专栏：睡眠与创意",
+    "hint": "切掉让步状语，抓核心研究结论。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "徹夜で作業を続けたほうが捗ると思われがちだが、",
+        "reading": "てつやでさぎょうをつづけたほうがはかどるとおもわれがちだが、",
+        "role": "modifier",
+        "label": "通念让步"
+      },
+      {
+        "id": "s2",
+        "text": "脳科学の最新調査によれば",
+        "reading": "のうかがくのさいしんちょうさによれば",
+        "role": "core",
+        "label": "依据状语"
+      },
+      {
+        "id": "s3",
+        "text": "十分な睡眠を取った翌日のほうが",
+        "reading": "じゅうぶんなすいみんをとったよくじつのほうが",
+        "role": "modifier",
+        "label": "核心主语"
+      },
+      {
+        "id": "s4",
+        "text": "問題解決の効率が格段に上がる。",
+        "reading": "もんだいかいけつのこうりつがかくだんにあがる。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "脳科学の最新調査によれば 問題解決の効率が格段に上がる。",
+    "translation": "最新脑科学研究显示，充足睡眠后的次日解决问题效率大幅提升。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "充足睡眠显著提升次日效率",
+        "correct": true,
+        "feedback": "精准！主干为「脳科学の最新調査によれば 問題解決の効率が格段に上がる。」。"
+      },
+      {
+        "text": "熬夜工作最能激发创意",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "睡眠与效率无关",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-22",
+    "level": "N2",
+    "ruleTag": "syntax_n2_stage2",
+    "title": "环保报道：森林修复",
+    "hint": "切掉时间跨度，锁定最终成果。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "地域住民と専門家が十年以上かけて連携した結果、",
+        "reading": "ちいきじゅうみんとせんもんかがじゅうねんいじょうかけてれんけいしたけっか、",
+        "role": "modifier",
+        "label": "结果状语"
+      },
+      {
+        "id": "s2",
+        "text": "かつて荒れ果てていた里山は",
+        "reading": "かつてあれはてていたさとやまは",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "多様な生態系が息づく豊かな森へと",
+        "reading": "たようなせいたいけいがいきづくゆたかなもりへと",
+        "role": "modifier",
+        "label": "方向修饰"
+      },
+      {
+        "id": "s4",
+        "text": "見事に蘇った。",
+        "reading": "みごとによみがえった。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "かつて荒れ果てていた里山は 見事に蘇った。",
+    "translation": "经居民与专家十余年合作，昔日荒芜的里山重焕生机成为丰饶森林。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "里山成功恢复为丰饶森林",
+        "correct": true,
+        "feedback": "精准！主干为「かつて荒れ果てていた里山は 見事に蘇った。」。"
+      },
+      {
+        "text": "森林完全枯萎消失",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "专家拒绝与居民合作",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-23",
+    "level": "N2",
+    "ruleTag": "syntax_n2_stage2",
+    "title": "社会观察：隔代交流",
+    "hint": "剥离插入语，明确活动作用。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "世代を超えた住民が集うコミュニティ食堂は、",
+        "reading": "せだいをこえたじゅうみんがつどうこみゅにてぃしょくどうは、",
+        "role": "modifier",
+        "label": "主语"
+      },
+      {
+        "id": "s2",
+        "text": "安価な食事を提供するのみならず、",
+        "reading": "あんかなしょくじをていきょうするのみならず、",
+        "role": "core",
+        "label": "递进铺垫"
+      },
+      {
+        "id": "s3",
+        "text": "高齢者の孤立防止に",
+        "reading": "こうれいしゃのこりつぼうしに",
+        "role": "modifier",
+        "label": "作用对象"
+      },
+      {
+        "id": "s4",
+        "text": "大きく貢献している。",
+        "reading": "おおきくこうけんしている。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "安価な食事を提供するのみならず、 大きく貢献している。",
+    "translation": "跨代际社区食堂不仅提供平价餐饮，更大大助力防范老人孤立。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "对防止老人孤立贡献巨大",
+        "correct": true,
+        "feedback": "精准！主干为「安価な食事を提供するのみならず、 大きく貢献している。」。"
+      },
+      {
+        "text": "只面向年轻人营业",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "加剧了社区孤立",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-24",
+    "level": "N2",
+    "ruleTag": "syntax_n2_stage2",
+    "title": "出版界动态：纸电并存",
+    "hint": "切掉转折铺垫，抓准市场定位。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "電子書籍の利便性は否定しがたいとはいえ、",
+        "reading": "でんししょせきのりべんせいはひていしがたいとはいえ、",
+        "role": "modifier",
+        "label": "让步状语"
+      },
+      {
+        "id": "s2",
+        "text": "装丁や紙の手触りを味わう読書体験は",
+        "reading": "そうていやかみのてざわりをあじわうどくしょたいけんは",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "今後も根強いファン層によって",
+        "reading": "こんごもねづよいふぁんそうによって",
+        "role": "modifier",
+        "label": "施动者"
+      },
+      {
+        "id": "s4",
+        "text": "大切に守り続けられるだろう。",
+        "reading": "たいせつにまもりつづけられるだろう。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "装丁や紙の手触りを味わう読書体験は 大切に守り続けられるだろう。",
+    "translation": "虽说电子书方便，纸书触感与装帧的阅读体验仍将被忠实读者守护。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "纸书体验仍会受读者珍视守护",
+        "correct": true,
+        "feedback": "精准！主干为「装丁や紙の手触りを味わう読書体験は 大切に守り続けられるだろう。」。"
+      },
+      {
+        "text": "电子书毫无便利之处",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "纸书明天就会绝迹",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-25",
+    "level": "N2",
+    "ruleTag": "syntax_n2_stage2",
+    "title": "职场沟通：反馈艺术",
+    "hint": "切掉否定方式，抓住关键前提。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "相手の失敗をただ厳しく責め立てるのではなく、",
+        "reading": "あいてのしっぱいをただきびしくせめたてるのではなく、",
+        "role": "modifier",
+        "label": "否定对比"
+      },
+      {
+        "id": "s2",
+        "text": "具体的な改善策を共に探る姿勢が",
+        "reading": "ぐたいてきなかいぜんさくをともにさぐるしせいが",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "チーム全体の信頼を育てるうえで",
+        "reading": "ちーむぜんたいのしんらいをそだてるうえで",
+        "role": "modifier",
+        "label": "条件限定"
+      },
+      {
+        "id": "s4",
+        "text": "何より欠かせない。",
+        "reading": "なによりかかせない。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "具体的な改善策を共に探る姿勢が 何より欠かせない。",
+    "translation": "并非一味严厉指责，共同寻找具体改善方案才是培养团队信任的关键。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "共同探讨改善方案最为关键",
+        "correct": true,
+        "feedback": "精准！主干为「具体的な改善策を共に探る姿勢が 何より欠かせない。」。"
+      },
+      {
+        "text": "严厉斥责最能建立信任",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "应当隐藏所有失误",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-26",
+    "level": "N2",
+    "ruleTag": "syntax_n2_stage2",
+    "title": "旅游政策：分散客流",
+    "hint": "剥离原因修饰，提炼实际对策。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "人気観光地への過度な集中を避けるため、",
+        "reading": "にんきかんこうちへのかどなしゅうちゅうをさけるため、",
+        "role": "modifier",
+        "label": "目的状语"
+      },
+      {
+        "id": "s2",
+        "text": "自治体はSNSを活用して",
+        "reading": "じちたいはえすえぬえすをかつようして",
+        "role": "core",
+        "label": "手段状语"
+      },
+      {
+        "id": "s3",
+        "text": "まだ広く知られていない周辺地域の魅力を",
+        "reading": "まだひろくしられていないしゅうへんちいきのみりょくを",
+        "role": "modifier",
+        "label": "宾语修饰"
+      },
+      {
+        "id": "s4",
+        "text": "積極的に発信し始めている。",
+        "reading": "せっきょくてきにはっしんしはじめている。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "自治体はSNSを活用して 積極的に発信し始めている。",
+    "translation": "为避免热点景区过度拥挤，地方政府正积极通过SNS推广周边小众景点。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "政府正推广周边小众景点",
+        "correct": true,
+        "feedback": "精准！主干为「自治体はSNSを活用して 積極的に発信し始めている。」。"
+      },
+      {
+        "text": "禁止游客使用SNS",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "关停全部热门景区",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-27",
+    "level": "N2",
+    "ruleTag": "syntax_n2_stage2",
+    "title": "食品行业：减盐趋势",
+    "hint": "剥离前提修饰，看清工艺革新。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "健康意識の高まりを受け、",
+        "reading": "けんこういしきのたかまりをうけ、",
+        "role": "modifier",
+        "label": "原因状语"
+      },
+      {
+        "id": "s2",
+        "text": "大手食品メーカー各社は",
+        "reading": "おおてしょくひんめーかーかくしゃは",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "本来の旨味を損なわないよう工夫した",
+        "reading": "ほんらいのうまみをそこなわないようくふうした",
+        "role": "modifier",
+        "label": "定语"
+      },
+      {
+        "id": "s4",
+        "text": "減塩商品を次々と開発している。",
+        "reading": "げんえんしょうひんをつぎつぎとかいはつしている。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "大手食品メーカー各社は 減塩商品を次々と開発している。",
+    "translation": "顺应健康意识提升，各大食品企业纷纷研发保留鲜味的减盐商品。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "企业正不断开发减盐商品",
+        "correct": true,
+        "feedback": "精准！主干为「大手食品メーカー各社は 減塩商品を次々と開発している。」。"
+      },
+      {
+        "text": "食品厂大幅增加盐分",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "放弃保持美味",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-28",
+    "level": "N2",
+    "ruleTag": "syntax_n2_stage2",
+    "title": "建筑评论：木结构复兴",
+    "hint": "剥离时代对比，抓核心优势。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "鉄筋コンクリートが主流となった現代においても、",
+        "reading": "てっきんこんくりーとがしゅりゅうとなったげんだいにおいても、",
+        "role": "modifier",
+        "label": "让步背景"
+      },
+      {
+        "id": "s2",
+        "text": "日本の伝統的な木造建築は",
+        "reading": "にほんのでんとうてきなもくぞうけんちくは",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "優れた調湿性と環境親和性の面から",
+        "reading": "すぐれたちょうしつせいとかんきょうしんわせいのめんから",
+        "role": "modifier",
+        "label": "视角状语"
+      },
+      {
+        "id": "s4",
+        "text": "改めて注目を集めている。",
+        "reading": "あらためてちゅうもくをあつめている。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "日本の伝統的な木造建築は 改めて注目を集めている。",
+    "translation": "即便在钢筋混凝土占主流的当代，日本传统木构建筑因调湿环保再次受关注。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "传统木构建筑再次受到关注",
+        "correct": true,
+        "feedback": "精准！主干为「日本の伝統的な木造建築は 改めて注目を集めている。」。"
+      },
+      {
+        "text": "木构建筑已彻底被禁",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "不如水泥环保",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-29",
+    "level": "N2",
+    "ruleTag": "syntax_n2_stage2",
+    "title": "艺术随笔：器皿之用",
+    "hint": "切掉定语限定，抓住核心主张。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "日常で何度も手に取って使い込むことで初めて、",
+        "reading": "にちじょうでなんどもてにとってつかいこむことではじめて、",
+        "role": "modifier",
+        "label": "条件状语"
+      },
+      {
+        "id": "s2",
+        "text": "手仕事の陶器は",
+        "reading": "てしごとのとうきは",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "展示ケースの中とは違う",
+        "reading": "てんじけーすのなかとはちがう",
+        "role": "modifier",
+        "label": "对比修饰"
+      },
+      {
+        "id": "s4",
+        "text": "深い艶と風合いを帯びていく。",
+        "reading": "ふかいつやとふうあいをおびていく。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "手仕事の陶器は 深い艶と風合いを帯びていく。",
+    "translation": "只有日常反复使用，手工陶器才会呈现不同于展柜里的温润包浆。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "日常使用让陶器呈现温润质感",
+        "correct": true,
+        "feedback": "精准！主干为「手仕事の陶器は 深い艶と風合いを帯びていく。」。"
+      },
+      {
+        "text": "陶器只能封存玻璃柜里",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "使用会立刻毁掉美感",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-30",
+    "level": "N2",
+    "ruleTag": "syntax_n2_stage2",
+    "title": "能源简报：蓄电技术",
+    "hint": "切掉波动描述，锁定决定性角色。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "天候によって発電量が左右されやすい再エネにとって、",
+        "reading": "てんこうによってはつでんりょうがさゆうされやすいさいえねにとって、",
+        "role": "modifier",
+        "label": "对象条件"
+      },
+      {
+        "id": "s2",
+        "text": "大容量蓄電池の技術革新は",
+        "reading": "だいようりょうちくでんちのぎじゅつかくしんは",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "安定供給を実現するための",
+        "reading": "あんていきょうきゅうをじつげんするための",
+        "role": "modifier",
+        "label": "目的修饰"
+      },
+      {
+        "id": "s4",
+        "text": "最大の鍵を握っている。",
+        "reading": "さいだいのかぎをにぎっている。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "大容量蓄電池の技術革新は 最大の鍵を握っている。",
+    "translation": "对受天气影响的可再生能源而言，大容量蓄电池革新是稳定供电的最大关键。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "蓄电池革新是稳定供电的关键",
+        "correct": true,
+        "feedback": "精准！主干为「大容量蓄電池の技術革新は 最大の鍵を握っている。」。"
+      },
+      {
+        "text": "天气不影响太阳能发电",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "无需任何储能技术",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-31",
+    "level": "N2",
+    "ruleTag": "syntax_n2_stage2",
+    "title": "心理专栏：失败的价值",
+    "hint": "剥离对比陈述，抓出最终定义。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "避けるべき汚点として恐れられがちな失敗だが、",
+        "reading": "さけるべきおてんとしておそれられがちなしっぱいだが、",
+        "role": "modifier",
+        "label": "让步从句"
+      },
+      {
+        "id": "s2",
+        "text": "次の一歩を修正するための",
+        "reading": "つぎのいっぽをしゅうせいするための",
+        "role": "core",
+        "label": "定语"
+      },
+      {
+        "id": "s3",
+        "text": "最も誠実なデータであると捉え直せば、",
+        "reading": "もっともせいじつなでーたであるととらえなおせば、",
+        "role": "modifier",
+        "label": "条件状语"
+      },
+      {
+        "id": "s4",
+        "text": "挑戦への恐怖は大きく和らぐ。",
+        "reading": "ちょうせんへのきょうふはおおきくやわらぐ。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "次の一歩を修正するための 挑戦への恐怖は大きく和らぐ。",
+    "translation": "若将常被视为污点的失败重新理解为修正的数据，挑战的恐惧便会减轻。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "重塑对失败的认知能减轻恐惧",
+        "correct": true,
+        "feedback": "精准！主干为「次の一歩を修正するための 挑戦への恐怖は大きく和らぐ。」。"
+      },
+      {
+        "text": "失败永远不可原谅",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "最好彻底放弃挑战",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-32",
+    "level": "N1",
+    "ruleTag": "syntax_n1_stage2",
+    "title": "古典文论：物哀之美",
+    "hint": "剥离双重否定修饰，直达美学本质。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "単なる感傷や無常観の吐露と片付けることなく、",
+        "reading": "たんなるかんしょうやむじょうかんのとろとかたづけることなく、",
+        "role": "modifier",
+        "label": "否定伴随"
+      },
+      {
+        "id": "s2",
+        "text": "揺れ動く人の心にそっと寄り添う",
+        "reading": "ゆれうごくひとのこころにそっとよりそう",
+        "role": "core",
+        "label": "定语"
+      },
+      {
+        "id": "s3",
+        "text": "繊細な共感の営みこそを",
+        "reading": "せんさいなきょうかんのいとなみこそを",
+        "role": "modifier",
+        "label": "强调宾语"
+      },
+      {
+        "id": "s4",
+        "text": "「もののあはれ」の真髄と呼ぶべきである。",
+        "reading": "もののあはれのしんずいとよぶべきである。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "揺れ動く人の心にそっと寄り添う 「もののあはれ」の真髄と呼ぶべきである。",
+    "translation": "切莫将其草率归结为感伤，贴近摇曳人心的细腻共情才是“物哀”真髓。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "细腻共情才是物哀真髓",
+        "correct": true,
+        "feedback": "精准！主干为「揺れ動く人の心にそっと寄り添う 「もののあはれ」の真髄と呼ぶべきである。」。"
+      },
+      {
+        "text": "物哀只是绝望的哀叹",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "应彻底摒弃共情",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-33",
+    "level": "N1",
+    "ruleTag": "syntax_n1_stage2",
+    "title": "法哲学论：程序正义",
+    "hint": "剥离让步铺垫，抓准制度根本。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "たとえ結論そのものが妥当に映るとしても、",
+        "reading": "たとえけつろんそのものがだとうにうつるとしても、",
+        "role": "modifier",
+        "label": "让步假设"
+      },
+      {
+        "id": "s2",
+        "text": "適正な手続きを踏まない判断を",
+        "reading": "てきせいなてつづきをふまないはんだんを",
+        "role": "core",
+        "label": "定语宾语"
+      },
+      {
+        "id": "s3",
+        "text": "一度でも容認すれば",
+        "reading": "いちどでもようにんすれば",
+        "role": "modifier",
+        "label": "假定条件"
+      },
+      {
+        "id": "s4",
+        "text": "法の支配の根幹は容易に揺らぎかねない。",
+        "reading": "ほうのしはいのこんかんはよういにゆらぎかねない。",
+        "role": "core",
+        "label": "核心论断"
+      }
+    ],
+    "coreSummary": "適正な手続きを踏まない判断を 法の支配の根幹は容易に揺らぎかねない。",
+    "translation": "即便结论看似妥当，只要哪怕一次容许跳过正当程序，法治根基便易动摇。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "容忍程序缺失会动摇法治根基",
+        "correct": true,
+        "feedback": "精准！主干为「適正な手続きを踏まない判断を 法の支配の根幹は容易に揺らぎかねない。」。"
+      },
+      {
+        "text": "结果好可以无视一切程序",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "正当程序纯属多余",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-34",
+    "level": "N1",
+    "ruleTag": "syntax_n1_stage2",
+    "title": "思想随笔：余地与创造",
+    "hint": "剥离否定前置，提炼「にほかならない」。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "無駄を一切排した効率至上の設計では得難い",
+        "reading": "むだをいっさいはいしたこうりつしじょうのせっけいではえがたい",
+        "role": "modifier",
+        "label": "定语修饰"
+      },
+      {
+        "id": "s2",
+        "text": "偶然の出会いを生む余白こそが、",
+        "reading": "ぐうぜんのであいをうむよはくこそが、",
+        "role": "core",
+        "label": "强调主语"
+      },
+      {
+        "id": "s3",
+        "text": "新たな創造性を育む",
+        "reading": "あらたなそうぞうせいをはぐくむ",
+        "role": "modifier",
+        "label": "定语"
+      },
+      {
+        "id": "s4",
+        "text": "豊饒な土壌にほかならない。",
+        "reading": "ほうじょうなどじょうにほかならない。",
+        "role": "core",
+        "label": "N1断定谓语"
+      }
+    ],
+    "coreSummary": "偶然の出会いを生む余白こそが、 豊饒な土壌にほかならない。",
+    "translation": "效率至上设计难以获得的留白，正是孕育新创造力的丰饶土壤。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "留白正是孕育创造力的土壤",
+        "correct": true,
+        "feedback": "精准！主干为「偶然の出会いを生む余白こそが、 豊饒な土壌にほかならない。」。"
+      },
+      {
+        "text": "必须消灭所有留白",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "效率越高创意越强",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-35",
+    "level": "N1",
+    "ruleTag": "syntax_n1_stage2",
+    "title": "史学考证：史料批判",
+    "hint": "剥离前提限定，锁定治史准则。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "残された文献が当時の権力者によって編纂された以上、",
+        "reading": "のこされたぶんけんがとうじのけんりょくしゃによってへんさんされたいじょう、",
+        "role": "modifier",
+        "label": "前提状语"
+      },
+      {
+        "id": "s2",
+        "text": "そこに記された記述を",
+        "reading": "そこにしるされたきじゅつを",
+        "role": "core",
+        "label": "宾语"
+      },
+      {
+        "id": "s3",
+        "text": "無批判に鵜呑みにすることは",
+        "reading": "むひはんにうのみにすることは",
+        "role": "modifier",
+        "label": "核心主语"
+      },
+      {
+        "id": "s4",
+        "text": "歴史家として厳に慎まざるを得ない。",
+        "reading": "れきしかとしてげんにつつしまざるをえない。",
+        "role": "core",
+        "label": "N1谓语"
+      }
+    ],
+    "coreSummary": "そこに記された記述を 歴史家として厳に慎まざるを得ない。",
+    "translation": "既然文献由当权者编纂，史家不得不严格避免盲目全盘照收。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "史家不得不避免盲信官方文献",
+        "correct": true,
+        "feedback": "精准！主干为「そこに記された記述を 歴史家として厳に慎まざるを得ない。」。"
+      },
+      {
+        "text": "古籍记载必定绝对客观",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "无需做史料核查",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-36",
+    "level": "N1",
+    "ruleTag": "syntax_n1_stage2",
+    "title": "宏观经济：长期投资",
+    "hint": "剥离对比干扰，锁定根本约束。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "四半期ごとの短期業績にのみ目を奪われていては、",
+        "reading": "しはんきごとのたんきぎょうせきにのみめをうばわれていては、",
+        "role": "modifier",
+        "label": "条件状语"
+      },
+      {
+        "id": "s2",
+        "text": "数十年先を見据えた基盤研究への",
+        "reading": "すうじゅうねんさきをみすえたきばんけんきゅうへの",
+        "role": "core",
+        "label": "定语"
+      },
+      {
+        "id": "s3",
+        "text": "大胆な資源配分は",
+        "reading": "だいたんなしげんはいぶんは",
+        "role": "modifier",
+        "label": "主语"
+      },
+      {
+        "id": "s4",
+        "text": "到底望むべくもない。",
+        "reading": "とうていのぞむべくもない。",
+        "role": "core",
+        "label": "N1否定谓语"
+      }
+    ],
+    "coreSummary": "数十年先を見据えた基盤研究への 到底望むべくもない。",
+    "translation": "若只盯住季度短期业绩，对着眼数十年的基础研究投入根本无从谈起。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "沉迷短期业绩难以开展基础研究",
+        "correct": true,
+        "feedback": "精准！主干为「数十年先を見据えた基盤研究への 到底望むべくもない。」。"
+      },
+      {
+        "text": "短期指标自然带来基础突破",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "无需长期资源规划",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-37",
+    "level": "N1",
+    "ruleTag": "syntax_n1_stage2",
+    "title": "建筑美学：光与影",
+    "hint": "剥离递进铺垫，直达阴翳赞颂。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "隈なく照らし出された明るさよりも、",
+        "reading": "くまなくてらしだされたあかるさよりも、",
+        "role": "modifier",
+        "label": "比较状语"
+      },
+      {
+        "id": "s2",
+        "text": "障子越しに柔らかに差し込む淡い陰翳こそが、",
+        "reading": "しょうじごしにやわらかにさしこむあわいいんえいこそが、",
+        "role": "core",
+        "label": "强调主语"
+      },
+      {
+        "id": "s3",
+        "text": "空間に静謐な奥行きを与えるものだと",
+        "reading": "くうかんにせいひつなおくゆきをあたえるものだと",
+        "role": "modifier",
+        "label": "内容引用"
+      },
+      {
+        "id": "s4",
+        "text": "古来の美意識は語り継いできた。",
+        "reading": "こらいのびいしきはかたりついできた。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "障子越しに柔らかに差し込む淡い陰翳こそが、 古来の美意識は語り継いできた。",
+    "translation": "比起通亮照明，透过障子纸的柔和阴翳赋予空间静谧深邃，是古来美学。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "柔和阴翳赋予空间静谧深度",
+        "correct": true,
+        "feedback": "精准！主干为「障子越しに柔らかに差し込む淡い陰翳こそが、 古来の美意識は語り継いできた。」。"
+      },
+      {
+        "text": "古人最厌恶障子与阴影",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "越刺眼空间越高级",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-38",
+    "level": "N1",
+    "ruleTag": "syntax_n1_stage2",
+    "title": "环境伦理：代际公平",
+    "hint": "剥离修饰从句，抓核心警示。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "現世代の利便のみを優先して資源を食いつぶす行為は、",
+        "reading": "げんせだいのりべんのみをゆうせんしてしげんをくいつぶすこういは、",
+        "role": "modifier",
+        "label": "主语"
+      },
+      {
+        "id": "s2",
+        "text": "まだ声を持たぬ未来の世代に対する",
+        "reading": "まだこえをもたぬみらいのせだいにたいする",
+        "role": "core",
+        "label": "定语"
+      },
+      {
+        "id": "s3",
+        "text": "回復困難な背信に",
+        "reading": "かいふくこんなんなはいしんに",
+        "role": "modifier",
+        "label": "定位"
+      },
+      {
+        "id": "s4",
+        "text": "他ならないと言わざるを得ない。",
+        "reading": "ほかならないといわざるをえない。",
+        "role": "core",
+        "label": "N1谓语"
+      }
+    ],
+    "coreSummary": "まだ声を持たぬ未来の世代に対する 他ならないと言わざるを得ない。",
+    "translation": "只顾当代便利而耗尽资源，不得不说正是对未来世代难以挽回的背叛。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "过度耗资是对未来世代的背叛",
+        "correct": true,
+        "feedback": "精准！主干为「まだ声を持たぬ未来の世代に対する 他ならないと言わざるを得ない。」。"
+      },
+      {
+        "text": "未来世代与当代无关",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "应当尽快用光全部资源",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-39",
+    "level": "N1",
+    "ruleTag": "syntax_n1_stage2",
+    "title": "语言学论：译事之难",
+    "hint": "剥离让步修饰，提取核心论断。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "どれほど緻密な逐語訳を試みようとも、",
+        "reading": "どれほどちみつなちくごやくをこころみようとも、",
+        "role": "modifier",
+        "label": "让步条件"
+      },
+      {
+        "id": "s2",
+        "text": "語感の陰影や文化的な含意までをも",
+        "reading": "ごかんのいんえいやぶんかてきながんいまでをも",
+        "role": "core",
+        "label": "宾语"
+      },
+      {
+        "id": "s3",
+        "text": "余すところなく別言語へ移し替えることは",
+        "reading": "あますところなくべつげんごへうつしかえることは",
+        "role": "modifier",
+        "label": "主语"
+      },
+      {
+        "id": "s4",
+        "text": "至難の業である。",
+        "reading": "しなんのわざである。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "語感の陰影や文化的な含意までをも 至難の業である。",
+    "translation": "无论尝试多么精密的直译，将语感阴影与文化含意悉数移译仍极其困难。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "完整移译语感与文化含意极其困难",
+        "correct": true,
+        "feedback": "精准！主干为「語感の陰影や文化的な含意までをも 至難の業である。」。"
+      },
+      {
+        "text": "直译能100%还原所有语感",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "文化差异不影响翻译",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-40",
+    "level": "N1",
+    "ruleTag": "syntax_n1_stage2",
+    "title": "社会制度：匿名网络",
+    "hint": "剥离双层定语，抓住治理原则。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "表現の自由を委縮させぬよう配慮しつつも、",
+        "reading": "ひょうげんのじゆうをいしゅくさせぬようはいりょしつつも、",
+        "role": "modifier",
+        "label": "让步状语"
+      },
+      {
+        "id": "s2",
+        "text": "他者の尊厳を著しく傷つける悪質な中傷に対しては",
+        "reading": "たしゃのそんげんをいちじるしくきずつけるあくしつなちゅうしょうにたいしては",
+        "role": "core",
+        "label": "对象"
+      },
+      {
+        "id": "s3",
+        "text": "実効性ある抑止措置を",
+        "reading": "じっこうせいあるよくしそちを",
+        "role": "modifier",
+        "label": "宾语"
+      },
+      {
+        "id": "s4",
+        "text": "講じざるを得ない局面に来ている。",
+        "reading": "こうじざるをえないきょくめんにきている。",
+        "role": "core",
+        "label": "N1谓语"
+      }
+    ],
+    "coreSummary": "他者の尊厳を著しく傷つける悪質な中傷に対しては 講じざるを得ない局面に来ている。",
+    "translation": "在顾及表达自由的同时，对严重伤害尊严的恶意中伤已到了必须采取对策的局面。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "对恶意中伤必须采取有效措施",
+        "correct": true,
+        "feedback": "精准！主干为「他者の尊厳を著しく傷つける悪質な中傷に対しては 講じざるを得ない局面に来ている。」。"
+      },
+      {
+        "text": "应当完全放任恶意中伤",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "直接废除全部言论自由",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-41",
+    "level": "N1",
+    "ruleTag": "syntax_n1_stage2",
+    "title": "文艺评论：共鸣机制",
+    "hint": "剥离定语从句，抓核心洞察。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "時代も国境も遠く隔たった古典が今なお読み継がれるのは、",
+        "reading": "じだいもこっきょうもとおくへだたったこてんがいまなおよみつがれるのは、",
+        "role": "modifier",
+        "label": "主语从句"
+      },
+      {
+        "id": "s2",
+        "text": "人間の根源的な喜びや葛藤を",
+        "reading": "にんげんのこんげんてきなよろこびやかっとうを",
+        "role": "core",
+        "label": "宾语"
+      },
+      {
+        "id": "s3",
+        "text": "飾らぬ筆致で鋭く描き出している",
+        "reading": "かざらぬひっちでするどくえがきだしている",
+        "role": "modifier",
+        "label": "定语"
+      },
+      {
+        "id": "s4",
+        "text": "からに他ならない。",
+        "reading": "からにほかならない。",
+        "role": "core",
+        "label": "N1断定谓语"
+      }
+    ],
+    "coreSummary": "人間の根源的な喜びや葛藤を からに他ならない。",
+    "translation": "跨越时空的古典至今传诵，正因它以朴实笔触锐利描绘了人性根源的喜怒葛藤。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "古典描绘了人性根源的喜悦与葛藤",
+        "correct": true,
+        "feedback": "精准！主干为「人間の根源的な喜びや葛藤を からに他ならない。」。"
+      },
+      {
+        "text": "古典只因文字华丽难懂",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "现代人早已不读古典",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-42",
+    "level": "N1",
+    "ruleTag": "syntax_n1_stage2",
+    "title": "公共卫生：预防视角",
+    "hint": "剥离时间限定，锁定资源重心。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "危機が顕在化してから場当たり的に対処するよりも、",
+        "reading": "ききがけんざいかしてからばあたりてきにたいしょするよりも、",
+        "role": "modifier",
+        "label": "比较状语"
+      },
+      {
+        "id": "s2",
+        "text": "平時より地道な観測網を築き上げておくことこそが、",
+        "reading": "へいじよりじみちなかんそくもうをきずきあげておくことこそが、",
+        "role": "core",
+        "label": "强调主语"
+      },
+      {
+        "id": "s3",
+        "text": "結果的に社会全体の損失を",
+        "reading": "けっかてきにしゃかいぜんたいのそんしつを",
+        "role": "modifier",
+        "label": "宾语"
+      },
+      {
+        "id": "s4",
+        "text": "最小限に食い止める。",
+        "reading": "さいしょうげんにくいとめる。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "平時より地道な観測網を築き上げておくことこそが、 最小限に食い止める。",
+    "translation": "比起危机爆发后临时应对，平时构建扎实监测网方能将社会损失降至最低。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "平时建立监测网能把损失降到最低",
+        "correct": true,
+        "feedback": "精准！主干为「平時より地道な観測網を築き上げておくことこそが、 最小限に食い止める。」。"
+      },
+      {
+        "text": "事后补救比预防更省成本",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "监测网络毫无用处",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-43",
+    "level": "N1",
+    "ruleTag": "syntax_n1_stage2",
+    "title": "哲学辨析：常识之罠",
+    "hint": "剥离让步铺垫，直达批判要点。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "誰もが疑いも抱かずに受け入れてきた通念であっても、",
+        "reading": "だれもうたがいもいだかずにうけいれてきたつうねんであっても、",
+        "role": "modifier",
+        "label": "让步主语"
+      },
+      {
+        "id": "s2",
+        "text": "時代の前提が静かに変質したのちには、",
+        "reading": "じだいのぜんていがしずかにへんしつしたのちには、",
+        "role": "core",
+        "label": "时间条件"
+      },
+      {
+        "id": "s3",
+        "text": "かえって的確な判断を曇らせる",
+        "reading": "かえっててきかくなはんだんをくもらせる",
+        "role": "modifier",
+        "label": "定语"
+      },
+      {
+        "id": "s4",
+        "text": "桎梏へと転じかねない。",
+        "reading": "しっこくへとてんじかねない。",
+        "role": "core",
+        "label": "N1谓语"
+      }
+    ],
+    "coreSummary": "時代の前提が静かに変質したのちには、 桎梏へと転じかねない。",
+    "translation": "即便人人深信不疑的通念，在时代前提质变后也可能沦为蒙蔽判断的枷锁。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "通念可能随时代变迁沦为枷锁",
+        "correct": true,
+        "feedback": "精准！主干为「時代の前提が静かに変質したのちには、 桎梏へと転じかねない。」。"
+      },
+      {
+        "text": "常识永远绝对正确",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "无需重新审视既有观念",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-44",
+    "level": "N1",
+    "ruleTag": "syntax_n1_stage2",
+    "title": "工艺论考：継承与革新",
+    "hint": "剥离否定对照，明确真正的传承。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "形だけを忠実に模倣し続けることは保存であっても、",
+        "reading": "かたちだけをちゅうじつにもほうしつづけることはほぞんであっても、",
+        "role": "modifier",
+        "label": "让步对照"
+      },
+      {
+        "id": "s2",
+        "text": "時代の息吹を取り込みながら",
+        "reading": "じだいのいぶきをとりこみながら",
+        "role": "core",
+        "label": "伴随状语"
+      },
+      {
+        "id": "s3",
+        "text": "絶えず自らを更新し続ける営みにこそ",
+        "reading": "たえずみずからをこうしんしつづけるいとなみにこそ",
+        "role": "modifier",
+        "label": "强调对象"
+      },
+      {
+        "id": "s4",
+        "text": "伝統の生きた継承が宿る。",
+        "reading": "でんとうのいきたけいしょうがやどる。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "時代の息吹を取り込みながら 伝統の生きた継承が宿る。",
+    "translation": "单纯模仿形式只是保存；融入时代气息不断自我更新才是鲜活的传统传承。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "融入时代不断更新才是活态传承",
+        "correct": true,
+        "feedback": "精准！主干为「時代の息吹を取り込みながら 伝統の生きた継承が宿る。」。"
+      },
+      {
+        "text": "绝不能改变哪怕一丝形式",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "传统必须彻底推翻重来",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-45",
+    "level": "N1",
+    "ruleTag": "syntax_n1_stage2",
+    "title": "外交随笔：对话底线",
+    "hint": "剥离背景修饰，抓住关键姿态。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "互いの利害が真っ向から衝突する困難な局面にあっても、",
+        "reading": "たがいのりがいがまっこうからしょうとつするこんなんなきょくめんにあっても、",
+        "role": "modifier",
+        "label": "让步背景"
+      },
+      {
+        "id": "s2",
+        "text": "対話の窓口そのものを閉じることだけは",
+        "reading": "たいわのまどぐちそのものをとじることだけは",
+        "role": "core",
+        "label": "强调宾语"
+      },
+      {
+        "id": "s3",
+        "text": "いかなる理由があろうとも",
+        "reading": "いかなるりゆうがあろうとも",
+        "role": "modifier",
+        "label": "绝对条件"
+      },
+      {
+        "id": "s4",
+        "text": "避けねばならぬ。",
+        "reading": "さけねばならぬ。",
+        "role": "core",
+        "label": "N1古语谓语"
+      }
+    ],
+    "coreSummary": "対話の窓口そのものを閉じることだけは 避けねばならぬ。",
+    "translation": "即便利害正面冲突，无论有何理由都必须避免彻底关闭对话窗口。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "绝不能关闭对话窗口",
+        "correct": true,
+        "feedback": "精准！主干为「対話の窓口そのものを閉じることだけは 避けねばならぬ。」。"
+      },
+      {
+        "text": "一旦冲突立刻断绝交流",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "对话只适用于没有分歧时",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  },
+  {
+    "id": "surg-s2-46",
+    "level": "N1",
+    "ruleTag": "syntax_n1_stage2",
+    "title": "美学终章：无声胜有声",
+    "hint": "剥离长定语，锁定最终命题。",
+    "segments": [
+      {
+        "id": "s1",
+        "text": "耳を聾する喧騒のなかに身を置くほどに、",
+        "reading": "みみをろうするけんそうのなかにみをおくほどに、",
+        "role": "modifier",
+        "label": "程度状语"
+      },
+      {
+        "id": "s2",
+        "text": "一瞬だけ訪れる深い静寂が",
+        "reading": "いっしゅんだけおとずれるふかいせいじゃくが",
+        "role": "core",
+        "label": "主语"
+      },
+      {
+        "id": "s3",
+        "text": "人間の研ぎ澄まされた感性を",
+        "reading": "にんげんのとぎすまされたかんせいを",
+        "role": "modifier",
+        "label": "宾语"
+      },
+      {
+        "id": "s4",
+        "text": "鮮烈に呼び覚ますのである。",
+        "reading": "せんれつによびさますのである。",
+        "role": "core",
+        "label": "核心谓语"
+      }
+    ],
+    "coreSummary": "一瞬だけ訪れる深い静寂が 鮮烈に呼び覚ますのである。",
+    "translation": "越置身于震耳喧嚣之中，那一瞬降临的深邃静寂越能鲜明唤醒敏锐感性。",
+    "question": "剥离修饰从句后，全句最核心的命题是？",
+    "options": [
+      {
+        "text": "短暂静寂鲜明唤醒人的感性",
+        "correct": true,
+        "feedback": "精准！主干为「一瞬だけ訪れる深い静寂が 鮮烈に呼び覚ますのである。」。"
+      },
+      {
+        "text": "喧嚣比静寂更能沉淀感性",
+        "correct": false,
+        "feedback": "这是干扰误读，请重新核对高亮主干与句尾谓语！"
+      },
+      {
+        "text": "人类感知不到静寂",
+        "correct": false,
+        "feedback": "与原文修饰关系相反，注意日语结论永远在句尾！"
+      }
+    ]
+  }
+]

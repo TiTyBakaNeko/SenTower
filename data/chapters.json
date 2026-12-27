@@ -1,0 +1,1244 @@
+[
+  {
+    "id": "ch0",
+    "index": 0,
+    "code": "00",
+    "level": "假名入门",
+    "title": "假名试炼谷",
+    "jp_title": "かな試練谷",
+    "subtitle": "零基础启蒙 · 清浊拗促音与东京高低音调",
+    "theme_color": "#5DA8CF",
+    "accent_color": "#F391B1",
+    "stages": [
+      {
+        "id": "st-0-1",
+        "kind": "kana",
+        "mode": "kana_build",
+        "title": "平假名 · あ〜さ行",
+        "level": "假名入门",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "结合汉字草书字源联想记忆，一眼认出假名轮廓。",
+          "key_points": [
+            "あ(安)",
+            "い(以)",
+            "か(加)",
+            "さ(左)"
+          ]
+        }
+      },
+      {
+        "id": "st-0-2",
+        "kind": "kana",
+        "mode": "kana_build",
+        "title": "平假名 · た〜は行",
+        "level": "假名入门",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "注意「ち」像5，「つ」像海浪弧线，「は」尾端打结。",
+          "key_points": [
+            "た(太)",
+            "ち(知)",
+            "つ(川)",
+            "は(波)"
+          ]
+        }
+      },
+      {
+        "id": "st-0-3",
+        "kind": "kana",
+        "mode": "kana_build",
+        "title": "平假名 · ま〜ん行",
+        "level": "假名入门",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "「る」末尾打圈，「ろ」不打圈；「ん」收束鼻音。",
+          "key_points": [
+            "ま(末)",
+            "め(女)",
+            "る(留)",
+            "ろ(呂)"
+          ]
+        }
+      },
+      {
+        "id": "st-0-4",
+        "kind": "kana",
+        "mode": "kana_build",
+        "title": "片假名核心辨识",
+        "level": "假名入门",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "片假名取自汉字偏旁部首，多用于外来语与强调。",
+          "key_points": [
+            "ア(阿)",
+            "イ(伊)",
+            "カ(加)",
+            "シ/ツ区分"
+          ]
+        }
+      },
+      {
+        "id": "st-0-5",
+        "kind": "kana",
+        "mode": "dakuten",
+        "title": "浊音与半浊音锻印",
+        "level": "假名入门",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "「゛」让清音变浊（k→g/s→z/t→d/h→b）；「゜」仅用于は行变p。",
+          "key_points": [
+            "が/ぎ",
+            "ざ/じ",
+            "だ/で",
+            "ぱ/ぴ"
+          ]
+        }
+      },
+      {
+        "id": "st-0-6",
+        "kind": "kana",
+        "mode": "yoon",
+        "title": "小拗音共振工坊",
+        "level": "假名入门",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "い段假名＋小「ゃ/ゅ/ょ」拼作一拍，绝不能读成两拍。",
+          "key_points": [
+            "きゃ(kya)",
+            "しゃ(sha)",
+            "ちゃ(cha)",
+            "りょ(ryo)"
+          ]
+        }
+      },
+      {
+        "id": "st-0-7",
+        "kind": "kana",
+        "mode": "pitch",
+        "title": "促音与长音节奏感",
+        "level": "假名入门",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "促音「っ」占满一拍停顿；长音拉长一拍，语义完全不同。",
+          "key_points": [
+            "きって(邮票)",
+            "きて(来)",
+            "おばさん(阿姨)",
+            "おばあさん(奶奶)"
+          ]
+        }
+      },
+      {
+        "id": "st-0-8",
+        "kind": "kana",
+        "mode": "pitch",
+        "title": "【精英】0/1型最小对立对",
+        "level": "假名入门",
+        "is_elite": true,
+        "is_boss": false,
+        "target_count": 5,
+        "briefing": {
+          "tip": "①型首拍高起骤降（雨），⓪型低起高平不降（糖）。",
+          "key_points": [
+            "雨(H-L)",
+            "飴(L-H)",
+            "箸(H-L)",
+            "橋(L-H)"
+          ]
+        }
+      },
+      {
+        "id": "st-0-9",
+        "kind": "kana",
+        "mode": "pitch",
+        "title": "【精英】三拍词音调核巡礼",
+        "level": "假名入门",
+        "is_elite": true,
+        "is_boss": false,
+        "target_count": 5,
+        "briefing": {
+          "tip": "②型中高（低-高-低），①型头高（高-低-低），⓪型平板（低-高-高）。",
+          "key_points": [
+            "心(L-H-L)",
+            "桜(L-H-H)",
+            "命(H-L-L)",
+            "電車(L-H-H)"
+          ]
+        }
+      },
+      {
+        "id": "st-0-10",
+        "kind": "kana",
+        "mode": "pitch",
+        "title": "试炼谷终极 Boss 战",
+        "level": "假名入门",
+        "is_elite": false,
+        "is_boss": true,
+        "target_count": 6,
+        "briefing": {
+          "tip": "综合检验清浊拗音与东京音调盲听破盾实力！",
+          "key_points": [
+            "头高①",
+            "中高②",
+            "尾高③",
+            "平板⓪"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "ch1",
+    "index": 1,
+    "code": "01",
+    "level": "N5",
+    "title": "N5 朝露林道",
+    "jp_title": "朝露の林道",
+    "subtitle": "日常基石 · 五段/一段音便、形容词与基础格助词",
+    "theme_color": "#4B9E6D",
+    "accent_color": "#FFD56B",
+    "stages": [
+      {
+        "id": "st-1-1",
+        "kind": "kana",
+        "mode": "pitch",
+        "title": "三拍日常词盲听",
+        "level": "N5",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "先闭眼听高低跃迁，用音阶曲线还原每一拍 H/L。",
+          "key_points": [
+            "天気(H-L-L)",
+            "卵(L-H-L)",
+            "言葉(L-H-H)"
+          ]
+        }
+      },
+      {
+        "id": "st-1-2",
+        "kind": "morph",
+        "mode": "te",
+        "title": "五段う・つ・る促音变",
+        "level": "N5",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "口诀：う・つ・る → 促音「っ」＋て／た；特例「行く→行って」！",
+          "key_points": [
+            "買う→買って",
+            "待つ→待って",
+            "取る→取って",
+            "行く→行って"
+          ]
+        },
+        "forms": [
+          "te",
+          "ta"
+        ]
+      },
+      {
+        "id": "st-1-3",
+        "kind": "morph",
+        "mode": "te",
+        "title": "五段く・ぐ・む・ぶ・ぬ音便",
+        "level": "N5",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "く→いて、ぐ→いで、む・ぶ・ぬ→んで，す→して。",
+          "key_points": [
+            "書く→書いて",
+            "泳ぐ→泳いで",
+            "読む→読んで",
+            "話す→話して"
+          ]
+        },
+        "forms": [
+          "te",
+          "ta"
+        ]
+      },
+      {
+        "id": "st-1-4",
+        "kind": "morph",
+        "mode": "masu",
+        "title": "一段与カ/サ变礼貌体",
+        "level": "N5",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "一段直接去る＋ます；来る读きます；する变します。",
+          "key_points": [
+            "食べる→食べます",
+            "見る→見ます",
+            "来る→来ます",
+            "勉強する→します"
+          ]
+        },
+        "forms": [
+          "masu",
+          "nai"
+        ]
+      },
+      {
+        "id": "st-1-5",
+        "kind": "morph",
+        "mode": "adverb",
+        "title": "い/な形容词全变形",
+        "level": "N5",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "い形容词去い加くない/かった/く；「いい」须还原原型「よい」。",
+          "key_points": [
+            "高い→高くない",
+            "いい→よかった",
+            "静か→静かに",
+            "きれい→きれいで"
+          ]
+        },
+        "forms": [
+          "nai",
+          "ta",
+          "te",
+          "adverb"
+        ]
+      },
+      {
+        "id": "st-1-6",
+        "kind": "syntax",
+        "mode": "grammar",
+        "title": "核心格助词 は/が/を/に/で",
+        "level": "N5",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "は提示主题，が标示主语；に表目的地/时间点，で表动作场所。",
+          "key_points": [
+            "私は学生です",
+            "電車で行きます",
+            "七時に起きます"
+          ]
+        }
+      },
+      {
+        "id": "st-1-7",
+        "kind": "syntax",
+        "mode": "grammar",
+        "title": "日常请求与进行时",
+        "level": "N5",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "て形＋ください表请求，て形＋いる表正在进行或结果状态。",
+          "key_points": [
+            "てください",
+            "ている",
+            "てはいけない"
+          ]
+        }
+      },
+      {
+        "id": "st-1-8",
+        "kind": "morph",
+        "mode": "te",
+        "title": "【精英】音便混战与ない形",
+        "level": "N5",
+        "is_elite": true,
+        "is_boss": false,
+        "target_count": 5,
+        "briefing": {
+          "tip": "警惕「う→わ」未然形（買わない）以及「行く」促音特例！",
+          "key_points": [
+            "買う→買わない",
+            "行く→行った",
+            "死ぬ→死んで"
+          ]
+        },
+        "forms": [
+          "te",
+          "ta",
+          "nai"
+        ]
+      },
+      {
+        "id": "st-1-9",
+        "kind": "syntax",
+        "mode": "grammar",
+        "title": "【精英】朝露镇生活接续",
+        "level": "N5",
+        "is_elite": true,
+        "is_boss": false,
+        "target_count": 5,
+        "briefing": {
+          "tip": "综合考察存在句、比较句与愿望表达（～たい）。",
+          "key_points": [
+            "～があります",
+            "～より～",
+            "～たいです"
+          ]
+        }
+      },
+      {
+        "id": "st-1-10",
+        "kind": "syntax",
+        "mode": "grammar",
+        "title": "朝露林道 Boss 试炼",
+        "level": "N5",
+        "is_elite": false,
+        "is_boss": true,
+        "target_count": 6,
+        "briefing": {
+          "tip": "迎战三波混战：音调破盾 → 音便连招 → 语法综合绝杀！",
+          "key_points": [
+            "五段音便",
+            "形容词",
+            "基础格助词"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "ch2",
+    "index": 2,
+    "code": "02",
+    "level": "N4",
+    "title": "N4 樱风学园塔",
+    "jp_title": "桜風学園塔",
+    "subtitle": "表达跃迁 · 可能/意向/假一段陷阱与敬语入门",
+    "theme_color": "#E8729D",
+    "accent_color": "#5DA8CF",
+    "stages": [
+      {
+        "id": "st-2-1",
+        "kind": "morph",
+        "mode": "potential",
+        "title": "可能形 · 能够…",
+        "level": "N4",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "五段改え段＋る；一段去る＋られる；する→できる。",
+          "key_points": [
+            "書く→書ける",
+            "食べる→食べられる",
+            "来る→来られる",
+            "する→できる"
+          ]
+        },
+        "forms": [
+          "potential"
+        ]
+      },
+      {
+        "id": "st-2-2",
+        "kind": "morph",
+        "mode": "volitional",
+        "title": "意向形 · …吧",
+        "level": "N4",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "五段改お段＋う；一段去る＋よう；する→しよう。",
+          "key_points": [
+            "行く→行こう",
+            "食べる→食べよう",
+            "来る→来よう"
+          ]
+        },
+        "forms": [
+          "volitional"
+        ]
+      },
+      {
+        "id": "st-2-3",
+        "kind": "morph",
+        "mode": "ba",
+        "title": "假定ば形与命令形",
+        "level": "N4",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "五段改え段＋ば；一段去る＋れば；命令形一段加ろ。",
+          "key_points": [
+            "読めば",
+            "食べれば",
+            "来れば",
+            "食べろ"
+          ]
+        },
+        "forms": [
+          "ba",
+          "imperative"
+        ]
+      },
+      {
+        "id": "st-2-4",
+        "kind": "morph",
+        "mode": "te",
+        "title": "假一段五段陷阱特训",
+        "level": "N4",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "「帰る/走る/切る/知る/蹴る」虽以る结尾但都是五段！",
+          "key_points": [
+            "帰る→帰って",
+            "走る→走って",
+            "切る→切って",
+            "知る→知って"
+          ]
+        },
+        "forms": [
+          "te",
+          "nai",
+          "masu"
+        ]
+      },
+      {
+        "id": "st-2-5",
+        "kind": "morph",
+        "mode": "passive",
+        "title": "被动与使役形初探",
+        "level": "N4",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "五段あ段＋れる（被动）/せる（使役）；一段加られる/させる。",
+          "key_points": [
+            "書かれる",
+            "食べさせる",
+            "される",
+            "させる"
+          ]
+        },
+        "forms": [
+          "passive",
+          "causative"
+        ]
+      },
+      {
+        "id": "st-2-6",
+        "kind": "syntax",
+        "mode": "grammar",
+        "title": "授受动词 あげる/くれる/もらう",
+        "level": "N4",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "我方给别人用あげる，别人给我用くれる，请别人做用てもらう。",
+          "key_points": [
+            "～てあげる",
+            "～てくれる",
+            "～てもらう"
+          ]
+        }
+      },
+      {
+        "id": "st-2-7",
+        "kind": "keigo",
+        "mode": "keigo",
+        "title": "职场与校园敬语入门",
+        "level": "N4",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "分清动作主体！上司动作用尊他（ご覧になる），自己用自谦（拝見する）。",
+          "key_points": [
+            "ご覧になる",
+            "拝見する",
+            "いらっしゃる",
+            "申します"
+          ]
+        }
+      },
+      {
+        "id": "st-2-8",
+        "kind": "morph",
+        "mode": "potential",
+        "title": "【精英】多形态急速连招",
+        "level": "N4",
+        "is_elite": true,
+        "is_boss": false,
+        "target_count": 5,
+        "briefing": {
+          "tip": "在可能/意向/假定/假一段之间快速切换不翻车。",
+          "key_points": [
+            "帰れる",
+            "走ろう",
+            "来れば",
+            "できれば"
+          ]
+        },
+        "forms": [
+          "potential",
+          "volitional",
+          "ba",
+          "te"
+        ]
+      },
+      {
+        "id": "st-2-9",
+        "kind": "keigo",
+        "mode": "keigo",
+        "title": "【精英】尊他与自谦防混战",
+        "level": "N4",
+        "is_elite": true,
+        "is_boss": false,
+        "target_count": 5,
+        "briefing": {
+          "tip": "严防把尊他语用在自己身上（如对上司说“拝受”而非“召し上がる”）。",
+          "key_points": [
+            "召し上がる",
+            "伺います",
+            "おっしゃる",
+            "存じている"
+          ]
+        }
+      },
+      {
+        "id": "st-2-10",
+        "kind": "syntax",
+        "mode": "grammar",
+        "title": "樱风学园塔 Boss 试炼",
+        "level": "N4",
+        "is_elite": false,
+        "is_boss": true,
+        "target_count": 6,
+        "briefing": {
+          "tip": "突破可能/被动/假一段与敬语入门的综合考核！",
+          "key_points": [
+            "可能/意向",
+            "假一段",
+            "敬语方向"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "ch3",
+    "index": 3,
+    "code": "03",
+    "level": "N3",
+    "title": "N3 银座霓虹线",
+    "jp_title": "銀座電鉄線",
+    "subtitle": "实战桥梁 · 使役被动、敬语交涉、音训与长难句入门",
+    "theme_color": "#3D8FBF",
+    "accent_color": "#F4A938",
+    "stages": [
+      {
+        "id": "st-3-1",
+        "kind": "morph",
+        "mode": "causative_passive",
+        "title": "使役被动 · 被迫…",
+        "level": "N3",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "先变使役再变被动！「す」行五段必须写「させられる」。",
+          "key_points": [
+            "書かせられる",
+            "話させられる",
+            "食べさせられる"
+          ]
+        },
+        "forms": [
+          "causative_passive"
+        ]
+      },
+      {
+        "id": "st-3-2",
+        "kind": "syntax",
+        "mode": "grammar",
+        "title": "中级复合助词 · うちに/おかげで",
+        "level": "N3",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "区分积极原因（おかげで）与消极原因（せいで），把握状态窗口（うちに）。",
+          "key_points": [
+            "～うちに",
+            "～おかげで",
+            "～せいで",
+            "～ばかりに"
+          ]
+        }
+      },
+      {
+        "id": "st-3-3",
+        "kind": "keigo",
+        "mode": "keigo",
+        "title": "职场商务敬语交涉",
+        "level": "N3",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "对外公司绝不给自家上司加さん/様；告别客户不用お疲れ様。",
+          "key_points": [
+            "恐れ入ります",
+            "承りました",
+            "お掛けください"
+          ]
+        }
+      },
+      {
+        "id": "st-3-4",
+        "kind": "kanji",
+        "mode": "kanji",
+        "title": "常用汉字音读/训读切换",
+        "level": "N3",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "同样是「市場」，抽象经济读しじょう，菜市读いちば。",
+          "key_points": [
+            "市場(しじょう)",
+            "流行る(はやる)",
+            "下手(へた)"
+          ]
+        }
+      },
+      {
+        "id": "st-3-5",
+        "kind": "kanji",
+        "mode": "synonym",
+        "title": "高频近义词精细辨析",
+        "level": "N3",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "抓搭配词感：原因「究明」、日程「変更」、兼顾「両立」。",
+          "key_points": [
+            "究明/判明",
+            "感動/感心",
+            "残る/余る"
+          ]
+        }
+      },
+      {
+        "id": "st-3-6",
+        "kind": "syntax",
+        "mode": "surgery",
+        "title": "商务邮件主干剥离",
+        "level": "N3",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "先斩掉修饰「資料」的定语从句，让主语和谓语一眼浮现。",
+          "key_points": [
+            "定语从句",
+            "附带条件",
+            "主谓核心"
+          ]
+        }
+      },
+      {
+        "id": "st-3-7",
+        "kind": "syntax",
+        "mode": "surgery",
+        "title": "通勤与生活公告剖析",
+        "level": "N3",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "区分延迟/停运/变更，直达句尾最终状态。",
+          "key_points": [
+            "遅れて運転",
+            "延期",
+            "変更"
+          ]
+        }
+      },
+      {
+        "id": "st-3-8",
+        "kind": "keigo",
+        "mode": "keigo",
+        "title": "【精英】客户电话应答试炼",
+        "level": "N3",
+        "is_elite": true,
+        "is_boss": false,
+        "target_count": 5,
+        "briefing": {
+          "tip": "综合考验请求、转达、道歉与内外有别的商务礼仪。",
+          "key_points": [
+            "お目通し",
+            "お越しいただく",
+            "お詫び"
+          ]
+        }
+      },
+      {
+        "id": "st-3-9",
+        "kind": "syntax",
+        "mode": "surgery",
+        "title": "【精英】定语丛林连环斩切",
+        "level": "N3",
+        "is_elite": true,
+        "is_boss": false,
+        "target_count": 5,
+        "briefing": {
+          "tip": "连斩两段修饰从句，直击句尾核心事实。",
+          "key_points": [
+            "主语锁定",
+            "原因剥离",
+            "精准译读"
+          ]
+        }
+      },
+      {
+        "id": "st-3-10",
+        "kind": "syntax",
+        "mode": "surgery",
+        "title": "银座霓虹线 Boss 试炼",
+        "level": "N3",
+        "is_elite": false,
+        "is_boss": true,
+        "target_count": 6,
+        "briefing": {
+          "tip": "音训 → 敬语交涉 → 大将军 N3 长难句斩切绝杀！",
+          "key_points": [
+            "音训辨析",
+            "商务敬语",
+            "长难句斩切"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "ch4",
+    "index": 4,
+    "code": "04",
+    "level": "N2",
+    "title": "N2 墨林古书阁",
+    "jp_title": "墨林古書閣",
+    "subtitle": "阅读飞跃 · 书面逻辑接续、音训陷阱与报刊社论剖析",
+    "theme_color": "#4F7D63",
+    "accent_color": "#E6B86A",
+    "stages": [
+      {
+        "id": "st-4-1",
+        "kind": "syntax",
+        "mode": "grammar",
+        "title": "伴随与递进 · に伴い/につれて",
+        "level": "N2",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "「に伴い」偏正式书面变化同步；「にとどまらず」递进铺垫。",
+          "key_points": [
+            "～に伴い",
+            "～につれて",
+            "～にとどまらず"
+          ]
+        }
+      },
+      {
+        "id": "st-4-2",
+        "kind": "syntax",
+        "mode": "grammar",
+        "title": "观点与依据 · をめぐって/を踏まえ",
+        "level": "N2",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "「をめぐって」围绕争点；「を踏まえ」基于事实前提做判断。",
+          "key_points": [
+            "～をめぐって",
+            "～を踏まえ",
+            "～つつある"
+          ]
+        }
+      },
+      {
+        "id": "st-4-3",
+        "kind": "morph",
+        "mode": "passive",
+        "title": "书面复合动词高阶锻造",
+        "level": "N2",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "精准掌握「損なう/補う/担う/及ぼす」等书面五段变形。",
+          "key_points": [
+            "損なわない",
+            "及ばされる",
+            "見直せば"
+          ]
+        },
+        "forms": [
+          "passive",
+          "causative_passive",
+          "ba"
+        ]
+      },
+      {
+        "id": "st-4-4",
+        "kind": "kanji",
+        "mode": "kanji",
+        "title": "高危多音汉字精准狙击",
+        "level": "N2",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "牢记「代替(だいたい)」「重複(ちょうふく)」「相殺(そうさい)」「貼付(ちょうふ)」。",
+          "key_points": [
+            "代替",
+            "重複",
+            "相殺",
+            "貼付"
+          ]
+        }
+      },
+      {
+        "id": "st-4-5",
+        "kind": "kanji",
+        "mode": "synonym",
+        "title": "报刊高频近义词辨析",
+        "level": "N2",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "区分「緻密/精密」「抑える/押さえる」「継承/相続」。",
+          "key_points": [
+            "緻密/精密",
+            "削減/縮小",
+            "露呈"
+          ]
+        }
+      },
+      {
+        "id": "st-4-6",
+        "kind": "keigo",
+        "mode": "keigo",
+        "title": "严防二重敬语与内外混淆",
+        "level": "N2",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "避开「お帰りになられる」误用，分清弊社(自)/貴社・御社(他)。",
+          "key_points": [
+            "添いかねます",
+            "お借りする",
+            "弊社/貴社"
+          ]
+        }
+      },
+      {
+        "id": "st-4-7",
+        "kind": "syntax",
+        "mode": "surgery",
+        "title": "新闻社论论点斩切",
+        "level": "N2",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "先斩背景舞台与递进铺垫，锁住作者真正的死活判断。",
+          "key_points": [
+            "において",
+            "にとどまらず",
+            "死活問題"
+          ]
+        }
+      },
+      {
+        "id": "st-4-8",
+        "kind": "kanji",
+        "mode": "synonym",
+        "title": "【精英】近义词与音训混战",
+        "level": "N2",
+        "is_elite": true,
+        "is_boss": false,
+        "target_count": 5,
+        "briefing": {
+          "tip": "高密度语感狙击，彻底扫清 N2 阅读词汇盲区。",
+          "key_points": [
+            "示唆(しさ)",
+            "頓挫(とんざ)",
+            "見極める"
+          ]
+        }
+      },
+      {
+        "id": "st-4-9",
+        "kind": "syntax",
+        "mode": "surgery",
+        "title": "【精英】让步与部分否定解剖",
+        "level": "N2",
+        "is_elite": true,
+        "is_boss": false,
+        "target_count": 5,
+        "briefing": {
+          "tip": "「とはいえ」让步＋「わけではない」部分否定，结论一定在最后！",
+          "key_points": [
+            "とはいえ",
+            "わけではない",
+            "ながらも"
+          ]
+        }
+      },
+      {
+        "id": "st-4-10",
+        "kind": "syntax",
+        "mode": "surgery",
+        "title": "墨林古书阁 Boss 试炼",
+        "level": "N2",
+        "is_elite": false,
+        "is_boss": true,
+        "target_count": 6,
+        "briefing": {
+          "tip": "音训 → 敬语礼法 → 大将军 N2 社论长句斩切！",
+          "key_points": [
+            "高危音训",
+            "二重敬语",
+            "社论解剖"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "ch5",
+    "index": 5,
+    "code": "05",
+    "level": "N1",
+    "title": "N1 紫宸天守阁",
+    "jp_title": "紫宸天守閣",
+    "subtitle": "登峰造极 · 文语残留、哲学社论、最高敬语与终极宗师试炼",
+    "theme_color": "#7E5CA0",
+    "accent_color": "#FFD56B",
+    "stages": [
+      {
+        "id": "st-5-1",
+        "kind": "morph",
+        "mode": "zaru_wo_enai",
+        "title": "古语未然形 · ざるを得ない",
+        "level": "N1",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "N1 必考！サ变「する」接ざるを得ない须用古语未然形「せ」。",
+          "key_points": [
+            "せざるを得ない",
+            "断念せざるを得ない",
+            "行かざるを得ない"
+          ]
+        },
+        "forms": [
+          "zaru_wo_enai"
+        ]
+      },
+      {
+        "id": "st-5-2",
+        "kind": "syntax",
+        "mode": "grammar",
+        "title": "N1 书面硬核接续Ⅰ",
+        "level": "N1",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "掌握「を皮切りに」「をよそに」「なくしては」等高阶逻辑框架。",
+          "key_points": [
+            "～を皮切りに",
+            "～をよそに",
+            "～なくしては"
+          ]
+        }
+      },
+      {
+        "id": "st-5-3",
+        "kind": "syntax",
+        "mode": "grammar",
+        "title": "N1 书面硬核接续Ⅱ",
+        "level": "N1",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "精辨「余儀なくされる」「にほかならない」「べからず」。",
+          "key_points": [
+            "～余儀なくされる",
+            "～にほかならない",
+            "～極まりない"
+          ]
+        }
+      },
+      {
+        "id": "st-5-4",
+        "kind": "keigo",
+        "mode": "keigo",
+        "title": "最高级公文与外交敬语",
+        "level": "N1",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "分清「お＋和语／ご＋汉语」，牢记「ご査収/ご叱正/ご笑納」。",
+          "key_points": [
+            "ご査収",
+            "ご批正",
+            "恐縮の至り"
+          ]
+        }
+      },
+      {
+        "id": "st-5-5",
+        "kind": "kanji",
+        "mode": "kanji",
+        "title": "N1 难读汉字与生僻音训",
+        "level": "N1",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "直击 N1 真题高频难读词：「齟齬」「杜撰」「軋轢」「矜持」「辟易」。",
+          "key_points": [
+            "齟齬(そご)",
+            "杜撰(ずさん)",
+            "軋轢(あつれき)",
+            "矜持(きょうじ)"
+          ]
+        }
+      },
+      {
+        "id": "st-5-6",
+        "kind": "kanji",
+        "mode": "synonym",
+        "title": "N1 抽象书面近义辨析",
+        "level": "N1",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "辨析「乖離/格差」「払拭/掃除」「固執/執着」「的確/正確」。",
+          "key_points": [
+            "乖離",
+            "払拭",
+            "扇動",
+            "根絶"
+          ]
+        }
+      },
+      {
+        "id": "st-5-7",
+        "kind": "syntax",
+        "mode": "surgery",
+        "title": "古典美学与文学评述解剖",
+        "level": "N1",
+        "is_elite": false,
+        "is_boss": false,
+        "target_count": 4,
+        "briefing": {
+          "tip": "剥离否定对比，锁定「こそが」强调的核心审美命题。",
+          "key_points": [
+            "余白こそが",
+            "もののあはれ",
+            "陰翳"
+          ]
+        }
+      },
+      {
+        "id": "st-5-8",
+        "kind": "keigo",
+        "mode": "keigo",
+        "title": "【精英】董事会与学术谈判",
+        "level": "N1",
+        "is_elite": true,
+        "is_boss": false,
+        "target_count": 5,
+        "briefing": {
+          "tip": "避开「させていただく」滥用与主客颠倒道歉。",
+          "key_points": [
+            "ご引見を賜る",
+            "差し控える",
+            "拝読"
+          ]
+        }
+      },
+      {
+        "id": "st-5-9",
+        "kind": "syntax",
+        "mode": "surgery",
+        "title": "【精英】双重否定与哲学长句",
+        "level": "N1",
+        "is_elite": true,
+        "is_boss": false,
+        "target_count": 5,
+        "briefing": {
+          "tip": "穿透层层学术克制表述，提取「警戒を要する／避けねばならぬ」实质立场。",
+          "key_points": [
+            "ないとも言いきれぬ",
+            "ずにはいられない",
+            "べきである"
+          ]
+        }
+      },
+      {
+        "id": "st-5-10",
+        "kind": "syntax",
+        "mode": "surgery",
+        "title": "紫宸天守阁 · 终极宗师战",
+        "level": "N1",
+        "is_elite": false,
+        "is_boss": true,
+        "target_count": 6,
+        "briefing": {
+          "tip": "三波巅峰考校：难读音训 → 最高敬语 → 大将军 N1 哲学长句绝杀！",
+          "key_points": [
+            "N1音训",
+            "最高敬语",
+            "哲学斩切"
+          ]
+        }
+      }
+    ]
+  }
+]

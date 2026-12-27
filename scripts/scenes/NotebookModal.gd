@@ -1,0 +1,760 @@
+extends Control
+
+## V9.1 清新精装「言灵手账」（NotebookModal）
+## - 彻底拆掉顶部 6 层“控件墙”：合并进度条与 N5~N1 筛选为一排可点选胶囊
+## - 底栏主 Tab 进入时隐藏二级弹窗式「关闭」按钮（保留「统计存档」，支持 Esc / 返回键）
+## - 收敛杂色与硬黑框：深靛墨主选 + 单一柔珊瑚朱红 CTA（复仇出击）
+## - 纯假名词（surface == reading）严禁重复显示；圆形线稿喇叭与 04 词汇卡统一。
+
+var _tab_idx: int = 2
+var _content_box: VBoxContainer = null
+var _tab_buttons: Array[Button] = []
+var _level_buttons: Array[Button] = []
+var _level_row_wrap: HBoxContainer = null
+var _search_text: String = ""
+var _level_filter: String = "ALL"
+var _codex_mode: String = "vocab"
+var _io_status: Label = null
+var _search_edit: LineEdit = null
+var _vocab_btn: Button = null
+var _grammar_btn: Button = null
+var _vocab_line: ColorRect = null
+var _grammar_line: ColorRect = null
+var _furi_btn: Button = null
+var _stats_btn: Button = null
+var _built: bool = false
+
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	theme = ThemeFactory.build_base_theme()
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	MobileShell.bind_safe_area_responsive(self, _on_safe_area_changed)
+	_on_safe_area_changed()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel") or (event is InputEventKey and (event as InputEventKey).pressed and (event as InputEventKey).keycode == KEY_ESCAPE):
+		queue_free()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		queue_free()
+		return
+	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_CLOSE_REQUEST:
+		SaveManager.flush_save()
+
+
+func _on_safe_area_changed() -> void:
+	if _built:
+		return
+	_built = true
+
+	if not SaveManager.get_wordbook_ids().is_empty():
+		_tab_idx = 0
+
+	var bg := ColorRect.new()
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bg.color = ThemeFactory.PAPER_IVORY
+	add_child(bg)
+	ThemeFactory.make_paper_grain_overlay(self, 0.025)
+
+	var top_safe: float = float(MobileShell.get_safe_insets()["top"])
+	var bot_safe: float = float(MobileShell.get_safe_insets()["bottom"])
+
+	var root_v := VBoxContainer.new()
+	root_v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root_v.offset_left = 40
+	root_v.offset_right = -40
+	root_v.offset_top = 44 + top_safe
+	root_v.offset_bottom = -196 - bot_safe
+	root_v.add_theme_constant_override("separation", 16)
+	add_child(root_v)
+
+	# 头部：标题 + 统计存档（主 Tab 语义，隐藏二级弹窗关闭按钮）
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 12)
+	root_v.add_child(head)
+	var hdr := ThemeFactory.make_section_header("言灵手账", "", ThemeFactory.SAGE)
+	hdr.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(hdr)
+
+	_stats_btn = Button.new()
+	_stats_btn.text = "统计存档"
+	_stats_btn.custom_minimum_size = Vector2(138, 52)
+	ThemeFactory.style_tactical_btn(_stats_btn, "secondary", 19, 999.0, 0.0, 14, 4)
+	_stats_btn.pressed.connect(func() -> void:
+		SynthAudio.play_tap()
+		select_tab(3)
+	)
+	head.add_child(_stats_btn)
+
+	# LAYER 1: 合并 N5~N1 进度仪表与等级筛选为一排可点选精简胶囊
+	_level_row_wrap = HBoxContainer.new()
+	_level_row_wrap.add_theme_constant_override("separation", 8)
+	root_v.add_child(_level_row_wrap)
+	_refresh_mastery_filter_row()
+
+	# LAYER 2: 搜索框 + 全部 / 生词 / 宿敌（收敛为深靛墨主选 + 素白未选）
+	var search_row := HBoxContainer.new()
+	search_row.add_theme_constant_override("separation", 10)
+	root_v.add_child(search_row)
+
+	_search_edit = LineEdit.new()
+	_search_edit.placeholder_text = "搜索汉字、假名或释义…"
+	_search_edit.text = _search_text
+	_search_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_search_edit.custom_minimum_size = Vector2(0, 56)
+	_search_edit.add_theme_font_override("font", ThemeFactory.get_font(false))
+	_search_edit.add_theme_font_size_override("font_size", 20)
+	_search_edit.add_theme_color_override("font_color", ThemeFactory.INK_PRIMARY)
+	_search_edit.add_theme_color_override("font_placeholder_color", ThemeFactory.INK_MUTED)
+	_search_edit.add_theme_stylebox_override("normal", ThemeFactory.make_paper_card_style(ThemeFactory.CARD_WHITE, ThemeFactory.CARD_BORDER, 18, 18, 8, 2, 0, 0.0))
+	_search_edit.add_theme_stylebox_override("focus", ThemeFactory.make_paper_card_style(ThemeFactory.CARD_WHITE, ThemeFactory.INK_PRIMARY, 18, 18, 8, 2, 0, 0.0))
+	_search_edit.text_submitted.connect(func(txt: String) -> void:
+		_search_text = txt
+		select_tab(2)
+	)
+	_search_edit.text_changed.connect(func(txt: String) -> void:
+		_search_text = txt
+	)
+	search_row.add_child(_search_edit)
+
+	for qd in [["全部", 2], ["生词", 0], ["宿敌", 1]]:
+		var qb := Button.new()
+		qb.text = str(qd[0])
+		qb.custom_minimum_size = Vector2(92, 56)
+		var qidx: int = int(qd[1])
+		qb.pressed.connect(func() -> void:
+			SynthAudio.play_tap()
+			select_tab(qidx)
+		)
+		search_row.add_child(qb)
+		_tab_buttons.append(qb)
+
+	# LAYER 3: 轻量下划线「词汇 / 语法」切换 + 收敛式「假名」开关
+	var mode_row := HBoxContainer.new()
+	mode_row.add_theme_constant_override("separation", 26)
+	root_v.add_child(mode_row)
+
+	var v_wrap := VBoxContainer.new()
+	v_wrap.add_theme_constant_override("separation", 2)
+	_vocab_btn = Button.new()
+	_vocab_btn.flat = true
+	_vocab_btn.text = "词汇"
+	_vocab_btn.custom_minimum_size = Vector2(78, 42)
+	_vocab_btn.add_theme_font_size_override("font_size", 22)
+	_vocab_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_vocab_btn.pressed.connect(func() -> void:
+		SynthAudio.play_tap()
+		_codex_mode = "vocab"
+		select_tab(2)
+	)
+	v_wrap.add_child(_vocab_btn)
+	_vocab_line = ColorRect.new()
+	_vocab_line.custom_minimum_size = Vector2(56, 3)
+	_vocab_line.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	v_wrap.add_child(_vocab_line)
+	mode_row.add_child(v_wrap)
+
+	var g_wrap := VBoxContainer.new()
+	g_wrap.add_theme_constant_override("separation", 2)
+	_grammar_btn = Button.new()
+	_grammar_btn.flat = true
+	_grammar_btn.text = "语法"
+	_grammar_btn.custom_minimum_size = Vector2(78, 42)
+	_grammar_btn.add_theme_font_size_override("font_size", 22)
+	_grammar_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_grammar_btn.pressed.connect(func() -> void:
+		SynthAudio.play_tap()
+		_codex_mode = "grammar"
+		select_tab(2)
+	)
+	g_wrap.add_child(_grammar_btn)
+	_grammar_line = ColorRect.new()
+	_grammar_line.custom_minimum_size = Vector2(56, 3)
+	_grammar_line.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	g_wrap.add_child(_grammar_line)
+	mode_row.add_child(g_wrap)
+
+	var sp_m := Control.new()
+	sp_m.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	mode_row.add_child(sp_m)
+
+	_furi_btn = Button.new()
+	_furi_btn.custom_minimum_size = Vector2(138, 42)
+	_furi_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_furi_btn.pressed.connect(func() -> void:
+		SynthAudio.play_tap()
+		SaveManager.set_furigana(not SaveManager.is_furigana_on())
+		select_tab(2)
+	)
+	mode_row.add_child(_furi_btn)
+
+	# 列表区 + 底部 48px 象牙白柔和渐融
+	var scroll_wrap := Control.new()
+	scroll_wrap.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll_wrap.clip_contents = true
+	root_v.add_child(scroll_wrap)
+
+	var scroll := ScrollContainer.new()
+	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll_wrap.add_child(scroll)
+
+	_content_box = VBoxContainer.new()
+	_content_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_content_box.add_theme_constant_override("separation", 12)
+	scroll.add_child(_content_box)
+
+	var fade_mask := ThemeFactory.make_gradient_rect(Color(0.965, 0.949, 0.918, 0.0), ThemeFactory.PAPER_IVORY, false)
+	fade_mask.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	fade_mask.offset_top = -48
+	fade_mask.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	scroll_wrap.add_child(fade_mask)
+
+	# 连贯悬浮底栏（当前点亮「手账」）
+	MobileShell.build_bottom_nav(self, "codex", func() -> void: pass)
+
+	select_tab(_tab_idx)
+
+
+func _refresh_header_states() -> void:
+	var quick_active: Array[int] = [2, 0, 1]
+	for i in range(_tab_buttons.size()):
+		var is_on: bool = (_tab_idx == quick_active[i])
+		var b: Button = _tab_buttons[i]
+		var sb := ThemeFactory.make_paper_card_style(
+			ThemeFactory.INK_PRIMARY if is_on else ThemeFactory.CARD_WHITE,
+			ThemeFactory.INK_PRIMARY if is_on else ThemeFactory.CARD_BORDER,
+			16, 8, 4, 0 if is_on else 2, 0, 0.0
+		)
+		b.add_theme_stylebox_override("normal", sb)
+		b.add_theme_stylebox_override("hover", sb)
+		b.add_theme_stylebox_override("pressed", sb)
+		b.add_theme_stylebox_override("focus", sb)
+		b.add_theme_font_override("font", ThemeFactory.get_font(is_on))
+		b.add_theme_font_size_override("font_size", 19)
+		b.add_theme_color_override("font_color", Color("#FFFFFF") if is_on else ThemeFactory.INK_SECONDARY)
+		b.add_theme_color_override("font_hover_color", Color("#FFFFFF") if is_on else ThemeFactory.INK_PRIMARY)
+		b.add_theme_color_override("font_pressed_color", Color("#FFFFFF") if is_on else ThemeFactory.INK_PRIMARY)
+
+	if _stats_btn != null:
+		ThemeFactory.style_tactical_btn(_stats_btn, "dusk" if _tab_idx == 3 else "secondary", 19, 999.0, 0.0, 14, 4)
+
+	if _vocab_btn != null:
+		var v_on: bool = (_codex_mode == "vocab")
+		_vocab_btn.add_theme_font_override("font", ThemeFactory.get_font(v_on))
+		_vocab_btn.add_theme_color_override("font_color", ThemeFactory.INK_PRIMARY if v_on else ThemeFactory.INK_MUTED)
+		_vocab_btn.add_theme_color_override("font_hover_color", ThemeFactory.INK_PRIMARY)
+		_vocab_line.color = ThemeFactory.INK_PRIMARY if v_on else Color(0, 0, 0, 0)
+	if _grammar_btn != null:
+		var g_on: bool = (_codex_mode == "grammar")
+		_grammar_btn.add_theme_font_override("font", ThemeFactory.get_font(g_on))
+		_grammar_btn.add_theme_color_override("font_color", ThemeFactory.INK_PRIMARY if g_on else ThemeFactory.INK_MUTED)
+		_grammar_btn.add_theme_color_override("font_hover_color", ThemeFactory.INK_PRIMARY)
+		_grammar_line.color = ThemeFactory.INK_PRIMARY if g_on else Color(0, 0, 0, 0)
+	if _furi_btn != null:
+		var f_on: bool = SaveManager.is_furigana_on()
+		_furi_btn.text = "注音：开" if f_on else "注音：关"
+		var fsb := ThemeFactory.make_paper_card_style(
+			ThemeFactory.PAPER_SAND if f_on else ThemeFactory.CARD_WHITE,
+			ThemeFactory.CARD_BORDER, 999, 12, 4, 2, 0, 0.0
+		)
+		_furi_btn.add_theme_stylebox_override("normal", fsb)
+		_furi_btn.add_theme_stylebox_override("hover", fsb)
+		_furi_btn.add_theme_stylebox_override("pressed", fsb)
+		_furi_btn.add_theme_stylebox_override("focus", fsb)
+		_furi_btn.add_theme_font_override("font", ThemeFactory.get_font(false))
+		_furi_btn.add_theme_font_size_override("font_size", 18)
+		_furi_btn.add_theme_color_override("font_color", ThemeFactory.INK_PRIMARY if f_on else ThemeFactory.INK_SECONDARY)
+
+
+func select_tab(idx: int) -> void:
+	_tab_idx = idx
+	_refresh_header_states()
+	_refresh_mastery_filter_row()
+	for c in _content_box.get_children():
+		c.queue_free()
+
+	match idx:
+		0: _build_wordbook_tab()
+		1: _build_nemesis_tab()
+		2: _build_codex_tab()
+		3: _build_stats_and_save_tab()
+
+	var bot_sp := Control.new()
+	bot_sp.custom_minimum_size = Vector2(0, 44)
+	_content_box.add_child(bot_sp)
+
+
+func _refresh_mastery_filter_row() -> void:
+	if _level_row_wrap == null:
+		return
+	for ch in _level_row_wrap.get_children():
+		_level_row_wrap.remove_child(ch)
+		ch.queue_free()
+	_level_buttons.clear()
+
+	# 全部筛选胶囊
+	var all_on: bool = (_level_filter == "ALL")
+	var all_b := Button.new()
+	all_b.text = "全部"
+	all_b.custom_minimum_size = Vector2(104, 62)
+	var all_sb := ThemeFactory.make_paper_card_style(
+		ThemeFactory.INK_PRIMARY if all_on else ThemeFactory.CARD_WHITE,
+		ThemeFactory.INK_PRIMARY if all_on else ThemeFactory.CARD_BORDER,
+		18, 10, 6, 0 if all_on else 2, 0, 0.0
+	)
+	all_b.add_theme_stylebox_override("normal", all_sb)
+	all_b.add_theme_stylebox_override("hover", all_sb)
+	all_b.add_theme_stylebox_override("pressed", all_sb)
+	all_b.add_theme_stylebox_override("focus", all_sb)
+	all_b.add_theme_font_override("font", ThemeFactory.get_font(all_on))
+	all_b.add_theme_font_size_override("font_size", 19)
+	all_b.add_theme_color_override("font_color", Color("#FFFFFF") if all_on else ThemeFactory.INK_SECONDARY)
+	all_b.pressed.connect(func() -> void:
+		SynthAudio.play_tap()
+		_level_filter = "ALL"
+		select_tab(2)
+	)
+	_level_row_wrap.add_child(all_b)
+	_level_buttons.append(all_b)
+
+	# 5 个可点击的 N5~N1 掌握度进度筛选胶囊
+	var stats: Array[Dictionary] = SaveManager.get_jlpt_mastery_stats()
+	for row in stats:
+		var lv: String = str(row["level"])
+		var mastered: int = int(row["mastered"])
+		var total: int = int(row["total"])
+		var pct: float = float(row["pct"])
+		var is_on: bool = (_level_filter == lv)
+		var pct_str: String = ("%d%%" % int(round(pct))) if (pct == 0.0 or pct >= 10.0) else ("%.1f%%" % pct)
+
+		var blk := Button.new()
+		blk.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		blk.custom_minimum_size = Vector2(0, 62)
+		var b_sb := ThemeFactory.make_paper_card_style(
+			ThemeFactory.INK_PRIMARY if is_on else ThemeFactory.CARD_WHITE,
+			ThemeFactory.INK_PRIMARY if is_on else ThemeFactory.CARD_BORDER,
+			18, 0, 0, 0 if is_on else 2, 0, 0.0
+		)
+		blk.add_theme_stylebox_override("normal", b_sb)
+		blk.add_theme_stylebox_override("hover", b_sb)
+		blk.add_theme_stylebox_override("pressed", b_sb)
+		blk.add_theme_stylebox_override("focus", b_sb)
+		ThemeFactory.add_press_feedback(blk)
+
+		var bv := VBoxContainer.new()
+		bv.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		bv.offset_left = 10
+		bv.offset_right = -10
+		bv.offset_top = 8
+		bv.offset_bottom = -8
+		bv.alignment = BoxContainer.ALIGNMENT_CENTER
+		bv.add_theme_constant_override("separation", 5)
+		bv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		blk.add_child(bv)
+
+		var top_r := HBoxContainer.new()
+		top_r.alignment = BoxContainer.ALIGNMENT_CENTER
+		top_r.add_theme_constant_override("separation", 4)
+		top_r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var lv_lb := ThemeFactory.make_label(lv, 16, Color("#FFFFFF") if is_on else ThemeFactory.INK_SECONDARY, true)
+		lv_lb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		top_r.add_child(lv_lb)
+		var sp_b := Control.new()
+		sp_b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		sp_b.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		top_r.add_child(sp_b)
+		var pct_lb := ThemeFactory.make_label(pct_str, 17, Color("#FFFFFF") if is_on else ThemeFactory.INK_PRIMARY, true)
+		pct_lb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		top_r.add_child(pct_lb)
+		bv.add_child(top_r)
+
+		var pb := ProgressBar.new()
+		pb.custom_minimum_size = Vector2(0, 5)
+		pb.max_value = float(maxi(1, total))
+		pb.value = float(mastered)
+		pb.show_percentage = false
+		pb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var bg_sb := StyleBoxFlat.new()
+		bg_sb.bg_color = Color(1, 1, 1, 0.25) if is_on else Color("#E5DFD3")
+		bg_sb.set_corner_radius_all(3)
+		pb.add_theme_stylebox_override("background", bg_sb)
+		var fsb := StyleBoxFlat.new()
+		fsb.bg_color = ThemeFactory.CORAL if is_on else ThemeFactory.SAGE
+		fsb.set_corner_radius_all(3)
+		pb.add_theme_stylebox_override("fill", fsb)
+		bv.add_child(pb)
+
+		var clv: String = lv
+		blk.pressed.connect(func() -> void:
+			SynthAudio.play_tap()
+			_level_filter = clv
+			select_tab(2)
+		)
+		_level_row_wrap.add_child(blk)
+		_level_buttons.append(blk)
+
+
+func _make_round_voice_btn(vid: String, txt: String) -> Button:
+	var sp_b := Button.new()
+	sp_b.custom_minimum_size = Vector2(52, 52)
+	sp_b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var sb := ThemeFactory.make_paper_card_style(ThemeFactory.PAPER_IVORY, ThemeFactory.CARD_BORDER, 999, 0, 0, 2, 0, 0.0)
+	var sb_h := ThemeFactory.make_paper_card_style(ThemeFactory.PAPER_SAND, ThemeFactory.CARD_BORDER, 999, 0, 0, 2, 0, 0.0)
+	sp_b.add_theme_stylebox_override("normal", sb)
+	sp_b.add_theme_stylebox_override("hover", sb_h)
+	sp_b.add_theme_stylebox_override("pressed", sb_h)
+	sp_b.add_theme_stylebox_override("focus", sb)
+	var ic := LineIcon.create("speaker", Vector2(22, 22), ThemeFactory.INK_PRIMARY, 2.2, false)
+	ic.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	ic.offset_left = -11
+	ic.offset_right = 11
+	ic.offset_top = -11
+	ic.offset_bottom = 11
+	sp_b.add_child(ic)
+	sp_b.pressed.connect(func() -> void: VoicePlayer.play_jp(vid, txt, true))
+	return sp_b
+
+
+func _build_wordbook_tab() -> void:
+	var ids: Array[String] = SaveManager.get_wordbook_ids()
+	var sum := ThemeFactory.make_paper_card(22, 16, 22, ThemeFactory.PAPER_SAND, ThemeFactory.CARD_BORDER, 0)
+	var sh := HBoxContainer.new()
+	sh.add_theme_constant_override("separation", 12)
+	var lb := ThemeFactory.make_label("已收藏 %d 词 · 自动注入生词复仇塔" % ids.size(), 21, ThemeFactory.INK_PRIMARY, true)
+	lb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sh.add_child(lb)
+	var go_b := Button.new()
+	go_b.text = "复仇出击"
+	go_b.custom_minimum_size = Vector2(148, 52)
+	ThemeFactory.style_tactical_btn(go_b, "primary", 19, 999.0, 0.0, 14, 4)
+	go_b.pressed.connect(func() -> void:
+		SynthAudio.play_ok()
+		RoguelikeRun.start_new_run("tower_revenge")
+		SceneTransition.go_to("res://scenes/RunMapScene.tscn")
+	)
+	sh.add_child(go_b)
+	sum.add_child(sh)
+	_content_box.add_child(sum)
+
+	if ids.is_empty():
+		var empty_c := ThemeFactory.make_paper_card(28, 38, 24, ThemeFactory.CARD_WHITE, ThemeFactory.CARD_BORDER_SOFT, 4)
+		empty_c.add_child(ThemeFactory.make_label("战斗中点右上角星标即可收藏生词至复仇池", 21, ThemeFactory.INK_SECONDARY, false, HORIZONTAL_ALIGNMENT_CENTER))
+		_content_box.add_child(empty_c)
+		return
+
+	for wid in ids:
+		var e: Dictionary = RoguelikeRun.find_entry_by_id(wid)
+		if e.is_empty():
+			continue
+		var surf_txt: String = str(e.get("surface", ""))
+		var read_txt: String = str(e.get("reading", ""))
+		var card := ThemeFactory.make_paper_card(24, 18, 22, ThemeFactory.CARD_WHITE, ThemeFactory.CARD_BORDER, 6)
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 14)
+		card.add_child(h)
+		var v := VBoxContainer.new()
+		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		v.add_theme_constant_override("separation", 4)
+		var top_line := HBoxContainer.new()
+		top_line.add_theme_constant_override("separation", 10)
+		var lv_tag := ThemeFactory.make_label(str(e["level"]), 16, ThemeFactory.INK_SECONDARY, true)
+		top_line.add_child(lv_tag)
+		var s_lb := Label.new()
+		s_lb.text = surf_txt
+		s_lb.add_theme_font_override("font", ThemeFactory.get_jp_font(true))
+		s_lb.add_theme_font_size_override("font_size", 28)
+		s_lb.add_theme_color_override("font_color", ThemeFactory.INK_PRIMARY)
+		top_line.add_child(s_lb)
+		# 纯假名词严禁重复显示读音！
+		if read_txt != "" and read_txt != surf_txt:
+			var r_lb := Label.new()
+			r_lb.text = read_txt
+			r_lb.add_theme_font_override("font", ThemeFactory.get_jp_font(false))
+			r_lb.add_theme_font_size_override("font_size", 19)
+			r_lb.add_theme_color_override("font_color", ThemeFactory.INK_SECONDARY)
+			top_line.add_child(r_lb)
+		v.add_child(top_line)
+		v.add_child(ThemeFactory.make_label(str(e["meaning"]), 20, ThemeFactory.INK_SECONDARY))
+		h.add_child(v)
+		if VoicePlayer.has_clip(wid):
+			h.add_child(_make_round_voice_btn(wid, read_txt if read_txt != "" else surf_txt))
+		var rm_b := Button.new()
+		rm_b.text = "移除"
+		rm_b.custom_minimum_size = Vector2(88, 48)
+		rm_b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		ThemeFactory.style_tactical_btn(rm_b, "secondary", 18, 999.0, 0.0, 10, 4)
+		var cid: String = wid
+		rm_b.pressed.connect(func() -> void:
+			SaveManager.toggle_wordbook(cid)
+			SynthAudio.play_tap()
+			select_tab(0)
+		)
+		h.add_child(rm_b)
+		_content_box.add_child(card)
+
+	# 温柔克制的手账留白引导语
+	var foot_pad := MarginContainer.new()
+	foot_pad.add_theme_constant_override("margin_top", 28)
+	foot_pad.add_theme_constant_override("margin_bottom", 12)
+	var fv := VBoxContainer.new()
+	fv.alignment = BoxContainer.ALIGNMENT_CENTER
+	fv.add_theme_constant_override("separation", 8)
+	var rule := ColorRect.new()
+	rule.custom_minimum_size = Vector2(72, 2)
+	rule.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	rule.color = Color(ThemeFactory.CARD_BORDER.r, ThemeFactory.CARD_BORDER.g, ThemeFactory.CARD_BORDER.b, 0.9)
+	fv.add_child(rule)
+	fv.add_child(ThemeFactory.make_label("收藏词条会自动加入生词复仇塔", 19, ThemeFactory.INK_SECONDARY, false, HORIZONTAL_ALIGNMENT_CENTER))
+	fv.add_child(ThemeFactory.make_label("每日温故三两词，下次破盾便更笃定", 17, ThemeFactory.INK_MUTED, false, HORIZONTAL_ALIGNMENT_CENTER))
+	foot_pad.add_child(fv)
+	_content_box.add_child(foot_pad)
+
+
+func _build_nemesis_tab() -> void:
+	var nems: Array[String] = SaveManager.get_nemesis_history()
+	var sum := ThemeFactory.make_paper_card(22, 16, 22, ThemeFactory.PAPER_SAND, ThemeFactory.CARD_BORDER, 0)
+	var sh := HBoxContainer.new()
+	sh.add_theme_constant_override("separation", 12)
+	var lb := ThemeFactory.make_label("宿敌错题 %d 项 · 复仇塔优先锁定" % nems.size(), 21, ThemeFactory.INK_PRIMARY, true)
+	lb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sh.add_child(lb)
+	var go_b := Button.new()
+	go_b.text = "复仇清剿"
+	go_b.custom_minimum_size = Vector2(148, 52)
+	ThemeFactory.style_tactical_btn(go_b, "primary", 19, 999.0, 0.0, 14, 4)
+	go_b.pressed.connect(func() -> void:
+		SynthAudio.play_ok()
+		RoguelikeRun.start_new_run("tower_revenge")
+		SceneTransition.go_to("res://scenes/RunMapScene.tscn")
+	)
+	sh.add_child(go_b)
+	sum.add_child(sh)
+	_content_box.add_child(sum)
+
+	if nems.is_empty():
+		var empty_c := ThemeFactory.make_paper_card(28, 36, 24, ThemeFactory.SAGE_SOFT, Color(0, 0, 0, 0), 0)
+		empty_c.add_child(ThemeFactory.make_label("目前零宿敌错题，保持状态！", 21, Color("#2E5C56"), true, HORIZONTAL_ALIGNMENT_CENTER))
+		_content_box.add_child(empty_c)
+		return
+
+	for nid in nems:
+		var e: Dictionary = RoguelikeRun.find_entry_by_id(nid)
+		if e.is_empty():
+			continue
+		var surf_txt: String = str(e.get("surface", ""))
+		var read_txt: String = str(e.get("reading", ""))
+		var title_s: String = ("[%s] %s" % [str(e["level"]), surf_txt]) if (read_txt == "" or read_txt == surf_txt) else ("[%s] %s  %s" % [str(e["level"]), surf_txt, read_txt])
+		var card := ThemeFactory.make_paper_card(22, 16, 22, ThemeFactory.CARD_WHITE, ThemeFactory.CARD_BORDER, 6)
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 12)
+		card.add_child(h)
+		var v := VBoxContainer.new()
+		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		v.add_theme_constant_override("separation", 4)
+		var s_lb := Label.new()
+		s_lb.text = title_s
+		s_lb.add_theme_font_override("font", ThemeFactory.get_jp_font(true))
+		s_lb.add_theme_font_size_override("font_size", 24)
+		s_lb.add_theme_color_override("font_color", ThemeFactory.INK_PRIMARY)
+		v.add_child(s_lb)
+		v.add_child(ThemeFactory.make_label(str(e["meaning"]), 20, ThemeFactory.INK_SECONDARY))
+		h.add_child(v)
+		if VoicePlayer.has_clip(nid):
+			h.add_child(_make_round_voice_btn(nid, read_txt if read_txt != "" else surf_txt))
+		var clear_b := Button.new()
+		clear_b.text = "已掌握"
+		clear_b.custom_minimum_size = Vector2(104, 48)
+		clear_b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		ThemeFactory.style_tactical_btn(clear_b, "secondary", 18, 999.0, 0.0, 10, 4)
+		var cid: String = nid
+		clear_b.pressed.connect(func() -> void:
+			SaveManager.remove_nemesis_history(cid)
+			SynthAudio.play_ok()
+			select_tab(1)
+		)
+		h.add_child(clear_b)
+		_content_box.add_child(card)
+
+
+func _build_codex_tab() -> void:
+	if _codex_mode == "vocab":
+		var res: Array[Dictionary] = DataManager.search_vocab(_search_text, _level_filter, 24)
+		var grid := GridContainer.new()
+		grid.columns = 2
+		grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		grid.add_theme_constant_override("h_separation", 12)
+		grid.add_theme_constant_override("v_separation", 12)
+		_content_box.add_child(grid)
+
+		for it in res:
+			var iid: String = str(it.get("id", ""))
+			var saved: bool = SaveManager.is_in_wordbook(iid)
+			var lv_s: String = str(it.get("level", "N5"))
+			var surf_txt: String = str(it.get("surface", ""))
+			var read_txt: String = str(it.get("reading", ""))
+
+			var card := ThemeFactory.make_paper_card(18, 14, 22, ThemeFactory.CARD_WHITE, ThemeFactory.CARD_BORDER, 6)
+			card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			card.custom_minimum_size = Vector2(0, 174)
+
+			var cv := VBoxContainer.new()
+			cv.add_theme_constant_override("separation", 6)
+			card.add_child(cv)
+
+			var top_row := HBoxContainer.new()
+			top_row.add_theme_constant_override("separation", 6)
+			top_row.add_child(ThemeFactory.make_label(lv_s, 16, ThemeFactory.INK_SECONDARY, true))
+			var sp_c := Control.new()
+			sp_c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			top_row.add_child(sp_c)
+
+			if VoicePlayer.has_clip(iid):
+				var sp_v := Button.new()
+				sp_v.custom_minimum_size = Vector2(40, 40)
+				var vsb := ThemeFactory.make_paper_card_style(ThemeFactory.PAPER_IVORY, ThemeFactory.CARD_BORDER_SOFT, 999, 0, 0, 2, 0, 0.0)
+				sp_v.add_theme_stylebox_override("normal", vsb)
+				sp_v.add_theme_stylebox_override("hover", vsb)
+				sp_v.add_theme_stylebox_override("pressed", vsb)
+				var ic := LineIcon.create("speaker", Vector2(18, 18), ThemeFactory.INK_PRIMARY, 2.2, false)
+				ic.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+				ic.offset_left = -9
+				ic.offset_right = 9
+				ic.offset_top = -9
+				ic.offset_bottom = 9
+				sp_v.add_child(ic)
+				var iid_c: String = iid
+				var rtxt_c: String = read_txt if read_txt != "" else surf_txt
+				sp_v.pressed.connect(func() -> void: VoicePlayer.play_jp(iid_c, rtxt_c, true))
+				top_row.add_child(sp_v)
+
+			var star_b := Button.new()
+			star_b.custom_minimum_size = Vector2(40, 40)
+			star_b.flat = true
+			var sic := LineIcon.create("star", Vector2(22, 22), ThemeFactory.AMBER if saved else ThemeFactory.INK_MUTED, 2.4, saved)
+			sic.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+			sic.offset_left = -11
+			sic.offset_right = 11
+			sic.offset_top = -11
+			sic.offset_bottom = 11
+			star_b.add_child(sic)
+			var iid_s: String = iid
+			star_b.pressed.connect(func() -> void:
+				SaveManager.toggle_wordbook(iid_s)
+				SynthAudio.play_tap()
+				select_tab(2)
+			)
+			top_row.add_child(star_b)
+			cv.add_child(top_row)
+
+			var surf_lb := Label.new()
+			surf_lb.text = surf_txt
+			surf_lb.add_theme_font_override("font", ThemeFactory.get_jp_font(true))
+			surf_lb.add_theme_font_size_override("font_size", 29)
+			surf_lb.add_theme_color_override("font_color", ThemeFactory.INK_PRIMARY)
+			surf_lb.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			cv.add_child(surf_lb)
+
+			if SaveManager.is_furigana_on() and read_txt != "" and read_txt != surf_txt:
+				var rd_lb := Label.new()
+				rd_lb.text = read_txt
+				rd_lb.add_theme_font_override("font", ThemeFactory.get_jp_font(false))
+				rd_lb.add_theme_font_size_override("font_size", 17)
+				rd_lb.add_theme_color_override("font_color", ThemeFactory.INK_SECONDARY)
+				rd_lb.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+				cv.add_child(rd_lb)
+
+			var mean_lb := ThemeFactory.make_label(str(it.get("meaning_zh", it.get("meaning", ""))), 19, ThemeFactory.INK_SECONDARY)
+			mean_lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			mean_lb.max_lines_visible = 2
+			mean_lb.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			cv.add_child(mean_lb)
+
+			grid.add_child(card)
+	else:
+		var res: Array[Dictionary] = DataManager.search_grammar(_search_text, _level_filter, 24)
+		for it in res:
+			var card := ThemeFactory.make_paper_card(22, 16, 22, ThemeFactory.CARD_WHITE, ThemeFactory.CARD_BORDER, 6)
+			var v := VBoxContainer.new()
+			v.add_theme_constant_override("separation", 6)
+			card.add_child(v)
+			v.add_child(ThemeFactory.make_label("[%s] %s  ·  %s" % [str(it.get("level", "")), str(it.get("pattern", "")), str(it.get("connection", ""))], 22, ThemeFactory.DUSK_BLUE, true))
+			v.add_child(ThemeFactory.make_label(str(it.get("meaning", "")), 20, ThemeFactory.INK_PRIMARY, true))
+			var ex_box := PanelContainer.new()
+			ex_box.add_theme_stylebox_override("panel", ThemeFactory.make_paper_card_style(Color("#F3EDE2"), Color(0, 0, 0, 0), 16, 16, 10, 0, 0, 0.0))
+			var ex_lb := ThemeFactory.make_label("%s\n%s" % [str(it.get("example_jp", "")), str(it.get("example_zh", ""))], 18, ThemeFactory.INK_SECONDARY)
+			ex_lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			ex_box.add_child(ex_lb)
+			v.add_child(ex_box)
+			_content_box.add_child(card)
+
+
+func _build_stats_and_save_tab() -> void:
+	var ok_n: int = int(SaveManager.data.get("total_correct", 0))
+	var ng_n: int = int(SaveManager.data.get("total_wrong", 0))
+
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 14)
+	grid.add_theme_constant_override("v_separation", 14)
+	_content_box.add_child(grid)
+	for stat in [
+		["累计一闪", "%d 次" % SaveManager.get_total_flashes(), ThemeFactory.DUSK_BLUE],
+		["最高连击", "×%d" % SaveManager.get_max_flash_combo(), ThemeFactory.AMBER],
+		["累计答对", "%d 题" % ok_n, ThemeFactory.SAGE],
+		["累计错题", "%d 题" % ng_n, ThemeFactory.CORAL],
+	]:
+		var p := ThemeFactory.make_paper_card(20, 16, 22, ThemeFactory.CARD_WHITE, ThemeFactory.CARD_BORDER, 6)
+		p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var vb := VBoxContainer.new()
+		vb.add_child(ThemeFactory.make_label(stat[0], 17, ThemeFactory.INK_SECONDARY, false, HORIZONTAL_ALIGNMENT_CENTER))
+		vb.add_child(ThemeFactory.make_label(stat[1], 32, stat[2], true, HORIZONTAL_ALIGNMENT_CENTER))
+		p.add_child(vb)
+		grid.add_child(p)
+
+	_content_box.add_child(ThemeFactory.make_label("存档导入与导出", 21, ThemeFactory.INK_PRIMARY, true))
+	var text_edit := TextEdit.new()
+	text_edit.custom_minimum_size = Vector2(0, 260)
+	text_edit.text = SaveManager.export_json()
+	text_edit.add_theme_font_override("font", ThemeFactory.get_font(false))
+	text_edit.add_theme_font_size_override("font_size", 17)
+	text_edit.add_theme_color_override("font_color", ThemeFactory.INK_PRIMARY)
+	text_edit.add_theme_stylebox_override("normal", ThemeFactory.make_paper_card_style(ThemeFactory.CARD_WHITE, ThemeFactory.CARD_BORDER, 18, 14, 12, 2, 0, 0.0))
+	_content_box.add_child(text_edit)
+
+	var io_h := HBoxContainer.new()
+	io_h.add_theme_constant_override("separation", 12)
+	var exp_b := Button.new()
+	exp_b.text = "导出并复制"
+	exp_b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	exp_b.custom_minimum_size = Vector2(0, 68)
+	ThemeFactory.style_tactical_btn(exp_b, "secondary", 22, 20.0, 0.0, 12, 8)
+	exp_b.pressed.connect(func() -> void:
+		var raw: String = SaveManager.export_json()
+		text_edit.text = raw
+		DisplayServer.clipboard_set(raw)
+		_io_status.text = "已导出并复制到剪贴板"
+		SynthAudio.play_ok()
+	)
+	io_h.add_child(exp_b)
+
+	var imp_b := Button.new()
+	imp_b.text = "导入覆盖存档"
+	imp_b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	imp_b.custom_minimum_size = Vector2(0, 68)
+	ThemeFactory.style_tactical_btn(imp_b, "primary", 22, 20.0, 0.0, 12, 8)
+	imp_b.pressed.connect(func() -> void:
+		var ok: bool = SaveManager.import_json(text_edit.text)
+		_io_status.text = "存档导入成功" if ok else "JSON 格式有误"
+		SynthAudio.play_ok() if ok else SynthAudio.play_wrong()
+	)
+	io_h.add_child(imp_b)
+	_content_box.add_child(io_h)
+
+	_io_status = ThemeFactory.make_label("存档路径：user://save.json", 18, ThemeFactory.SAGE, true, HORIZONTAL_ALIGNMENT_CENTER)
+	_content_box.add_child(_io_status)

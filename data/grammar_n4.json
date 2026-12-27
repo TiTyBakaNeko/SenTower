@@ -1,0 +1,1702 @@
+[
+  {
+    "id": "g-n4-001",
+    "level": "N4",
+    "pattern": "～てある",
+    "connection": "他动词て形 + ある",
+    "connection_type": "verb_te",
+    "register": "neutral",
+    "meaning": "表示某状态是人为留下、准备好的。",
+    "example_jp": "窓が開けてあります。",
+    "example_zh": "窗户开着（有人打开的）。",
+    "distractors": [
+      "～そうだ（传闻）",
+      "～ので",
+      "～そうに・そうな"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n4-002",
+    "level": "N4",
+    "pattern": "～ておく",
+    "connection": "动词て形 + おく",
+    "connection_type": "verb_te",
+    "register": "neutral",
+    "meaning": "预先做好某种准备。",
+    "example_jp": "会議の前に資料を読んでおきます。",
+    "example_zh": "开会前先把资料读了。",
+    "distractors": [
+      "～らしい",
+      "～のに",
+      "～すぎる"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n4-003",
+    "level": "N4",
+    "pattern": "～てしまう",
+    "connection": "动词て形 + しまう",
+    "connection_type": "verb_te",
+    "register": "neutral",
+    "meaning": "表示彻底做完，或带有遗憾语气。",
+    "example_jp": "宿題を忘れてしまいました。",
+    "example_zh": "把作业忘了。",
+    "distractors": [
+      "～ようだ",
+      "～ても",
+      "～やすい"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n4-004",
+    "level": "N4",
+    "pattern": "～てみる",
+    "connection": "动词て形 + みる",
+    "connection_type": "verb_te",
+    "register": "neutral",
+    "meaning": "表示试着做某事。",
+    "example_jp": "この料理を食べてみてください。",
+    "example_zh": "请尝尝这道菜。",
+    "distractors": [
+      "～みたいだ",
+      "～たら",
+      "～にくい"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n4-005",
+    "level": "N4",
+    "pattern": "～ていく",
+    "connection": "动词て形 + いく",
+    "connection_type": "verb_te",
+    "register": "neutral",
+    "meaning": "表示从现在向未来持续，或远去。",
+    "example_jp": "これからも日本語を勉強していきます。",
+    "example_zh": "今后也会继续学日语。",
+    "distractors": [
+      "～かもしれない",
+      "～なら",
+      "～始める"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n4-006",
+    "level": "N4",
+    "pattern": "～てくる",
+    "connection": "动词て形 + くる",
+    "connection_type": "verb_te",
+    "register": "neutral",
+    "meaning": "表示从过去延续到现在，或靠近。",
+    "example_jp": "日本語がだんだん上手になってきました。",
+    "example_zh": "日语渐渐变好了。",
+    "distractors": [
+      "～はずだ",
+      "～ば",
+      "～続ける"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n4-007",
+    "level": "N4",
+    "pattern": "～そうだ（样态）",
+    "connection": "动词ます形去ます／形容词词干 + そうだ",
+    "connection_type": "verb_masu",
+    "register": "neutral",
+    "meaning": "凭外观判断「看起来好像」。",
+    "example_jp": "このケーキはおいしそうです。",
+    "example_zh": "这蛋糕看起来很好吃。",
+    "distractors": [
+      "～ことにする",
+      "～と（条件）",
+      "～終わる"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n4-008",
+    "level": "N4",
+    "pattern": "～そうだ（传闻）",
+    "connection": "普通形 + そうだ",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "表示听说、据说。",
+    "example_jp": "明日は雨が降るそうです。",
+    "example_zh": "听说明天会下雨。",
+    "distractors": [
+      "～ことになる",
+      "～させる（使役）",
+      "～なさい"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n4-009",
+    "level": "N4",
+    "pattern": "～らしい",
+    "connection": "普通形 + らしい",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "根据迹象推测，或「很像…的样子」。",
+    "example_jp": "彼は日本人らしいです。",
+    "example_zh": "他好像是日本人。",
+    "distractors": [
+      "～ようにする",
+      "～られる（受身）",
+      "～てもらいたい"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n4-010",
+    "level": "N4",
+    "pattern": "～ようだ",
+    "connection": "普通形 + ようだ",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "根据感觉或证据推测，比「らしい」主观。",
+    "example_jp": "誰か来たようです。",
+    "example_zh": "好像有人来了。",
+    "distractors": [
+      "～ようになる",
+      "～られる（可能）",
+      "～ことがある"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n4-011",
+    "level": "N4",
+    "pattern": "～みたいだ",
+    "connection": "普通形 + みたいだ",
+    "connection_type": "general",
+    "register": "casual",
+    "meaning": "「ようだ」的口语形式，像…。",
+    "example_jp": "雨が降ったみたいです。",
+    "example_zh": "好像下过雨。",
+    "distractors": [
+      "～ために（目的）",
+      "～ていただけませんか",
+      "～かどうか"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n4-012",
+    "level": "N4",
+    "pattern": "～かもしれない",
+    "connection": "普通形 + かもしれない",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "表示可能性较低，「也许」。",
+    "example_jp": "明日は雪かもしれない。",
+    "example_zh": "明天也许会下雪。",
+    "distractors": [
+      "～ように（目的）",
+      "～させられる",
+      "～という"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n4-013",
+    "level": "N4",
+    "pattern": "～はずだ",
+    "connection": "普通形 + はずだ",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "按理应该如此，语气较肯定。",
+    "example_jp": "彼はもう着いているはずです。",
+    "example_zh": "他应该已经到了。",
+    "distractors": [
+      "～ので",
+      "～そうに・そうな",
+      "～ばあい"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n4-014",
+    "level": "N4",
+    "pattern": "～ことにする",
+    "connection": "动词辞书形／ない形 + ことにする",
+    "connection_type": "verb_nai",
+    "register": "neutral",
+    "meaning": "由自己决定做某事。",
+    "example_jp": "毎日走ることにしました。",
+    "example_zh": "决定每天跑步。",
+    "distractors": [
+      "～のに",
+      "～すぎる",
+      "～まま"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n4-015",
+    "level": "N4",
+    "pattern": "～ことになる",
+    "connection": "动词辞书形 + ことになる",
+    "connection_type": "verb_dict",
+    "register": "neutral",
+    "meaning": "由他人或情况决定，结果变成…。",
+    "example_jp": "来月、大阪へ転勤することになりました。",
+    "example_zh": "决定下个月调去大阪。",
+    "distractors": [
+      "～ても",
+      "～やすい",
+      "～ために（原因）"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n4-016",
+    "level": "N4",
+    "pattern": "～ようにする",
+    "connection": "动词辞书形／ない形 + ようにする",
+    "connection_type": "verb_nai",
+    "register": "neutral",
+    "meaning": "努力做到某事，养成习惯。",
+    "example_jp": "毎日新聞を読むようにしています。",
+    "example_zh": "尽量每天看报。",
+    "distractors": [
+      "～たら",
+      "～にくい",
+      "～ように（比喻）"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n4-017",
+    "level": "N4",
+    "pattern": "～ようになる",
+    "connection": "动词辞书形 + ようになる",
+    "connection_type": "verb_dict",
+    "register": "neutral",
+    "meaning": "表示能力或状态发生变化。",
+    "example_jp": "日本語が話せるようになりました。",
+    "example_zh": "会讲日语了。",
+    "distractors": [
+      "～なら",
+      "～始める",
+      "～し～し"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n4-018",
+    "level": "N4",
+    "pattern": "～ために（目的）",
+    "connection": "动词辞书形／名词 + の + ために",
+    "connection_type": "noun_or_verb",
+    "register": "neutral",
+    "meaning": "表示目的，「为了…」。",
+    "example_jp": "日本の大学に入るために勉強しています。",
+    "example_zh": "为了进日本大学在学习。",
+    "distractors": [
+      "～ば",
+      "～続ける",
+      "～てもかまわない"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n4-019",
+    "level": "N4",
+    "pattern": "～ように（目的）",
+    "connection": "动词辞书形／ない形 + ように",
+    "connection_type": "verb_nai",
+    "register": "neutral",
+    "meaning": "表示目的，多接可能态或否定形。",
+    "example_jp": "忘れないようにメモします。",
+    "example_zh": "为了不忘记下来。",
+    "distractors": [
+      "～と（条件）",
+      "～終わる",
+      "～てはだめだ"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n4-020",
+    "level": "N4",
+    "pattern": "～ので",
+    "connection": "普通形 + ので",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "表示客观原因，语气比「から」委婉。",
+    "example_jp": "雨が降っているので、行きません。",
+    "example_zh": "因为下雨，不去了。",
+    "distractors": [
+      "～させる（使役）",
+      "～なさい",
+      "～ないと"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n4-021",
+    "level": "N4",
+    "pattern": "～のに",
+    "connection": "普通形 + のに",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "表示转折，常带不满或意外。",
+    "example_jp": "一生懸命勉強したのに、落ちました。",
+    "example_zh": "明明努力学了却落榜。",
+    "distractors": [
+      "～られる（受身）",
+      "～てもらいたい",
+      "～なくてはならない"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n4-022",
+    "level": "N4",
+    "pattern": "～ても",
+    "connection": "动词て形 + も",
+    "connection_type": "verb_te",
+    "register": "neutral",
+    "meaning": "表示让步，「即使…也」。",
+    "example_jp": "雨が降っても行きます。",
+    "example_zh": "即使下雨也去。",
+    "distractors": [
+      "～られる（可能）",
+      "～ことがある",
+      "～だけでなく"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n4-023",
+    "level": "N4",
+    "pattern": "～たら",
+    "connection": "动词た形 + ら",
+    "connection_type": "verb_ta",
+    "register": "neutral",
+    "meaning": "表示假设条件，「如果…就」。",
+    "example_jp": "時間があったら、遊びに来てください。",
+    "example_zh": "有时间的话来玩。",
+    "distractors": [
+      "～ていただけませんか",
+      "～かどうか",
+      "～ておいてください"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n4-024",
+    "level": "N4",
+    "pattern": "～なら",
+    "connection": "名词／普通形 + なら",
+    "connection_type": "noun",
+    "register": "neutral",
+    "meaning": "承接对方话题提出假设或建议。",
+    "example_jp": "温泉なら、箱根がいいです。",
+    "example_zh": "要说温泉，箱根不错。",
+    "distractors": [
+      "～させられる",
+      "～という",
+      "～たらどうですか"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n4-025",
+    "level": "N4",
+    "pattern": "～ば",
+    "connection": "动词ば形",
+    "connection_type": "verb_general",
+    "register": "neutral",
+    "meaning": "表示假设条件，「如果」。",
+    "example_jp": "安ければ買います。",
+    "example_zh": "便宜的话就买。",
+    "distractors": [
+      "～そうに・そうな",
+      "～ばあい",
+      "～てみたい"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n4-026",
+    "level": "N4",
+    "pattern": "～と（条件）",
+    "connection": "动词辞书形 + と",
+    "connection_type": "verb_dict",
+    "register": "neutral",
+    "meaning": "表示必然结果或恒常条件。",
+    "example_jp": "春になると、桜が咲きます。",
+    "example_zh": "一到春天樱花就开。",
+    "distractors": [
+      "～すぎる",
+      "～まま",
+      "～がる"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n4-027",
+    "level": "N4",
+    "pattern": "～させる（使役）",
+    "connection": "动词使役形",
+    "connection_type": "verb_general",
+    "register": "neutral",
+    "meaning": "表示让某人做某事。",
+    "example_jp": "先生は学生に作文を書かせました。",
+    "example_zh": "老师让学生写作文。",
+    "distractors": [
+      "～やすい",
+      "～ために（原因）",
+      "～たがる"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n4-028",
+    "level": "N4",
+    "pattern": "～られる（受身）",
+    "connection": "动词受身形",
+    "connection_type": "verb_general",
+    "register": "neutral",
+    "meaning": "表示被动，「被…」。",
+    "example_jp": "私は先生に褒められました。",
+    "example_zh": "我被老师表扬了。",
+    "distractors": [
+      "～にくい",
+      "～ように（比喻）",
+      "～そうもない"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n4-029",
+    "level": "N4",
+    "pattern": "～られる（可能）",
+    "connection": "动词可能形",
+    "connection_type": "verb_general",
+    "register": "neutral",
+    "meaning": "表示能够做某事。",
+    "example_jp": "この漢字は読めますか。",
+    "example_zh": "这个汉字能读吗？",
+    "distractors": [
+      "～始める",
+      "～し～し",
+      "～られる（尊敬）"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n4-030",
+    "level": "N4",
+    "pattern": "～ていただけませんか",
+    "connection": "动词て形 + いただけませんか",
+    "connection_type": "verb_te",
+    "register": "neutral",
+    "meaning": "非常礼貌地请求对方。",
+    "example_jp": "少し教えていただけませんか。",
+    "example_zh": "能稍微教教我吗？",
+    "distractors": [
+      "～続ける",
+      "～てもかまわない",
+      "～お～になる"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n4-031",
+    "level": "N4",
+    "pattern": "～させられる",
+    "connection": "动词使役受身形",
+    "connection_type": "verb_general",
+    "register": "neutral",
+    "meaning": "使役加受身，「被迫做…」。",
+    "example_jp": "私は先生に立たされました。",
+    "example_zh": "我被老师罚站了。",
+    "distractors": [
+      "～終わる",
+      "～てはだめだ",
+      "～お～する"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n4-032",
+    "level": "N4",
+    "pattern": "～そうに・そうな",
+    "connection": "动词ます形去ます／形容词词干 + そう",
+    "connection_type": "verb_masu",
+    "register": "neutral",
+    "meaning": "样态的连用、连体形式，修饰动词或名词。",
+    "example_jp": "おいしそうに食べています。",
+    "example_zh": "吃得很香的样子。",
+    "distractors": [
+      "～なさい",
+      "～ないと",
+      "～ていただく"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n4-033",
+    "level": "N4",
+    "pattern": "～すぎる",
+    "connection": "动词ます形去ます／形容词词干 + すぎる",
+    "connection_type": "verb_masu",
+    "register": "neutral",
+    "meaning": "表示程度过头，「太…」。",
+    "example_jp": "この問題は難しすぎます。",
+    "example_zh": "这道题太难了。",
+    "distractors": [
+      "～てもらいたい",
+      "～なくてはならない",
+      "～てくださる"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n4-034",
+    "level": "N4",
+    "pattern": "～やすい",
+    "connection": "动词ます形去ます + やすい",
+    "connection_type": "verb_masu",
+    "register": "neutral",
+    "meaning": "表示容易做某事。",
+    "example_jp": "この本は読みやすいです。",
+    "example_zh": "这本书好读。",
+    "distractors": [
+      "～ことがある",
+      "～だけでなく",
+      "～てやる"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n4-035",
+    "level": "N4",
+    "pattern": "～にくい",
+    "connection": "动词ます形去ます + にくい",
+    "connection_type": "verb_masu",
+    "register": "neutral",
+    "meaning": "表示难以做某事。",
+    "example_jp": "この字は書きにくいです。",
+    "example_zh": "这个字难写。",
+    "distractors": [
+      "～かどうか",
+      "～ておいてください",
+      "～ようにしている"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n4-036",
+    "level": "N4",
+    "pattern": "～始める",
+    "connection": "动词ます形去ます + 始める",
+    "connection_type": "verb_masu",
+    "register": "neutral",
+    "meaning": "表示动作的开始。",
+    "example_jp": "雨が降り始めました。",
+    "example_zh": "开始下雨了。",
+    "distractors": [
+      "～という",
+      "～たらどうですか",
+      "～ことにしている"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n4-037",
+    "level": "N4",
+    "pattern": "～続ける",
+    "connection": "动词ます形去ます + 続ける",
+    "connection_type": "verb_masu",
+    "register": "neutral",
+    "meaning": "表示动作持续不断。",
+    "example_jp": "三時間も歩き続けました。",
+    "example_zh": "连续走了三个小时。",
+    "distractors": [
+      "～ばあい",
+      "～てみたい",
+      "～ことになった"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n4-038",
+    "level": "N4",
+    "pattern": "～終わる",
+    "connection": "动词ます形去ます + 終わる",
+    "connection_type": "verb_masu",
+    "register": "neutral",
+    "meaning": "表示动作结束。",
+    "example_jp": "本を読み終わりました。",
+    "example_zh": "书读完了。",
+    "distractors": [
+      "～まま",
+      "～がる",
+      "～ようになった"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n4-039",
+    "level": "N4",
+    "pattern": "～なさい",
+    "connection": "动词ます形去ます + なさい",
+    "connection_type": "verb_masu",
+    "register": "neutral",
+    "meaning": "命令，多用于长辈对晚辈或老师对学生。",
+    "example_jp": "早く寝なさい。",
+    "example_zh": "快点睡。",
+    "distractors": [
+      "～ために（原因）",
+      "～たがる",
+      "～あいだ"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n4-040",
+    "level": "N4",
+    "pattern": "～てもらいたい",
+    "connection": "动词て形 + もらいたい",
+    "connection_type": "verb_te",
+    "register": "neutral",
+    "meaning": "希望别人为自己做某事，语气委婉。",
+    "example_jp": "この書類を見てもらいたいです。",
+    "example_zh": "想请你看看这份文件。",
+    "distractors": [
+      "～ように（比喻）",
+      "～そうもない",
+      "～つもりだった"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n4-041",
+    "level": "N4",
+    "pattern": "～ことがある",
+    "connection": "动词辞书形 + ことがある",
+    "connection_type": "verb_dict",
+    "register": "neutral",
+    "meaning": "表示「有时会…」，与「たことがある」区分。",
+    "example_jp": "朝はパンを食べることがあります。",
+    "example_zh": "早上有时吃面包。",
+    "distractors": [
+      "～し～し",
+      "～られる（尊敬）",
+      "～あいだに"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n4-042",
+    "level": "N4",
+    "pattern": "～かどうか",
+    "connection": "普通形 + かどうか",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "表示是否，用于间接疑问。",
+    "example_jp": "行くかどうか、まだ決めていません。",
+    "example_zh": "去不去还没决定。",
+    "distractors": [
+      "～てもかまわない",
+      "～お～になる",
+      "～までに"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n4-043",
+    "level": "N4",
+    "pattern": "～という",
+    "connection": "名词 + という + 名词",
+    "connection_type": "noun",
+    "register": "neutral",
+    "meaning": "表示称谓或内容，「叫做…的」。",
+    "example_jp": "田中という人を知っていますか。",
+    "example_zh": "你认识一个叫田中的人吗？",
+    "distractors": [
+      "～てはだめだ",
+      "～お～する",
+      "～ところが"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n4-044",
+    "level": "N4",
+    "pattern": "～ばあい",
+    "connection": "动词／形容词 + ばあい",
+    "connection_type": "verb_general",
+    "register": "formal",
+    "meaning": "表示「在…情况下」，较书面。",
+    "example_jp": "雨の場合は、中止します。",
+    "example_zh": "下雨的话就取消。",
+    "distractors": [
+      "～ないと",
+      "～ていただく",
+      "～ところで"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n4-045",
+    "level": "N4",
+    "pattern": "～まま",
+    "connection": "动词た形／ない形 + まま",
+    "connection_type": "verb_ta",
+    "register": "neutral",
+    "meaning": "表示保持某种状态不变。",
+    "example_jp": "窓を開けたまま寝ました。",
+    "example_zh": "开着窗户睡着了。",
+    "distractors": [
+      "～なくてはならない",
+      "～てくださる",
+      "～によると"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n4-046",
+    "level": "N4",
+    "pattern": "～ために（原因）",
+    "connection": "名词 + の／普通形 + ために",
+    "connection_type": "noun",
+    "register": "formal",
+    "meaning": "表示原因，「因为…」，较书面。",
+    "example_jp": "台風のために、電車が止まりました。",
+    "example_zh": "因为台风，电车停了。",
+    "distractors": [
+      "～だけでなく",
+      "～てやる",
+      "～くらいなら"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n4-047",
+    "level": "N4",
+    "pattern": "～ように（比喻）",
+    "connection": "名词 + の／普通形 + ように",
+    "connection_type": "noun",
+    "register": "neutral",
+    "meaning": "表示比喻或示例，「像…一样」。",
+    "example_jp": "彼は子供のように笑います。",
+    "example_zh": "他像孩子一样笑。",
+    "distractors": [
+      "～ておいてください",
+      "～ようにしている",
+      "～なければいけない"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n4-048",
+    "level": "N4",
+    "pattern": "～し～し",
+    "connection": "普通形 + し",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "并列若干理由或特征。",
+    "example_jp": "安いし、近いし、いい店です。",
+    "example_zh": "又便宜又近，是家好店。",
+    "distractors": [
+      "～たらどうですか",
+      "～ことにしている",
+      "～たことがない"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n4-049",
+    "level": "N4",
+    "pattern": "～てもかまわない",
+    "connection": "动词て形 + もかまわない",
+    "connection_type": "verb_te",
+    "register": "neutral",
+    "meaning": "表示允许，「…也没关系」。",
+    "example_jp": "時間がかかってもかまいません。",
+    "example_zh": "花时间也没关系。",
+    "distractors": [
+      "～てみたい",
+      "～ことになった",
+      "～てしまった"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n4-050",
+    "level": "N4",
+    "pattern": "～てはだめだ",
+    "connection": "动词て形 + はだめだ",
+    "connection_type": "verb_te",
+    "register": "neutral",
+    "meaning": "表示禁止，「不可以…」。",
+    "example_jp": "ここに入ってはだめです。",
+    "example_zh": "不可以进去。",
+    "distractors": [
+      "～がる",
+      "～ようになった",
+      "～てみると"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n4-051",
+    "level": "N4",
+    "pattern": "～ないと",
+    "connection": "动词ない形 + と",
+    "connection_type": "verb_nai",
+    "register": "casual",
+    "meaning": "口语表示「不…的话就（不行）」，常省略后项。",
+    "example_jp": "早く行かないと。",
+    "example_zh": "不快点去可不行。",
+    "distractors": [
+      "～たがる",
+      "～あいだ",
+      "～させてください"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n4-052",
+    "level": "N4",
+    "pattern": "～なくてはならない",
+    "connection": "动词ない形 + くてはならない",
+    "connection_type": "verb_nai",
+    "register": "neutral",
+    "meaning": "表示义务，「必须…」。",
+    "example_jp": "毎日練習しなくてはなりません。",
+    "example_zh": "必须每天练习。",
+    "distractors": [
+      "～そうもない",
+      "～つもりだった",
+      "～くせに"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n4-053",
+    "level": "N4",
+    "pattern": "～だけでなく",
+    "connection": "名词／普通形 + だけでなく",
+    "connection_type": "noun",
+    "register": "neutral",
+    "meaning": "表示「不仅…而且…」。",
+    "example_jp": "英語だけでなく、日本語も話せます。",
+    "example_zh": "不仅会英语，还会日语。",
+    "distractors": [
+      "～られる（尊敬）",
+      "～あいだに",
+      "～んですが"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n4-054",
+    "level": "N4",
+    "pattern": "～ておいてください",
+    "connection": "动词て形 + おいてください",
+    "connection_type": "verb_te",
+    "register": "neutral",
+    "meaning": "请对方预先做好某事。",
+    "example_jp": "会議の前に資料を読んでおいてください。",
+    "example_zh": "请在会前先把资料读了。",
+    "distractors": [
+      "～お～になる",
+      "～までに",
+      "～わけがない"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n4-055",
+    "level": "N4",
+    "pattern": "～たらどうですか",
+    "connection": "动词た形 + らどうですか",
+    "connection_type": "verb_ta",
+    "register": "neutral",
+    "meaning": "提出建议，「…怎么样」。",
+    "example_jp": "少し休んだらどうですか。",
+    "example_zh": "稍微休息一下怎么样？",
+    "distractors": [
+      "～お～する",
+      "～ところが",
+      "～ようにみえる"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n4-056",
+    "level": "N4",
+    "pattern": "～てみたい",
+    "connection": "动词て形 + みたい",
+    "connection_type": "verb_te",
+    "register": "neutral",
+    "meaning": "表示想试着做某事。",
+    "example_jp": "このケーキを食べてみたいです。",
+    "example_zh": "想尝尝这个蛋糕。",
+    "distractors": [
+      "～ていただく",
+      "～ところで",
+      "～ふりをする"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n4-057",
+    "level": "N4",
+    "pattern": "～がる",
+    "connection": "形容词词干 + がる",
+    "connection_type": "adjective",
+    "register": "neutral",
+    "meaning": "表示第三人称的感受或愿望。",
+    "example_jp": "子供は新しいおもちゃをほしがっています。",
+    "example_zh": "孩子想要新玩具。",
+    "distractors": [
+      "～てくださる",
+      "～によると",
+      "～ておきながら"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n4-058",
+    "level": "N4",
+    "pattern": "～たがる",
+    "connection": "动词ます形去ます + たがる",
+    "connection_type": "verb_masu",
+    "register": "neutral",
+    "meaning": "表示第三人称想做某事。",
+    "example_jp": "弟はゲームをしたがっています。",
+    "example_zh": "弟弟想玩游戏。",
+    "distractors": [
+      "～てやる",
+      "～くらいなら",
+      "～てもいいですか"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n4-059",
+    "level": "N4",
+    "pattern": "～そうもない",
+    "connection": "动词ます形去ます + そうもない",
+    "connection_type": "verb_masu",
+    "register": "neutral",
+    "meaning": "表示看起来不会发生。",
+    "example_jp": "この雨は止みそうもないです。",
+    "example_zh": "这雨看起来不会停。",
+    "distractors": [
+      "～ようにしている",
+      "～なければいけない",
+      "～てはいけない"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n4-060",
+    "level": "N4",
+    "pattern": "～られる（尊敬）",
+    "connection": "动词ない形 + れる／られる",
+    "connection_type": "verb_nai",
+    "register": "formal",
+    "meaning": "敬语的一种，抬高对方动作。",
+    "example_jp": "先生はもう帰られました。",
+    "example_zh": "老师已经回去了。",
+    "distractors": [
+      "～ことにしている",
+      "～たことがない",
+      "～つもりで"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n4-061",
+    "level": "N4",
+    "pattern": "～お～になる",
+    "connection": "お + 动词ます形 + になる",
+    "connection_type": "verb_masu",
+    "register": "formal",
+    "meaning": "尊敬语，用于对方的行为。",
+    "example_jp": "社長は何時にお戻りになりますか。",
+    "example_zh": "社长几点回来？",
+    "distractors": [
+      "～ことになった",
+      "～てしまった",
+      "～ようにしてください"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n4-062",
+    "level": "N4",
+    "pattern": "～お～する",
+    "connection": "お + 动词ます形 + する",
+    "connection_type": "verb_masu",
+    "register": "neutral",
+    "meaning": "谦让语，降低自己的行为。",
+    "example_jp": "お荷物をお持ちします。",
+    "example_zh": "我来帮您拿行李。",
+    "distractors": [
+      "～ようになった",
+      "～てみると",
+      "～てくれませんか"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n4-063",
+    "level": "N4",
+    "pattern": "～ていただく",
+    "connection": "动词て形 + いただく",
+    "connection_type": "verb_te",
+    "register": "neutral",
+    "meaning": "请对方为自己做，谦让语。",
+    "example_jp": "先生に説明していただきました。",
+    "example_zh": "请老师做了说明。",
+    "distractors": [
+      "～あいだ",
+      "～させてください",
+      "～てもらえませんか"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n4-064",
+    "level": "N4",
+    "pattern": "～てくださる",
+    "connection": "动词て形 + くださる",
+    "connection_type": "verb_te",
+    "register": "formal",
+    "meaning": "对方为自己做，尊敬语。",
+    "example_jp": "部長が案内してくださいました。",
+    "example_zh": "部长为我做了介绍。",
+    "distractors": [
+      "～つもりだった",
+      "～くせに",
+      "～させてもらう"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n4-065",
+    "level": "N4",
+    "pattern": "～てやる",
+    "connection": "动词て形 + やる",
+    "connection_type": "verb_te",
+    "register": "casual",
+    "meaning": "为晚辈或动植物做某事，语气较随便。",
+    "example_jp": "犬に餌を買ってやりました。",
+    "example_zh": "给狗买了饲料。",
+    "distractors": [
+      "～あいだに",
+      "～んですが",
+      "～てあげましょうか"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n4-066",
+    "level": "N4",
+    "pattern": "～ようにしている",
+    "connection": "动词辞书形／ない形 + ようにしている",
+    "connection_type": "verb_nai",
+    "register": "neutral",
+    "meaning": "表示努力保持某种习惯。",
+    "example_jp": "毎朝走るようにしています。",
+    "example_zh": "我尽量每天早上跑步。",
+    "distractors": [
+      "～までに",
+      "～わけがない",
+      "～そうになると"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n4-067",
+    "level": "N4",
+    "pattern": "～ことにしている",
+    "connection": "动词辞书形／ない形 + ことにしている",
+    "connection_type": "verb_nai",
+    "register": "neutral",
+    "meaning": "表示自己定的习惯或规矩。",
+    "example_jp": "夜はコーヒーを飲まないことにしています。",
+    "example_zh": "我晚上不喝咖啡。",
+    "distractors": [
+      "～ところが",
+      "～ようにみえる",
+      "～てごらん"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n4-068",
+    "level": "N4",
+    "pattern": "～ことになった",
+    "connection": "动词辞书形／ない形 + ことになった",
+    "connection_type": "verb_nai",
+    "register": "neutral",
+    "meaning": "表示由外部决定的结果。",
+    "example_jp": "来月、転勤することになりました。",
+    "example_zh": "下个月要调职了。",
+    "distractors": [
+      "～ところで",
+      "～ふりをする",
+      "～たばかり"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n4-069",
+    "level": "N4",
+    "pattern": "～ようになった",
+    "connection": "动词辞书形／ない形 + ようになった",
+    "connection_type": "verb_nai",
+    "register": "neutral",
+    "meaning": "表示状态或能力的变化。",
+    "example_jp": "日本語が話せるようになりました。",
+    "example_zh": "变得会说日语了。",
+    "distractors": [
+      "～によると",
+      "～ておきながら",
+      "～てばかりいる"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n4-070",
+    "level": "N4",
+    "pattern": "～あいだ",
+    "connection": "名词 + の／动词ている + あいだ",
+    "connection_type": "noun_or_verb",
+    "register": "neutral",
+    "meaning": "表示「在…期间」，后项持续。",
+    "example_jp": "夏休みのあいだ、ずっと実家にいました。",
+    "example_zh": "暑假期间一直待在老家。",
+    "distractors": [
+      "～くらいなら",
+      "～てもいいですか",
+      "～てある"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n4-071",
+    "level": "N4",
+    "pattern": "～つもりだった",
+    "connection": "动词辞书形 + つもりだった",
+    "connection_type": "verb_dict",
+    "register": "neutral",
+    "meaning": "表示原本的打算，暗示没实现。",
+    "example_jp": "行くつもりでしたが、行けませんでした。",
+    "example_zh": "本来打算去，但没能去。",
+    "distractors": [
+      "～なければいけない",
+      "～てはいけない",
+      "～ておく"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n4-072",
+    "level": "N4",
+    "pattern": "～あいだに",
+    "connection": "动词ている／名词の + 間（あいだ）に",
+    "connection_type": "noun_or_verb",
+    "register": "neutral",
+    "meaning": "表示在…期间内（做完某事）。",
+    "example_jp": "夏休みの間に、本を五冊読んだ。",
+    "example_zh": "暑假期间读了五本书。",
+    "distractors": [
+      "～たことがない",
+      "～つもりで",
+      "～てしまう"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n4-073",
+    "level": "N4",
+    "pattern": "～までに",
+    "connection": "名词／动词辞书形 + までに",
+    "connection_type": "noun_or_verb",
+    "register": "neutral",
+    "meaning": "表示在…之前（完成）。",
+    "example_jp": "金曜日までに、レポートを出してください。",
+    "example_zh": "请在周五之前交报告。",
+    "distractors": [
+      "～てしまった",
+      "～ようにしてください",
+      "～てみる"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n4-074",
+    "level": "N4",
+    "pattern": "～ところが",
+    "connection": "句子 + ところが",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "表示转折，「然而」，与预期相反。",
+    "example_jp": "急いで行った。ところが、店は閉まっていた。",
+    "example_zh": "急忙赶去，可店已经关了。",
+    "distractors": [
+      "～てみると",
+      "～てくれませんか",
+      "～ていく"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n4-075",
+    "level": "N4",
+    "pattern": "～ところで",
+    "connection": "动词た形 + ところで",
+    "connection_type": "verb_ta",
+    "register": "neutral",
+    "meaning": "表示「即使…也（没用）」。",
+    "example_jp": "今から行ったところで、間に合わないよ。",
+    "example_zh": "现在去也来不及了。",
+    "distractors": [
+      "～させてください",
+      "～てもらえませんか",
+      "～てくる"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n4-076",
+    "level": "N4",
+    "pattern": "～によると",
+    "connection": "名词 + によると",
+    "connection_type": "noun",
+    "register": "neutral",
+    "meaning": "表示信息来源，「据…说」。",
+    "example_jp": "天気予報によると、明日は晴れだそうだ。",
+    "example_zh": "据天气预报说明天晴。",
+    "distractors": [
+      "～くせに",
+      "～させてもらう",
+      "～そうだ（样态）"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n4-077",
+    "level": "N4",
+    "pattern": "～くらいなら",
+    "connection": "动词辞书形 + くらいなら",
+    "connection_type": "verb_dict",
+    "register": "neutral",
+    "meaning": "表示「与其…还不如」。",
+    "example_jp": "嫌われるくらいなら、正直に話したい。",
+    "example_zh": "与其被讨厌，我更想说实话。",
+    "distractors": [
+      "～んですが",
+      "～てあげましょうか",
+      "～そうだ（传闻）"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n4-078",
+    "level": "N4",
+    "pattern": "～なければいけない",
+    "connection": "动词ない形 + なければいけない",
+    "connection_type": "verb_nai",
+    "register": "neutral",
+    "meaning": "表示必须做某事。",
+    "example_jp": "明日までに返さなければいけない。",
+    "example_zh": "必须在明天之前还。",
+    "distractors": [
+      "～わけがない",
+      "～そうになると",
+      "～らしい"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n4-079",
+    "level": "N4",
+    "pattern": "～たことがない",
+    "connection": "动词た形 + ことがない",
+    "connection_type": "verb_ta",
+    "register": "neutral",
+    "meaning": "表示从未有过某种经历。",
+    "example_jp": "一度も海外へ行ったことがない。",
+    "example_zh": "一次也没去过国外。",
+    "distractors": [
+      "～ようにみえる",
+      "～てごらん",
+      "～ようだ"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n4-080",
+    "level": "N4",
+    "pattern": "～てしまった",
+    "connection": "动词て形 + しまった",
+    "connection_type": "verb_te",
+    "register": "neutral",
+    "meaning": "表示动作已完成，或带有遗憾。",
+    "example_jp": "ケーキを全部食べてしまった。",
+    "example_zh": "把蛋糕全吃光了。",
+    "distractors": [
+      "～ふりをする",
+      "～たばかり",
+      "～みたいだ"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n4-081",
+    "level": "N4",
+    "pattern": "～てみると",
+    "connection": "动词て形 + みると",
+    "connection_type": "verb_te",
+    "register": "neutral",
+    "meaning": "表示试着做了之后发现…。",
+    "example_jp": "開けてみると、中は空だった。",
+    "example_zh": "打开一看，里面是空的。",
+    "distractors": [
+      "～ておきながら",
+      "～てばかりいる",
+      "～かもしれない"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n4-082",
+    "level": "N4",
+    "pattern": "～させてください",
+    "connection": "动词使役形 + てください",
+    "connection_type": "verb_general",
+    "register": "neutral",
+    "meaning": "表示请求让自己做某事。",
+    "example_jp": "この仕事は私にやらせてください。",
+    "example_zh": "这项工作请让我来做。",
+    "distractors": [
+      "～てもいいですか",
+      "～てある",
+      "～はずだ"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n4-083",
+    "level": "N4",
+    "pattern": "～くせに",
+    "connection": "名词の／普通形 + くせに",
+    "connection_type": "noun",
+    "register": "neutral",
+    "meaning": "表示「明明…却…」，带责备。",
+    "example_jp": "知っているくせに、教えてくれない。",
+    "example_zh": "明明知道却不告诉我。",
+    "distractors": [
+      "～てはいけない",
+      "～ておく",
+      "～ことにする"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n4-084",
+    "level": "N4",
+    "pattern": "～んですが",
+    "connection": "普通形 + んですが",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "委婉提出话题或请求。",
+    "example_jp": "すみません、道が分からないんですが。",
+    "example_zh": "不好意思，我不认识路。",
+    "distractors": [
+      "～つもりで",
+      "～てしまう",
+      "～ことになる"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n4-085",
+    "level": "N4",
+    "pattern": "～わけがない",
+    "connection": "普通形 + わけがない",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "表示「不可能…」。",
+    "example_jp": "こんなに難しい問題、解けるわけがない。",
+    "example_zh": "这么难的题不可能解得出。",
+    "distractors": [
+      "～ようにしてください",
+      "～てみる",
+      "～ようにする"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n4-086",
+    "level": "N4",
+    "pattern": "～ようにみえる",
+    "connection": "普通形 + ように見える",
+    "connection_type": "general",
+    "register": "neutral",
+    "meaning": "表示「看起来…」。",
+    "example_jp": "彼は少し疲れているように見える。",
+    "example_zh": "他看起来有点累。",
+    "distractors": [
+      "～てくれませんか",
+      "～ていく",
+      "～ようになる"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n4-087",
+    "level": "N4",
+    "pattern": "～ふりをする",
+    "connection": "名词の／动词た形 + ふりをする",
+    "connection_type": "noun_or_verb",
+    "register": "neutral",
+    "meaning": "表示装作…。",
+    "example_jp": "寝ているふりをしていた。",
+    "example_zh": "假装在睡觉。",
+    "distractors": [
+      "～てもらえませんか",
+      "～てくる",
+      "～ために（目的）"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n4-088",
+    "level": "N4",
+    "pattern": "～ておきながら",
+    "connection": "动词て形 + おきながら",
+    "connection_type": "verb_te",
+    "register": "formal",
+    "meaning": "表示「明明…却…」，比 くせに 更书面。",
+    "example_jp": "約束しておきながら、来なかった。",
+    "example_zh": "明明约好了却没来。",
+    "distractors": [
+      "～させてもらう",
+      "～そうだ（样态）",
+      "～ように（目的）"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n4-089",
+    "level": "N4",
+    "pattern": "～てもいいですか",
+    "connection": "动词て形 + てもいいですか",
+    "connection_type": "verb_te",
+    "register": "neutral",
+    "meaning": "请求许可，「可以…吗」。",
+    "example_jp": "この椅子に座ってもいいですか。",
+    "example_zh": "可以坐这把椅子吗？",
+    "distractors": [
+      "～てあげましょうか",
+      "～そうだ（传闻）",
+      "～ので"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n4-090",
+    "level": "N4",
+    "pattern": "～てはいけない",
+    "connection": "动词て形 + てはいけない",
+    "connection_type": "verb_te",
+    "register": "neutral",
+    "meaning": "表示禁止，「不可以…」。",
+    "example_jp": "ここで写真を撮ってはいけない。",
+    "example_zh": "这里不可以拍照。",
+    "distractors": [
+      "～そうになると",
+      "～らしい",
+      "～のに"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n4-091",
+    "level": "N4",
+    "pattern": "～つもりで",
+    "connection": "动词辞书形／た形 + つもりで",
+    "connection_type": "verb_ta",
+    "register": "neutral",
+    "meaning": "表示「当作…（来做）」。",
+    "example_jp": "先生になったつもりで説明してみて。",
+    "example_zh": "就当自己是老师来讲讲看。",
+    "distractors": [
+      "～てごらん",
+      "～ようだ",
+      "～ても"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n4-092",
+    "level": "N4",
+    "pattern": "～ようにしてください",
+    "connection": "动词辞书形／ない形 + ようにしてください",
+    "connection_type": "verb_nai",
+    "register": "neutral",
+    "meaning": "表示请求对方努力做到。",
+    "example_jp": "毎日運動するようにしてください。",
+    "example_zh": "请尽量每天运动。",
+    "distractors": [
+      "～たばかり",
+      "～みたいだ",
+      "～たら"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n4-093",
+    "level": "N4",
+    "pattern": "～てくれませんか",
+    "connection": "动词て形 + くれませんか",
+    "connection_type": "verb_te",
+    "register": "neutral",
+    "meaning": "委婉请求对方做某事。",
+    "example_jp": "ちょっと手伝ってくれませんか。",
+    "example_zh": "能帮我一下吗？",
+    "distractors": [
+      "～てばかりいる",
+      "～かもしれない",
+      "～なら"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n4-094",
+    "level": "N4",
+    "pattern": "～てもらえませんか",
+    "connection": "动词て形 + もらえませんか",
+    "connection_type": "verb_te",
+    "register": "neutral",
+    "meaning": "请求对方为自己做某事，更客气。",
+    "example_jp": "この書類を見てもらえませんか。",
+    "example_zh": "能帮我看一下这份文件吗？",
+    "distractors": [
+      "～てある",
+      "～はずだ",
+      "～ば"
+    ],
+    "bucket": 4
+  },
+  {
+    "id": "g-n4-095",
+    "level": "N4",
+    "pattern": "～させてもらう",
+    "connection": "动词使役形 + てもらう",
+    "connection_type": "verb_general",
+    "register": "neutral",
+    "meaning": "表示请对方允许自己做。",
+    "example_jp": "今日は早く帰らせてもらいます。",
+    "example_zh": "今天请允许我早点回去。",
+    "distractors": [
+      "～ておく",
+      "～ことにする",
+      "～と（条件）"
+    ],
+    "bucket": 5
+  },
+  {
+    "id": "g-n4-096",
+    "level": "N4",
+    "pattern": "～てあげましょうか",
+    "connection": "动词て形 + あげましょうか",
+    "connection_type": "verb_te",
+    "register": "neutral",
+    "meaning": "主动提出为对方做某事。",
+    "example_jp": "荷物を持ってあげましょうか。",
+    "example_zh": "要我帮你拿行李吗？",
+    "distractors": [
+      "～てしまう",
+      "～ことになる",
+      "～させる（使役）"
+    ],
+    "bucket": 6
+  },
+  {
+    "id": "g-n4-097",
+    "level": "N4",
+    "pattern": "～そうになると",
+    "connection": "动词辞书形 + そうになると",
+    "connection_type": "verb_dict",
+    "register": "neutral",
+    "meaning": "表示「快要…的时候」。",
+    "example_jp": "帰ろうとしたところ、電話が鳴った。",
+    "example_zh": "正要回去时电话响了。",
+    "distractors": [
+      "～てみる",
+      "～ようにする",
+      "～られる（受身）"
+    ],
+    "bucket": 1
+  },
+  {
+    "id": "g-n4-098",
+    "level": "N4",
+    "pattern": "～てごらん",
+    "connection": "动词て形 + ごらん",
+    "connection_type": "verb_te",
+    "register": "neutral",
+    "meaning": "表示「试着…看看」，对孩子或晚辈。",
+    "example_jp": "この絵、ちょっと見てごらん。",
+    "example_zh": "这幅画，你来看看。",
+    "distractors": [
+      "～ていく",
+      "～ようになる",
+      "～られる（可能）"
+    ],
+    "bucket": 2
+  },
+  {
+    "id": "g-n4-099",
+    "level": "N4",
+    "pattern": "～たばかり",
+    "connection": "动词た形 + ばかり",
+    "connection_type": "verb_ta",
+    "register": "neutral",
+    "meaning": "表示刚做完某事。",
+    "example_jp": "今、昼ごはんを食べたばかりです。",
+    "example_zh": "刚吃完午饭。",
+    "distractors": [
+      "～てくる",
+      "～ために（目的）",
+      "～ていただけませんか"
+    ],
+    "bucket": 3
+  },
+  {
+    "id": "g-n4-100",
+    "level": "N4",
+    "pattern": "～てばかりいる",
+    "connection": "动词て形 + ばかりいる",
+    "connection_type": "verb_te",
+    "register": "neutral",
+    "meaning": "表示「总是…（多为不满）」。",
+    "example_jp": "彼は文句を言ってばかりいる。",
+    "example_zh": "他总是在抱怨。",
+    "distractors": [
+      "～そうだ（样态）",
+      "～ように（目的）",
+      "～させられる"
+    ],
+    "bucket": 4
+  }
+]

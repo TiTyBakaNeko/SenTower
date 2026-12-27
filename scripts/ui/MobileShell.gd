@@ -211,12 +211,12 @@ static func open_settings_modal(parent: Control) -> void:
 	)
 	root.add_child(bg_btn)
 
-	var card := ThemeFactory.make_paper_card(32, 28, 34, ThemeFactory.CARD_WHITE, ThemeFactory.CARD_BORDER, 28)
+	var card := ThemeFactory.make_paper_card(32, 28, 34, ThemeFactory.CARD_WHITE, ThemeFactory.CARD_BORDER, 6)
 	card.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	card.offset_left = -440
 	card.offset_right = 440
-	card.offset_top = -370
-	card.offset_bottom = 370
+	card.offset_top = -415
+	card.offset_bottom = 415
 	root.add_child(card)
 
 	var v := VBoxContainer.new()
@@ -306,6 +306,29 @@ static func open_settings_modal(parent: Control) -> void:
 		)
 		furi_h.add_child(fb)
 	v.add_child(furi_h)
+
+	# 诊断开关（默认关闭）
+	var diag_row := HBoxContainer.new()
+	diag_row.add_theme_constant_override("separation", 14)
+	diag_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	var diag_v := VBoxContainer.new()
+	diag_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	diag_v.add_theme_constant_override("separation", 2)
+	diag_v.add_child(ThemeFactory.make_label("显示帧率（FPS）", 20, ThemeFactory.INK_PRIMARY, true))
+	diag_v.add_child(ThemeFactory.make_label("在顶部安全区显示实时 FPS 与渲染器", 17, ThemeFactory.INK_SECONDARY, false))
+	diag_row.add_child(diag_v)
+	var b_fps := Button.new()
+	b_fps.custom_minimum_size = Vector2(180, 58)
+	b_fps.text = "帧率：开" if SaveManager.is_show_fps() else "帧率：关"
+	ThemeFactory.style_tactical_btn(b_fps, "sage" if SaveManager.is_show_fps() else "secondary", 20, 18.0, 0.0, 12, 6)
+	b_fps.pressed.connect(func() -> void:
+		var on: bool = SaveManager.toggle_show_fps()
+		b_fps.text = "帧率：开" if on else "帧率：关"
+		ThemeFactory.style_tactical_btn(b_fps, "sage" if on else "secondary", 20, 18.0, 0.0, 12, 6)
+		SynthAudio.play_tap()
+	)
+	diag_row.add_child(b_fps)
+	v.add_child(diag_row)
 
 	# 版本与热更新区块
 	var upd_card := PanelContainer.new()

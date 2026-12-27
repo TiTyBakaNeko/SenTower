@@ -663,6 +663,7 @@ func open_shop_modal() -> void:
 	var scroll := ScrollContainer.new()
 	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	ThemeFactory.setup_touch_scroll(scroll)
 	scroll_wrap.add_child(scroll)
 
 	var grid_outer := VBoxContainer.new()
@@ -852,6 +853,7 @@ func open_run_pool_modal() -> void:
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	ThemeFactory.setup_touch_scroll(scroll)
 	v.add_child(scroll)
 
 	var lv := VBoxContainer.new()
@@ -940,6 +942,7 @@ func _show_build_modal() -> void:
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	ThemeFactory.setup_touch_scroll(scroll)
 	v.add_child(scroll)
 	var lv := VBoxContainer.new()
 	lv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1313,6 +1316,7 @@ func _open_upgrade_blessing_modal(cands: Array) -> void:
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	ThemeFactory.setup_touch_scroll(scroll)
 	v.add_child(scroll)
 	var lv := VBoxContainer.new()
 	lv.size_flags_horizontal = Control.SIZE_EXPAND_FILL

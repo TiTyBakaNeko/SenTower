@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Godot 4.8" src="https://img.shields.io/badge/Godot-4.8-478CBF?logo=godotengine&logoColor=white" />
-  <img alt="Release" src="https://img.shields.io/badge/Release-v1.1.2-D9625B" />
+  <img alt="Release" src="https://img.shields.io/badge/Release-v1.1.3-D9625B" />
   <img alt="Platform" src="https://img.shields.io/badge/Platform-Android%20%7C%20Desktop-5D8B86" />
   <img alt="License" src="https://img.shields.io/badge/License-MIT-5A749A" />
 </p>
@@ -11,14 +11,13 @@ An offline-first **watercolor paper-cut roguelike RPG** for mastering Japanese �
 
 千言塔是一款 **支持离线单机游玩与双源增量热更新的清新现代手绘 / 矢量纸片风日语学习 RPG**，将五十音、词干活用、核心语法、长难句斩切与双声离线语音融入轻快爽利的爬塔构筑循环，覆盖零基础至 JLPT N1 全阶段。
 
-## What's New in v1.1.2
+## What's New in v1.1.3
 
-- **Zero-Shader Paper Grain Overlay**: Replaced fullscreen procedural `paper_grain.gdshader` (including stacked modal overlays) with a cached `128×128` seamless tileable `ImageTexture`, removing per-pixel fragment math on mobile tile-based GPUs.
-- **Native Paper Cards & Reduced Overdraw**: Removed per-card `ShaderMaterial` from `ThemeFactory.attach_chamfer_bg` (now native `Panel` + cached `StyleBoxFlat`), and capped soft shadows (`18 → 4` on cards, `12 → 3` on options) to cut overdraw by over 60% while keeping the crisp V9 paper-cut look.
-- **Main-Thread Hot-Loop & Redraw Hygiene**: Switched `TitleScene._process` off layout offsets (`position.y` + threshold), cached `DungeonBattleScene` label states to eliminate per-frame theme writes, throttled redraws (`FX` 20 Hz, `ATB` 30 Hz, `RunMap` 15 Hz skipped under modals, `KanaPitch` 20 Hz), paused Hub idle/particles behind overlays, and cached sakura petal textures.
-- **Pre-Synthesized Audio Pool**: Replaced real-time `AudioStreamGenerator` PCM synthesis in `SynthAudio.gd` with a pre-synthesized 16-bit mono `AudioStreamWAV` cache and 6-voice player pool (desktop combo SFX average `0.237 ms → 0.0079 ms`, zero dropped hits).
-- **GL Compatibility Pipeline & VRAM Compression**: Switched desktop & mobile renderers to `gl_compatibility` with Linear texture filtering, mobile `Engine.max_fps = 60`, `ResourceLoader`-first texture loading, and ETC2/ASTC VRAM compression on 6 large V9 backgrounds — shrinking the signed APK to **158.24 MB** (`-3.92 MB` vs. `v1.1.1`).
-- **Paginated Notebook**: Added lightweight pagination (`PAGE_SIZE = 20`) to `NotebookModal` (wordbook, nemesis, vocab, grammar), cutting open time (`131.4 ms → 59.5 ms`) and node count (`748 → 324` for 60 entries).
+- **Touch Scroll Fix & Kinetic Fling**: Added lightweight `TouchScrollHelper` (`ThemeFactory.setup_touch_scroll`) across all **13 `ScrollContainer`s** (including a new `ScrollContainer` wrapper for the curriculum drawer unit list on shorter 16:9 phones). Sets `scroll_deadzone = 18`, `follow_focus = false`, recursively sanitizes existing and dynamically added (`child_entered_tree`) subtrees (`PanelContainer`/`Button`/containers → `MOUSE_FILTER_PASS` preserving `IGNORE`; display nodes → `MOUSE_FILTER_IGNORE`), suppresses accidental button taps after `> 18 px` drag, drives smooth exponential kinetic fling (`exp(-6.5 * delta)`), and sleeps with `set_process(false)` when idle. Defaulted `ThemeFactory.make_paper_card()` to `MOUSE_FILTER_PASS`.
+- **Crisp Static Font Rasterization**: Switched all 5 CJK/JP font `.import` files (`NotoSansSC-Bold`, `NotoSansSC-Medium`, `BIZ-UDGothicB`, `BIZ-UDGothicR`, `YouSheBiaoTiHei`) from `subpixel_positioning=4` / `hinting=3` to `subpixel_positioning=0` / `hinting=1` and re-imported, eliminating per-frame CPU FreeType glyph rebuilding and font atlas uploads while scrolling.
+- **Offscreen Pass Removal & Asset Downsampling**: Replaced `CLIP_CHILDREN_AND_DRAW` and `shadow_size = 20` on `BountyTowerScene` banner cards with zero-pass `_RoundedCornerMask` + `4 px` soft shadow. Downsampled 3 landscape `assets/v9/` backgrounds (`1536×1024 → 1080×720`, preserving `compress/mode=2` VRAM compression) and 8 transparent RGBA cutouts (`1024×1024 → 768×768`, premultiplied alpha LANCZOS), saving `3,326.5 KB` of source PNGs and ~`14 MB` of decoded cutout memory.
+- **Default-OFF FPS Diagnostic Toggle**: Added an optional `show_fps` switch in Settings that renders a minimal top-safe-area pill (`<N> FPS · GL3`), refreshing every `0.5 s` and sleeping with `set_process(false)` when disabled.
+- **Smaller Signed Release APK**: Shrunk to **156.66 MB** (`-1.58 MB` vs. `v1.1.2`), same release certificate for seamless in-place upgrades.
 
 ## Screenshots
 
@@ -52,8 +51,8 @@ An offline-first **watercolor paper-cut roguelike RPG** for mastering Japanese �
 
 ## Download & Install (Android)
 
-1. Open [Releases · v1.1.2](https://github.com/TiTyBakaNeko/SenTower/releases/tag/v1.1.2) and download **`SenTower-v1.1.2.apk`** (CN mirror: [tityneko.cn/sentower/apk/SenTower-v1.1.2.apk](https://tityneko.cn/sentower/apk/SenTower-v1.1.2.apk)).
-2. Install on Android 7.0+ (`minSdk 24`, `targetSdk 36`, `arm64-v8a` / `armeabi-v7a`). Same release signature as `v1.1.0` / `v1.1.1` for seamless in-place upgrades.
+1. Open [Releases · v1.1.3](https://github.com/TiTyBakaNeko/SenTower/releases/tag/v1.1.3) and download **`SenTower-v1.1.3.apk`** (CN mirror: [tityneko.cn/sentower/apk/SenTower-v1.1.3.apk](https://tityneko.cn/sentower/apk/SenTower-v1.1.3.apk)).
+2. Install on Android 7.0+ (`minSdk 24`, `targetSdk 36`, `arm64-v8a` / `armeabi-v7a`). Same release signature as `v1.1.0`–`v1.1.2` for seamless in-place upgrades.
 3. Everything runs offline — no account or login required; optional update checks stay silent when offline.
 
 ## Run Locally (Godot 4.8)
@@ -74,10 +73,10 @@ godot --headless --path . --script res://tests/test_bot_playthrough.gd
 godot --headless --path . --script res://tools/sim_v91_balance.gd
 ```
 
-Current `v1.1.2` verification baseline:
+Current `v1.1.3` verification baseline:
 
 - Shaders: `4 / 4` compiled cleanly
-- Unit & integration tests: `698 passed, 0 failed` (including 15 performance anti-regression assertions)
+- Unit & integration tests: `755 passed, 0 failed` (including v1.1.2 perf & v1.1.3 touch-scroll/font/texture/FPS assertions)
 - Full-pipeline bot playthrough: `105 passed, 0 failed` (orphan node delta: `0`)
 
 ## Repository Layout

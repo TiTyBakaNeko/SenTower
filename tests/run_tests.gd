@@ -787,8 +787,8 @@ func _run_all() -> void:
 	var presets_txt: String = FileAccess.get_file_as_string("res://export_presets.cfg")
 	_assert(presets_txt.contains('package/unique_name="cn.tityneko.sentower"'), "export preset unique_name is cn.tityneko.sentower")
 	_assert(presets_txt.contains('package/name="千言塔"'), "export preset package name is 千言塔")
-	_assert(presets_txt.contains("version/code=18") and presets_txt.contains('version/name="1.1.2"'), "export preset version is 18 / 1.1.2")
-	_assert(presets_txt.contains('export_path="build/SenTower-v1.1.2.apk"'), "export preset output is build/SenTower-v1.1.2.apk")
+	_assert(presets_txt.contains("version/code=19") and presets_txt.contains('version/name="1.1.3"'), "export preset version is 19 / 1.1.3")
+	_assert(presets_txt.contains('export_path="build/SenTower-v1.1.3.apk"'), "export preset output is build/SenTower-v1.1.3.apk")
 	_assert(presets_txt.contains("addons/*") and presets_txt.contains("tests/*") and presets_txt.contains("godot_v9_qa/*"), "export preset exclude_filter strips dev/QA folders")
 	_assert(presets_txt.contains("permissions/internet=true") and presets_txt.contains("android.permission.REQUEST_INSTALL_PACKAGES"), "export preset declares INTERNET and REQUEST_INSTALL_PACKAGES")
 
@@ -1213,7 +1213,7 @@ func _run_all() -> void:
 		_assert(bool(tamp_res["rolled_back"]) and str(tamp_res["reason"]) == "sha256_mismatch_rollback" and not FileAccess.file_exists(tamp_pck), "HotUpdate Guard 1 intercepts tampered local PCK")
 
 		# Non-Android graceful fallback (never throws FileUriExposedException / never calls file://)
-		var fb_res: Dictionary = hu.call("install_downloaded_apk", probe_file, "https://tityneko.cn/sentower/apk/SenTower-v1.1.2.apk")
+		var fb_res: Dictionary = hu.call("install_downloaded_apk", probe_file, "https://tityneko.cn/sentower/apk/SenTower-v1.1.3.apk")
 		_assert(not bool(fb_res["ok"]) and str(fb_res["code"]) == "fallback_browser", "HotUpdate gracefully falls back to browser on non-Android host")
 
 		# V11.1 clean starter save & safe one-time demo save migration tests
@@ -1304,6 +1304,166 @@ func _run_all() -> void:
 		_assert(rm_src_p.contains("_redraw_acc") and rm_src_p.contains("not overlay_open"), "V11.2 RunMapScene throttles redraws and skips when overlay is visible")
 		var nb_src_p: String = FileAccess.get_file_as_string("res://scripts/scenes/NotebookModal.gd")
 		_assert(nb_src_p.contains("PAGE_SIZE") and nb_src_p.contains("_append_pager"), "V11.2 NotebookModal paginates long lists")
+
+		# V1.1.3 Touch Scroll + Font Rasterization + Bounty Card + Texture Size + FPS Toggle Assertions
+		var tmp_card_v113 := ThemeFactory.make_paper_card()
+		_assert(tmp_card_v113.mouse_filter == Control.MOUSE_FILTER_PASS, "V11.3 make_paper_card defaults to MOUSE_FILTER_PASS")
+		tmp_card_v113.free()
+
+		# All 13 ScrollContainers (12 existing + CampaignMapScene cards_scroll) must wire setup_touch_scroll
+		var scroll_files: Array[String] = [
+			"res://scripts/scenes/BountyTowerScene.gd",
+			"res://scripts/scenes/CampaignMapScene.gd",
+			"res://scripts/scenes/HeroGearScene.gd",
+			"res://scripts/scenes/NotebookModal.gd",
+			"res://scripts/scenes/RunMapScene.gd",
+			"res://scripts/scenes/SyntaxStage.gd",
+			"res://scripts/scenes/WorldMapScene.gd",
+			"res://scripts/ui/HotUpdateModal.gd",
+			"res://scripts/ui/UnitPreviewModal.gd",
+		]
+		var total_scrolls: int = 0
+		var total_wired: int = 0
+		for sf in scroll_files:
+			var s_txt: String = FileAccess.get_file_as_string(sf)
+			var n_sc: int = s_txt.count("ScrollContainer.new()")
+			var n_wire: int = s_txt.count("setup_touch_scroll(")
+			total_scrolls += n_sc
+			total_wired += n_wire
+			_assert(n_sc > 0 and n_wire >= n_sc, "V11.3 %s wires all ScrollContainers (%d/%d)" % [sf.get_file(), n_wire, n_sc])
+		_assert(total_scrolls == 13 and total_wired == 13, "V11.3 all 13 ScrollContainers wired with setup_touch_scroll (got %d/%d)" % [total_wired, total_scrolls])
+
+		# All 5 fonts must disable subpixel positioning and use light hinting
+		for fimp in [
+			"res://assets/fonts/NotoSansSC-Bold.otf.import",
+			"res://assets/fonts/NotoSansSC-Medium.otf.import",
+			"res://assets/fonts/BIZ-UDGothicB.ttc.import",
+			"res://assets/fonts/BIZ-UDGothicR.ttc.import",
+			"res://assets/fonts/YouSheBiaoTiHei.ttf.import",
+		]:
+			var fi_txt: String = FileAccess.get_file_as_string(fimp)
+			_assert(fi_txt.contains("subpixel_positioning=0") and fi_txt.contains("hinting=1"), "V11.3 font import disables subpixel rasterization: " + fimp.get_file())
+
+		# BountyTowerScene must have zero CLIP_CHILDREN_AND_DRAW and no large shadow
+		var bts_txt: String = FileAccess.get_file_as_string("res://scripts/scenes/BountyTowerScene.gd")
+		_assert(not bts_txt.contains("CLIP_CHILDREN_AND_DRAW"), "V11.3 BountyTowerScene removes CLIP_CHILDREN_AND_DRAW offscreen pass")
+		_assert(not bts_txt.contains(", 20, 8.0") and bts_txt.contains("_RoundedCornerMask"), "V11.3 BountyTowerScene uses zero-pass rounded corner mask with compact shadow")
+
+		# v9 background & cutout resolutions capped properly; bg VRAM compression preserved
+		for bg_nm in ["bg_battle_paper", "bg_bounty_daily_paper", "bg_bounty_endless_paper", "bg_hub_paper", "bg_run_map_paper", "bg_title_paper"]:
+			var bg_p: String = ProjectSettings.globalize_path("res://assets/v9/%s.png" % bg_nm)
+			var bg_img := Image.load_from_file(bg_p)
+			_assert(bg_img != null and bg_img.get_width() <= 1080 and bg_img.get_height() <= 1920, "V11.3 bg <= 1080x1920: %s (%dx%d)" % [bg_nm, bg_img.get_width() if bg_img != null else -1, bg_img.get_height() if bg_img != null else -1])
+			var bg_imp: String = FileAccess.get_file_as_string("res://assets/v9/%s.png.import" % bg_nm)
+			_assert(bg_imp.contains("compress/mode=2"), "V11.3 bg preserves VRAM compress/mode=2: " + bg_nm)
+		for sp_rel in [
+			"characters/hero_flash_paper", "characters/hero_frost_paper", "characters/hero_revenge_paper", "characters/hero_sakura_paper",
+			"enemies/enemy_fox_paper", "enemies/enemy_samurai_paper", "enemies/enemy_syntax_paper", "enemies/enemy_wisp_paper",
+		]:
+			var sp_p: String = ProjectSettings.globalize_path("res://assets/v9/%s.png" % sp_rel)
+			var sp_img := Image.load_from_file(sp_p)
+			_assert(sp_img != null and sp_img.get_width() <= 768 and sp_img.get_height() <= 768 and sp_img.get_pixel(0, 0).a < 0.05, "V11.3 cutout <= 768x768 with clean alpha: " + sp_rel)
+
+		# TouchScrollHelper unit tests (recursive sanitize, dynamic child hook, deadzone, drag, kinetic fling, sleep)
+		var ts_sc := ScrollContainer.new()
+		ts_sc.position = Vector2.ZERO
+		ts_sc.size = Vector2(540, 400)
+		var ts_vb := VBoxContainer.new()
+		ts_vb.custom_minimum_size = Vector2(540, 1800)
+		var ts_card := PanelContainer.new()
+		ts_card.mouse_filter = Control.MOUSE_FILTER_STOP
+		var ts_btn := Button.new()
+		ts_btn.mouse_filter = Control.MOUSE_FILTER_STOP
+		var ts_lbl := Label.new()
+		ts_lbl.mouse_filter = Control.MOUSE_FILTER_STOP
+		var ts_ign_panel := PanelContainer.new()
+		ts_ign_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ts_card.add_child(ts_btn)
+		ts_card.add_child(ts_lbl)
+		ts_vb.add_child(ts_card)
+		ts_vb.add_child(ts_ign_panel)
+		ts_sc.add_child(ts_vb)
+		root.add_child(ts_sc)
+		var ts_helper: TouchScrollHelper = ThemeFactory.setup_touch_scroll(ts_sc)
+		_assert(ts_helper != null, "V11.3 setup_touch_scroll attaches TouchScrollHelper")
+		_assert(ts_sc.scroll_deadzone == 18 and not ts_sc.follow_focus, "V11.3 ScrollContainer sets scroll_deadzone=18 and follow_focus=false")
+		_assert(ts_card.mouse_filter == Control.MOUSE_FILTER_PASS and ts_btn.mouse_filter == Control.MOUSE_FILTER_PASS, "V11.3 sanitize sets STOP PanelContainer/Button to MOUSE_FILTER_PASS")
+		_assert(ts_lbl.mouse_filter == Control.MOUSE_FILTER_IGNORE, "V11.3 sanitize sets display Label to MOUSE_FILTER_IGNORE")
+		_assert(ts_ign_panel.mouse_filter == Control.MOUSE_FILTER_IGNORE, "V11.3 sanitize preserves explicit MOUSE_FILTER_IGNORE")
+		_assert(not ts_helper.is_processing(), "V11.3 TouchScrollHelper sleeps (set_process(false)) when idle")
+
+		# Dynamic child_entered_tree test
+		var dyn_btn := Button.new()
+		dyn_btn.mouse_filter = Control.MOUSE_FILTER_STOP
+		var dyn_tex := TextureRect.new()
+		dyn_tex.mouse_filter = Control.MOUSE_FILTER_STOP
+		var dyn_wrap := PanelContainer.new()
+		dyn_wrap.mouse_filter = Control.MOUSE_FILTER_STOP
+		dyn_wrap.add_child(dyn_btn)
+		dyn_wrap.add_child(dyn_tex)
+		ts_vb.add_child(dyn_wrap)
+		_assert(dyn_wrap.mouse_filter == Control.MOUSE_FILTER_PASS and dyn_btn.mouse_filter == Control.MOUSE_FILTER_PASS and dyn_tex.mouse_filter == Control.MOUSE_FILTER_IGNORE, "V11.3 dynamic child_entered_tree auto-sanitizes newly added nodes")
+
+		# Force scrollbar range so drag & fling execute deterministically in headless mode
+		var ts_vbar: VScrollBar = ts_sc.get_v_scroll_bar()
+		ts_vbar.min_value = 0.0
+		ts_vbar.max_value = 1800.0
+		ts_vbar.page = 400.0
+
+		var ev_down := InputEventScreenTouch.new()
+		ev_down.index = 0
+		ev_down.pressed = true
+		ev_down.position = Vector2(200, 300)
+		ts_helper.handle_touch_event(ev_down, 100000, true)
+
+		var ev_small := InputEventScreenDrag.new()
+		ev_small.index = 0
+		ev_small.position = Vector2(200, 290) # only 10px < 18px deadzone
+		var small_consumed: bool = ts_helper.handle_touch_event(ev_small, 116000, true)
+		_assert(not small_consumed and not ts_helper.is_dragging() and ts_sc.scroll_vertical == 0, "V11.3 drag under 18px deadzone does not enter scroll")
+
+		var ev_start_drag := InputEventScreenDrag.new()
+		ev_start_drag.index = 0
+		ev_start_drag.position = Vector2(200, 275) # 25px >= 18px deadzone
+		var start_consumed: bool = ts_helper.handle_touch_event(ev_start_drag, 132000, true)
+		_assert(start_consumed and ts_helper.is_dragging(), "V11.3 drag beyond 18px enters scroll mode")
+
+		var ev_drag_1 := InputEventScreenDrag.new()
+		ev_drag_1.index = 0
+		ev_drag_1.position = Vector2(200, 195) # dy = +80px over 16ms -> fast upward flick
+		ts_helper.handle_touch_event(ev_drag_1, 148000, true)
+		_assert(ts_sc.scroll_vertical > 0, "V11.3 touch drag drives scroll_vertical (%d)" % ts_sc.scroll_vertical)
+
+		var ev_up := InputEventScreenTouch.new()
+		ev_up.index = 0
+		ev_up.pressed = false
+		ev_up.position = Vector2(200, 195)
+		var up_consumed: bool = ts_helper.handle_touch_event(ev_up, 152000, true)
+		_assert(up_consumed and ts_helper.is_fling_active(), "V11.3 lifting after fast drag suppresses tap and starts kinetic fling")
+		var v_before: float = absf(ts_helper.get_velocity())
+		var sc_before: int = ts_sc.scroll_vertical
+		ts_helper.step_fling(0.016)
+		var v_after: float = absf(ts_helper.get_velocity())
+		_assert(v_after < v_before and ts_sc.scroll_vertical >= sc_before, "V11.3 fling decays exponentially and advances scroll_vertical")
+		for _fi in range(120):
+			ts_helper.step_fling(0.016)
+		_assert(not ts_helper.is_fling_active() and not ts_helper.is_processing(), "V11.3 fling sleeps back to set_process(false) once stopped")
+		root.remove_child(ts_sc)
+		ts_sc.free()
+
+		# FPS diagnostic toggle defaults OFF and syncs with SceneTransition
+		var fps_def: Dictionary = sm.call("default_save")
+		_assert(not bool(fps_def.get("show_fps", true)), "V11.3 show_fps defaults to false")
+		var st_node: Node = root.get_node("SceneTransition")
+		sm.call("set_show_fps", false)
+		_assert(not bool(st_node.call("is_fps_overlay_enabled")) and not st_node.is_processing(), "V11.3 FPS overlay sleeps when disabled")
+		sm.call("set_show_fps", true)
+		_assert(bool(st_node.call("is_fps_overlay_enabled")) and st_node.is_processing(), "V11.3 FPS overlay enables when toggled ON")
+		sm.call("set_show_fps", false)
+		_assert(not bool(st_node.call("is_fps_overlay_enabled")), "V11.3 FPS overlay toggles back OFF")
+		var ep_txt: String = FileAccess.get_file_as_string("res://export_presets.cfg")
+		_assert(ep_txt.contains("version/code=19") and ep_txt.contains('version/name="1.1.3"') and ep_txt.contains("build/SenTower-v1.1.3.apk"), "V11.3 export_presets.cfg configured for v1.1.3 / 19")
+		_assert(int(hu.get("APP_VERSION_CODE")) == 19 and str(hu.get("APP_VERSION_NAME")) == "1.1.3", "V11.3 HotUpdateManager bumped to 1.1.3 / 19")
 
 		# Clean up test directory and restore original config
 		for sub in ["/patches", "/apk", ""]:

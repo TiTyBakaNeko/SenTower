@@ -115,6 +115,7 @@ func _build_ui() -> void:
 	var notes_scroll := ScrollContainer.new()
 	notes_scroll.custom_minimum_size = Vector2(0, 182)
 	notes_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	ThemeFactory.setup_touch_scroll(notes_scroll)
 	var notes_bg := PanelContainer.new()
 	notes_bg.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	notes_bg.add_theme_stylebox_override("panel", ThemeFactory.make_paper_card_style(Color("#F6F1E7"), Color(0, 0, 0, 0), 16, 20, 16, 0, 0, 0.0))

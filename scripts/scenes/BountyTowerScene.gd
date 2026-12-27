@@ -29,6 +29,7 @@ func _ready() -> void:
 	var scroll := ScrollContainer.new()
 	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	ThemeFactory.setup_touch_scroll(scroll)
 	scroll_wrap.add_child(scroll)
 
 	var vb := VBoxContainer.new()
@@ -83,24 +84,72 @@ func _on_safe_area_changed() -> void:
 
 
 func _build_banner_shell(bg_path: String, height_px: float, border_col: Color) -> Control:
+	const RADIUS: float = 34.0
 	var card := PanelContainer.new()
 	card.custom_minimum_size = Vector2(0, height_px)
-	card.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
-	card.add_theme_stylebox_override("panel", ThemeFactory.make_paper_card_style(ThemeFactory.CARD_WHITE, border_col, 34, 0, 0, 2, 20, 8.0))
+	card.mouse_filter = Control.MOUSE_FILTER_PASS
+	card.add_theme_stylebox_override("panel", ThemeFactory.make_paper_card_style(ThemeFactory.CARD_WHITE, border_col, int(RADIUS), 0, 0, 2, 4, 3.0))
+
+	var inner := Control.new()
+	inner.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	inner.clip_contents = true
+	inner.mouse_filter = Control.MOUSE_FILTER_PASS
+	card.add_child(inner)
 
 	var bg := TextureRect.new()
 	bg.texture = ThemeFactory.load_art(bg_path)
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bg.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	card.add_child(bg)
+	inner.add_child(bg)
 
 	# 左侧极其柔和象牙纸渐融，保证深墨大字在任何屏幕尺寸下 100% 清晰
 	var shade_h := ThemeFactory.make_gradient_rect(Color(0.985, 0.975, 0.955, 0.88), Color(0.985, 0.975, 0.955, 0.0), true)
 	shade_h.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	shade_h.anchor_right = 0.72
-	card.add_child(shade_h)
+	inner.add_child(shade_h)
+
+	# 零离屏 Pass 圆角角盖 + 描边层（彻底消除手机端离屏 Stencil 切换）
+	var corner_mask := Control.new()
+	corner_mask.name = "_RoundedCornerMask"
+	corner_mask.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	corner_mask.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	corner_mask.draw.connect(func() -> void:
+		var w: float = corner_mask.size.x
+		var h: float = corner_mask.size.y
+		if w <= 2.0 or h <= 2.0:
+			return
+		var r: float = minf(RADIUS, minf(w, h) * 0.5)
+		var segs: int = 12
+		var corners: Array = [
+			[Vector2(0.0, 0.0), Vector2(r, r), PI, PI * 1.5],
+			[Vector2(w, 0.0), Vector2(w - r, r), PI * 1.5, TAU],
+			[Vector2(w, h), Vector2(w - r, h - r), 0.0, PI * 0.5],
+			[Vector2(0.0, h), Vector2(r, h - r), PI * 0.5, PI],
+		]
+		for c_info in corners:
+			var corner_pt: Vector2 = c_info[0]
+			var center: Vector2 = c_info[1]
+			var a0: float = float(c_info[2])
+			var a1: float = float(c_info[3])
+			var pts := PackedVector2Array()
+			pts.append(corner_pt)
+			for i in range(segs + 1):
+				var ang: float = lerpf(a0, a1, float(i) / float(segs))
+				pts.append(center + Vector2(cos(ang) * r, sin(ang) * r))
+			corner_mask.draw_colored_polygon(pts, ThemeFactory.PAPER_IVORY)
+		var rim := StyleBoxFlat.new()
+		rim.bg_color = Color(0, 0, 0, 0)
+		rim.border_color = border_col
+		rim.set_border_width_all(2)
+		rim.set_corner_radius_all(int(r))
+		rim.anti_aliasing = true
+		rim.anti_aliasing_size = 1.0
+		corner_mask.draw_style_box(rim, Rect2(Vector2.ZERO, corner_mask.size))
+	)
+	inner.add_child(corner_mask)
 
 	return card
 
@@ -237,7 +286,7 @@ func _build_daily_quests_summary(parent: VBoxContainer) -> void:
 				claimable_n += 1
 	var total_n: int = maxi(1, dq_states.size())
 
-	var bar := ThemeFactory.make_paper_card(28, 22, 28, ThemeFactory.CARD_WHITE, ThemeFactory.SAGE if claimable_n > 0 else ThemeFactory.CARD_BORDER, 14)
+	var bar := ThemeFactory.make_paper_card(28, 22, 28, ThemeFactory.CARD_WHITE, ThemeFactory.SAGE if claimable_n > 0 else ThemeFactory.CARD_BORDER, 4)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 18)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -325,7 +374,7 @@ func _open_daily_quests_modal() -> void:
 	)
 	root.add_child(close_bg)
 
-	var card := ThemeFactory.make_paper_card(32, 28, 34, ThemeFactory.CARD_WHITE, ThemeFactory.CARD_BORDER, 28)
+	var card := ThemeFactory.make_paper_card(32, 28, 34, ThemeFactory.CARD_WHITE, ThemeFactory.CARD_BORDER, 6)
 	card.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	card.offset_left = -450
 	card.offset_right = 450
@@ -379,7 +428,7 @@ func _open_daily_quests_modal() -> void:
 
 func _build_season_record_card(parent: VBoxContainer) -> void:
 	var rec: Dictionary = SaveManager.get_endless_records()
-	var card := ThemeFactory.make_paper_card(28, 24, 30, ThemeFactory.CARD_WHITE, ThemeFactory.CARD_BORDER, 14)
+	var card := ThemeFactory.make_paper_card(28, 24, 30, ThemeFactory.CARD_WHITE, ThemeFactory.CARD_BORDER, 4)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 16)
 	card.add_child(v)

@@ -62,6 +62,7 @@ func default_save() -> Dictionary:
 		"voice_enabled": true,
 		"bgm_enabled": true,
 		"sfx_enabled": true,
+		"show_fps": false,
 		"pace_mode": "normal",
 		"furi_mode": "auto",
 		"bgm_volume_db": -10.0,
@@ -185,6 +186,8 @@ func _ensure_v3_fields(dict: Dictionary) -> Dictionary:
 		dict["furi_mode"] = "auto"
 	if not dict.has("sfx_enabled"):
 		dict["sfx_enabled"] = true
+	if not dict.has("show_fps"):
+		dict["show_fps"] = false
 	if not dict.has("tutorial_seen"):
 		dict["tutorial_seen"] = false
 	# V6.0 Schema v5 Curriculum fields (100% backward-compatible with v2/v3/v4)
@@ -895,6 +898,26 @@ func set_sfx_enabled(enabled: bool) -> void:
 func toggle_sfx() -> bool:
 	var nxt: bool = not is_sfx_enabled()
 	set_sfx_enabled(nxt)
+	return nxt
+
+
+func is_show_fps() -> bool:
+	return bool(data.get("show_fps", false))
+
+
+func set_show_fps(enabled: bool) -> void:
+	data["show_fps"] = enabled
+	save()
+	var tree := Engine.get_main_loop() as SceneTree
+	if tree != null and tree.root != null:
+		var st := tree.root.get_node_or_null("SceneTransition")
+		if st != null and st.has_method("set_fps_overlay_enabled"):
+			st.call("set_fps_overlay_enabled", enabled)
+
+
+func toggle_show_fps() -> bool:
+	var nxt: bool = not is_show_fps()
+	set_show_fps(nxt)
 	return nxt
 
 

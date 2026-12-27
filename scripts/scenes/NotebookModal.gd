@@ -209,6 +209,7 @@ func _on_safe_area_changed() -> void:
 	var scroll := ScrollContainer.new()
 	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	ThemeFactory.setup_touch_scroll(scroll)
 	scroll_wrap.add_child(scroll)
 
 	_content_box = VBoxContainer.new()

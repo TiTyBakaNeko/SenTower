@@ -55,6 +55,7 @@ func _ready() -> void:
 	scroll.offset_top = 132
 	scroll.offset_bottom = -168
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	ThemeFactory.setup_touch_scroll(scroll)
 	add_child(scroll)
 
 	var map_canvas := Control.new()
@@ -274,6 +275,7 @@ func _build_drawer() -> void:
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	ThemeFactory.setup_touch_scroll(scroll)
 	vb.add_child(scroll)
 
 	_drawer_list = VBoxContainer.new()

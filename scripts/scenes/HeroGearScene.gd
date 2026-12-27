@@ -29,6 +29,7 @@ func _ready() -> void:
 	scroll.offset_top = 156 + top_safe
 	scroll.offset_bottom = -202 - bot_safe
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	ThemeFactory.setup_touch_scroll(scroll)
 	add_child(scroll)
 
 	_root_scroll_v = VBoxContainer.new()

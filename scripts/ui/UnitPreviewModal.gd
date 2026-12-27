@@ -177,6 +177,7 @@ func _build_ui() -> void:
 	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.theme = _build_thin_scrollbar_theme()
+	ThemeFactory.setup_touch_scroll(scroll)
 	scroll_wrap.add_child(scroll)
 
 	var scroll_margin := MarginContainer.new()

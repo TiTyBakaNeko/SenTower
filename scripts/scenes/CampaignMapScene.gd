@@ -555,11 +555,19 @@ func open_curriculum_drawer(tier_id: String, chapter_idx: int = 0) -> void:
 	)
 	pager.add_child(next_ch_b)
 
-	# 课程卡片列表（每屏 5-6 张紧凑饱满纯白特种纸卡 + 精选词预览）
+	# 课程卡片列表（每屏 5-6 张紧凑饱满纯白特种纸卡 + 精选词预览；外包 ScrollContainer 兼顾小屏竖向滑动）
+	var cards_scroll := ScrollContainer.new()
+	cards_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cards_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	cards_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	ThemeFactory.setup_touch_scroll(cards_scroll)
+	root_v.add_child(cards_scroll)
+
 	var cards_v := VBoxContainer.new()
+	cards_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cards_v.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	cards_v.add_theme_constant_override("separation", 14)
-	root_v.add_child(cards_v)
+	cards_scroll.add_child(cards_v)
 
 	var cur_uid: String = SaveManager.get_current_unit_id()
 	for raw_u in ch_units:

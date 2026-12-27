@@ -333,8 +333,13 @@ static func make_paper_option_style(bg: Color = CARD_WHITE, border: Color = CARD
 
 static func make_paper_card(pad_h: int = 24, pad_v: int = 20, radius: int = 28, bg: Color = CARD_WHITE, border: Color = CARD_BORDER, shadow_size: int = 4) -> PanelContainer:
 	var pc := PanelContainer.new()
+	pc.mouse_filter = Control.MOUSE_FILTER_PASS
 	pc.add_theme_stylebox_override("panel", make_paper_card_style(bg, border, radius, pad_h, pad_v, 2, shadow_size))
 	return pc
+
+
+static func setup_touch_scroll(scroll: ScrollContainer) -> TouchScrollHelper:
+	return TouchScrollHelper.setup_touch_scroll(scroll)
 
 
 static func attach_chamfer_bg(host: Control, opts: Dictionary = {}) -> Control:

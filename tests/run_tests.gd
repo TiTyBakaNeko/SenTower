@@ -786,7 +786,7 @@ func _run_all() -> void:
 	_assert(presets_txt.contains('package/unique_name="cn.tityneko.sentower"'), "export preset unique_name is cn.tityneko.sentower")
 	_assert(presets_txt.contains('package/name="千言塔"'), "export preset package name is 千言塔")
 	_assert(presets_txt.contains("version/code=16") and presets_txt.contains('version/name="1.1.0"'), "export preset version is 16 / 1.1.0")
-	_assert(presets_txt.contains('export_path="build/SenTower-v1.1.0-debug.apk"'), "export preset output is build/SenTower-v1.1.0-debug.apk")
+	_assert(presets_txt.contains('export_path="build/SenTower-v1.1.0.apk"'), "export preset output is build/SenTower-v1.1.0.apk")
 	_assert(presets_txt.contains("permissions/internet=true") and presets_txt.contains("android.permission.REQUEST_INSTALL_PACKAGES"), "export preset declares INTERNET and REQUEST_INSTALL_PACKAGES")
 
 	# 19. V5.1 Balance Rework Core Regression Assertions (P0-1..P0-9, P1/P2 fixes)
@@ -1210,7 +1210,7 @@ func _run_all() -> void:
 		_assert(bool(tamp_res["rolled_back"]) and str(tamp_res["reason"]) == "sha256_mismatch_rollback" and not FileAccess.file_exists(tamp_pck), "HotUpdate Guard 1 intercepts tampered local PCK")
 
 		# Non-Android graceful fallback (never throws FileUriExposedException / never calls file://)
-		var fb_res: Dictionary = hu.call("install_downloaded_apk", probe_file, "https://tityneko.cn/sentower/apk/SenTower-v1.1.0-debug.apk")
+		var fb_res: Dictionary = hu.call("install_downloaded_apk", probe_file, "https://tityneko.cn/sentower/apk/SenTower-v1.1.0.apk")
 		_assert(not bool(fb_res["ok"]) and str(fb_res["code"]) == "fallback_browser", "HotUpdate gracefully falls back to browser on non-Android host")
 
 		# Static UI / plugin contract checks

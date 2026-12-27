@@ -487,11 +487,28 @@ def next_dex_entry_name(zf: zipfile.ZipFile) -> str:
     return "classes.dex" if nxt == 1 else f"classes{nxt}.dex"
 
 
+def _read_env_file(env_path: Optional[str]) -> Dict[str, str]:
+    out: Dict[str, str] = {}
+    if not env_path:
+        return out
+    p = Path(env_path)
+    if not p.is_file():
+        raise FileNotFoundError(f"Env file not found: {p}")
+    for line in p.read_text(encoding="utf-8", errors="ignore").splitlines():
+        st = line.strip()
+        if not st or st.startswith("#") or "=" not in st:
+            continue
+        k, v = st.split("=", 1)
+        out[k.strip()] = v.strip().strip('"').strip("'")
+    return out
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Inject SenTowerApkInstaller plugin into an exported Godot APK.")
     parser.add_argument("--apk", required=True, help="Path to exported Android APK (updated in place).")
     parser.add_argument("--sdk", default=None, help="Optional Android SDK root override.")
     parser.add_argument("--plugin-dir", default="android/plugins/sentower_apk_installer", help="Plugin directory.")
+    parser.add_argument("--env-file", default=None, help="Optional .env file with ANDROID_KEYSTORE / ANDROID_KEY_ALIAS / ANDROID_KEYSTORE_PASS.")
     parser.add_argument("--keystore", default=None, help="Optional debug/release keystore path.")
     parser.add_argument("--ks-alias", default=None, help="Keystore alias.")
     parser.add_argument("--ks-pass", default=None, help="Keystore password (plain, or env:... / pass:...).")
@@ -504,15 +521,16 @@ def main() -> int:
 
     plugin_dir = Path(args.plugin_dir).resolve()
     godot_cfg = _read_godot_editor_settings()
+    env_cfg = _read_env_file(args.env_file)
     sdk = _find_android_sdk(args.sdk, godot_cfg)
     zipalign = _find_latest_tool(sdk, "build-tools", ["zipalign.exe", "zipalign"])
     apksigner = _find_latest_tool(sdk, "build-tools", ["apksigner.bat", "apksigner"])
     aapt2 = _find_latest_tool(sdk, "build-tools", ["aapt2.exe", "aapt2"])
     dexdump = _find_latest_tool(sdk, "build-tools", ["dexdump.exe", "dexdump"])
 
-    ks_path = args.keystore or os.environ.get("ANDROID_KEYSTORE") or godot_cfg.get("export/android/debug_keystore", "")
-    ks_alias = args.ks_alias or os.environ.get("ANDROID_KEY_ALIAS") or godot_cfg.get("export/android/debug_keystore_user", "androiddebugkey")
-    ks_pass = args.ks_pass or os.environ.get("ANDROID_KEYSTORE_PASS") or godot_cfg.get("export/android/debug_keystore_pass", "android")
+    ks_path = args.keystore or os.environ.get("ANDROID_KEYSTORE") or env_cfg.get("ANDROID_KEYSTORE") or godot_cfg.get("export/android/debug_keystore", "")
+    ks_alias = args.ks_alias or os.environ.get("ANDROID_KEY_ALIAS") or env_cfg.get("ANDROID_KEY_ALIAS") or godot_cfg.get("export/android/debug_keystore_user", "androiddebugkey")
+    ks_pass = args.ks_pass or os.environ.get("ANDROID_KEYSTORE_PASS") or env_cfg.get("ANDROID_KEYSTORE_PASS") or godot_cfg.get("export/android/debug_keystore_pass", "android")
     if not ks_path or not Path(ks_path).is_file():
         print("[ERROR] Keystore not found; set ANDROID_KEYSTORE or pass --keystore.", file=sys.stderr)
         return 2

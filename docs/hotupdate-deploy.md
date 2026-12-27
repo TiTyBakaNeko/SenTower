@@ -12,7 +12,7 @@ sentower/
 ├── patches/
 │   └── sentower-1.1.0-p1.pck             # Godot 4 PCK v2 增量补丁（不可变长缓存）
 └── apk/
-    └── SenTower-v1.1.0-debug.apk         # 完整安装包（不可变长缓存）
+    └── SenTower-v1.1.0.apk               # 正式 Release 安装包（不可变长缓存）
 ```
 
 ## 2. Nginx 推荐配置片段
@@ -50,15 +50,15 @@ location /sentower/ {
 
 1. `manifest.json`
 2. `sentower-<patch_version>.pck`（如有增量热更）
-3. `SenTower-v<version>-debug.apk`（如有整包更新）
+3. `SenTower-v<version>.apk`（如有整包更新）
 
 ## 4. 一键打包与验证命令
 
-### 4.1 导出并注入 Android 原生安装器插件
+### 4.1 导出正式 Release 包并注入 Android 原生安装器插件
 
 ```bash
-godot --headless --path . --export-debug Android build/SenTower-v1.1.0-debug.apk
-python tools/inject_android_installer.py --apk build/SenTower-v1.1.0-debug.apk
+godot --headless --path . --export-release Android build/SenTower-v1.1.0.apk
+python tools/inject_android_installer.py --apk build/SenTower-v1.1.0.apk --env-file /path/to/sentower-release.env
 ```
 
 ### 4.2 生成增量 `.pck` 补丁与 `manifest.json`
@@ -72,7 +72,7 @@ python tools/build_patch.py \
   --base-version 1.1.0 \
   --base-version-code 16 \
   --patch-notes "修复 N5 词条释义与标题页细节" \
-  --apk build/SenTower-v1.1.0-debug.apk \
+  --apk build/SenTower-v1.1.0.apk \
   --verify-godot
 ```
 

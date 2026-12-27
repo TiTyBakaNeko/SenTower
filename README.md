@@ -49,7 +49,7 @@ An offline-first **watercolor paper-cut roguelike RPG** for mastering Japanese �
 
 ## Download & Install (Android)
 
-1. Open [Releases · v1.1.0](https://github.com/TiTyBakaNeko/SenTower/releases/tag/v1.1.0) and download **`SenTower-v1.1.0-debug.apk`** (CN mirror: [tityneko.cn/sentower/apk/SenTower-v1.1.0-debug.apk](https://tityneko.cn/sentower/apk/SenTower-v1.1.0-debug.apk)).
+1. Open [Releases · v1.1.0](https://github.com/TiTyBakaNeko/SenTower/releases/tag/v1.1.0) and download **`SenTower-v1.1.0.apk`** (CN mirror: [tityneko.cn/sentower/apk/SenTower-v1.1.0.apk](https://tityneko.cn/sentower/apk/SenTower-v1.1.0.apk)).
 2. Install on Android 7.0+ (`minSdk 24`, `targetSdk 36`, `arm64-v8a` / `armeabi-v7a`).
 3. Everything runs offline — no account or login required; optional update checks stay silent when offline.
 

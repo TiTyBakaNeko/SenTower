@@ -243,7 +243,7 @@ def build_manifest(
 ) -> dict:
     p_base = primary_base.rstrip("/")
     f_base = fallback_base.rstrip("/")
-    apk_name = apk_path.name if apk_path else f"SenTower-v{apk_version}-debug.apk"
+    apk_name = apk_path.name if apk_path else f"SenTower-v{apk_version}.apk"
     apk_size = apk_path.stat().st_size if (apk_path and apk_path.is_file()) else 0
     apk_sha = sha256_file(apk_path) if (apk_path and apk_path.is_file()) else ""
     return {

@@ -787,8 +787,8 @@ func _run_all() -> void:
 	var presets_txt: String = FileAccess.get_file_as_string("res://export_presets.cfg")
 	_assert(presets_txt.contains('package/unique_name="cn.tityneko.sentower"'), "export preset unique_name is cn.tityneko.sentower")
 	_assert(presets_txt.contains('package/name="千言塔"'), "export preset package name is 千言塔")
-	_assert(presets_txt.contains("version/code=19") and presets_txt.contains('version/name="1.1.3"'), "export preset version is 19 / 1.1.3")
-	_assert(presets_txt.contains('export_path="build/SenTower-v1.1.3.apk"'), "export preset output is build/SenTower-v1.1.3.apk")
+	_assert(presets_txt.contains("version/code=20") and presets_txt.contains('version/name="1.1.4"'), "export preset version is 20 / 1.1.4")
+	_assert(presets_txt.contains('export_path="build/SenTower-v1.1.4.apk"'), "export preset output is build/SenTower-v1.1.4.apk")
 	_assert(presets_txt.contains("addons/*") and presets_txt.contains("tests/*") and presets_txt.contains("godot_v9_qa/*"), "export preset exclude_filter strips dev/QA folders")
 	_assert(presets_txt.contains("permissions/internet=true") and presets_txt.contains("android.permission.REQUEST_INSTALL_PACKAGES"), "export preset declares INTERNET and REQUEST_INSTALL_PACKAGES")
 
@@ -1213,7 +1213,7 @@ func _run_all() -> void:
 		_assert(bool(tamp_res["rolled_back"]) and str(tamp_res["reason"]) == "sha256_mismatch_rollback" and not FileAccess.file_exists(tamp_pck), "HotUpdate Guard 1 intercepts tampered local PCK")
 
 		# Non-Android graceful fallback (never throws FileUriExposedException / never calls file://)
-		var fb_res: Dictionary = hu.call("install_downloaded_apk", probe_file, "https://tityneko.cn/sentower/apk/SenTower-v1.1.3.apk")
+		var fb_res: Dictionary = hu.call("install_downloaded_apk", probe_file, "https://tityneko.cn/sentower/apk/SenTower-v1.1.4.apk")
 		_assert(not bool(fb_res["ok"]) and str(fb_res["code"]) == "fallback_browser", "HotUpdate gracefully falls back to browser on non-Android host")
 
 		# V11.1 clean starter save & safe one-time demo save migration tests
@@ -1462,8 +1462,8 @@ func _run_all() -> void:
 		sm.call("set_show_fps", false)
 		_assert(not bool(st_node.call("is_fps_overlay_enabled")), "V11.3 FPS overlay toggles back OFF")
 		var ep_txt: String = FileAccess.get_file_as_string("res://export_presets.cfg")
-		_assert(ep_txt.contains("version/code=19") and ep_txt.contains('version/name="1.1.3"') and ep_txt.contains("build/SenTower-v1.1.3.apk"), "V11.3 export_presets.cfg configured for v1.1.3 / 19")
-		_assert(int(hu.get("APP_VERSION_CODE")) == 19 and str(hu.get("APP_VERSION_NAME")) == "1.1.3", "V11.3 HotUpdateManager bumped to 1.1.3 / 19")
+		_assert(ep_txt.contains("version/code=20") and ep_txt.contains('version/name="1.1.4"') and ep_txt.contains("build/SenTower-v1.1.4.apk"), "V11.4 export_presets.cfg configured for v1.1.4 / 20")
+		_assert(int(hu.get("APP_VERSION_CODE")) == 20 and str(hu.get("APP_VERSION_NAME")) == "1.1.4", "V11.4 HotUpdateManager bumped to 1.1.4 / 20")
 
 		# V11.3 idle perf pass: LineIcon bounded SDF cache, VoicePlayer zero idle TTS poll, idle autoload sleep
 		LineIcon.clear_cache()

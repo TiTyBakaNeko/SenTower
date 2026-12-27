@@ -43,7 +43,7 @@ func _ready() -> void:
 	bot_veil.offset_top = -540
 	add_child(bot_veil)
 
-	add_child(MobileShell.make_soft_sakura_particles(10, 1080.0))
+	add_child(MobileShell.make_soft_sakura_particles(8, 1080.0))
 
 	var top_safe: float = float(MobileShell.get_safe_insets()["top"])
 	var bot_safe: float = float(MobileShell.get_safe_insets()["bottom"])
@@ -274,8 +274,9 @@ func show_update_badge_for_preview(label_txt: String) -> void:
 func _process(delta: float) -> void:
 	_anim_t += delta
 	if _title_box != null:
-		_title_box.offset_top = _title_base_y + sin(_anim_t * 1.4) * 3.5
-		_title_box.offset_bottom = _title_box.offset_top + 290
+		var target_y: float = _title_base_y + sin(_anim_t * 1.4) * 3.5
+		if absf(_title_box.position.y - target_y) > 0.15:
+			_title_box.position.y = target_y
 
 
 func _unhandled_input(event: InputEvent) -> void:

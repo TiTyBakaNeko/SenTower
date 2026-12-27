@@ -5,8 +5,12 @@ extends RefCounted
 ## 柔和半透明象牙白浮顶 + 4 格统一极细矢量线稿悬浮底栏 + 纸瓣微粒 + 浅色设置弹窗。
 
 
-static func make_soft_sakura_particles(amount: int = 14, box_w: float = 1080.0) -> CPUParticles2D:
-	var p := CPUParticles2D.new()
+static var _petal_tex: ImageTexture = null
+
+
+static func get_petal_texture() -> ImageTexture:
+	if _petal_tex != null:
+		return _petal_tex
 	var img := Image.create(20, 12, false, Image.FORMAT_RGBA8)
 	img.fill(Color(0, 0, 0, 0))
 	for y in range(12):
@@ -18,11 +22,16 @@ static func make_soft_sakura_particles(amount: int = 14, box_w: float = 1080.0) 
 				var col := Color("#F4C4BF").lerp(Color("#FDE7E3"), clampf(x / 20.0, 0.0, 1.0))
 				col.a = clampf((1.0 - d) * 1.4, 0.0, 0.65)
 				img.set_pixel(x, y, col)
-	var tex := ImageTexture.create_from_image(img)
-	p.texture = tex
-	p.amount = amount
+	_petal_tex = ImageTexture.create_from_image(img)
+	return _petal_tex
+
+
+static func make_soft_sakura_particles(amount: int = 8, box_w: float = 1080.0) -> CPUParticles2D:
+	var p := CPUParticles2D.new()
+	p.texture = get_petal_texture()
+	p.amount = clampi(amount, 4, 12)
 	p.lifetime = 10.5
-	p.preprocess = 4.0
+	p.preprocess = 3.0
 	p.position = Vector2(box_w * 0.5, -20.0)
 	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
 	p.emission_rect_extents = Vector2(box_w * 0.56, 16.0)
@@ -35,7 +44,7 @@ static func make_soft_sakura_particles(amount: int = 14, box_w: float = 1080.0) 
 	p.angular_velocity_max = 45.0
 	p.scale_amount_min = 0.55
 	p.scale_amount_max = 1.05
-	p.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	p.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	return p
 
 
@@ -98,7 +107,7 @@ static func build_top_hero_bar(parent: Control, _floating_transparent: bool = tr
 	var profile_pill := PanelContainer.new()
 	profile_pill.position = Vector2(54, top_y)
 	profile_pill.size = Vector2(328, 86)
-	var prof_sb := ThemeFactory.make_paper_card_style(Color(1.0, 0.992, 0.980, 0.88), ThemeFactory.CARD_BORDER_SOFT, 999, 10, 7, 2, 12, 4.0)
+	var prof_sb := ThemeFactory.make_paper_card_style(Color(1.0, 0.992, 0.980, 0.88), ThemeFactory.CARD_BORDER_SOFT, 999, 10, 7, 2, 4, 2.0)
 	profile_pill.add_theme_stylebox_override("panel", prof_sb)
 	root_wrap.add_child(profile_pill)
 
@@ -133,7 +142,7 @@ static func build_top_hero_bar(parent: Control, _floating_transparent: bool = tr
 
 	var shard_pill := PanelContainer.new()
 	shard_pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	shard_pill.add_theme_stylebox_override("panel", ThemeFactory.make_paper_card_style(Color(1.0, 0.992, 0.980, 0.92), ThemeFactory.CARD_BORDER, 999, 20, 12, 2, 12, 4.0))
+	shard_pill.add_theme_stylebox_override("panel", ThemeFactory.make_paper_card_style(Color(1.0, 0.992, 0.980, 0.92), ThemeFactory.CARD_BORDER, 999, 20, 12, 2, 4, 2.0))
 	var sh_h := HBoxContainer.new()
 	sh_h.add_theme_constant_override("separation", 10)
 	sh_h.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -147,10 +156,10 @@ static func build_top_hero_bar(parent: Control, _floating_transparent: bool = tr
 	set_btn.custom_minimum_size = Vector2(66, 66)
 	set_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	set_btn.text = ""
-	var g_sb := ThemeFactory.make_paper_card_style(Color(1.0, 0.992, 0.980, 0.92), ThemeFactory.CARD_BORDER, 999, 0, 0, 2, 12, 4.0)
+	var g_sb := ThemeFactory.make_paper_card_style(Color(1.0, 0.992, 0.980, 0.92), ThemeFactory.CARD_BORDER, 999, 0, 0, 2, 4, 2.0)
 	set_btn.add_theme_stylebox_override("normal", g_sb)
-	set_btn.add_theme_stylebox_override("hover", ThemeFactory.make_paper_card_style(ThemeFactory.PAPER_SAND, ThemeFactory.CARD_BORDER, 999, 0, 0, 2, 10, 3.0))
-	set_btn.add_theme_stylebox_override("pressed", ThemeFactory.make_paper_card_style(ThemeFactory.PAPER_SAND, ThemeFactory.CARD_BORDER, 999, 0, 0, 2, 4, 1.0))
+	set_btn.add_theme_stylebox_override("hover", ThemeFactory.make_paper_card_style(ThemeFactory.PAPER_SAND, ThemeFactory.CARD_BORDER, 999, 0, 0, 2, 4, 2.0))
+	set_btn.add_theme_stylebox_override("pressed", ThemeFactory.make_paper_card_style(ThemeFactory.PAPER_SAND, ThemeFactory.CARD_BORDER, 999, 0, 0, 2, 2, 1.0))
 	set_btn.add_theme_stylebox_override("focus", g_sb)
 	var gear_ic := LineIcon.create("settings", Vector2(32, 32), ThemeFactory.INK_PRIMARY, 2.8, false)
 	gear_ic.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
@@ -356,7 +365,7 @@ static func build_bottom_nav(parent: Control, active_tab: String, on_codex: Call
 	nav.offset_right = -54
 	nav.offset_top = -176 - bot_pad
 	nav.offset_bottom = -42 - bot_pad
-	var nav_sb := ThemeFactory.make_paper_card_style(Color(1.0, 0.992, 0.980, 0.94), ThemeFactory.CARD_BORDER, 40, 12, 8, 2, 22, 8.0)
+	var nav_sb := ThemeFactory.make_paper_card_style(Color(1.0, 0.992, 0.980, 0.94), ThemeFactory.CARD_BORDER, 40, 12, 8, 2, 4, 3.0)
 	nav.add_theme_stylebox_override("panel", nav_sb)
 	parent.add_child(nav)
 

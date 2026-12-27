@@ -291,39 +291,53 @@ func get_roguelike_chunks_for_level(level: String) -> Array[Dictionary]:
 	return out if not out.is_empty() else roguelike_chunks
 
 
-func search_vocab(query: String, level_filter: String = "ALL", limit: int = 40) -> Array[Dictionary]:
+func search_vocab(query: String, level_filter: String = "ALL", limit: int = 40, offset: int = 0) -> Array[Dictionary]:
 	var q: String = query.strip_edges().to_lower()
 	var out: Array[Dictionary] = []
 	var src: Array[Dictionary] = all_vocab if level_filter == "ALL" else vocab_by_level.get(level_filter, [])
+	var skipped: int = 0
 	for item in src:
+		var matched: bool = false
 		if q == "":
-			out.append(item)
+			matched = true
 		else:
 			var s: String = str(item.get("surface", "")).to_lower()
 			var r: String = str(item.get("reading", "")).to_lower()
 			var m: String = str(item.get("meaning", "")).to_lower()
 			if s.contains(q) or r.contains(q) or m.contains(q):
-				out.append(item)
-		if out.size() >= limit:
-			break
+				matched = true
+		if matched:
+			if skipped < offset:
+				skipped += 1
+				continue
+			out.append(item)
+			if out.size() >= limit:
+				break
 	return out
 
 
-func search_grammar(query: String, level_filter: String = "ALL", limit: int = 40) -> Array[Dictionary]:
+func search_grammar(query: String, level_filter: String = "ALL", limit: int = 40, offset: int = 0) -> Array[Dictionary]:
 	var q: String = query.strip_edges().to_lower()
 	var out: Array[Dictionary] = []
 	var src: Array[Dictionary] = all_grammar if level_filter == "ALL" else grammar_by_level.get(level_filter, [])
+	var skipped: int = 0
 	for item in src:
+		var matched: bool = false
 		if q == "":
-			out.append(item)
+			matched = true
 		else:
 			var p: String = str(item.get("pattern", "")).to_lower()
 			var m: String = str(item.get("meaning", "")).to_lower()
 			var c: String = str(item.get("connection", "")).to_lower()
 			if p.contains(q) or m.contains(q) or c.contains(q):
-				out.append(item)
-		if out.size() >= limit:
-			break
+				matched = true
+		if matched:
+			if skipped < offset:
+				skipped += 1
+				continue
+			out.append(item)
+			if out.size() >= limit:
+				break
 	return out
 
 

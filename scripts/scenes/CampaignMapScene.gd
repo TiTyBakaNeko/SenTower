@@ -10,6 +10,7 @@ var _anim_t: float = 0.0
 var _top_bar_refs: Dictionary = {}
 var _hero_view: Control = null
 var _hero_base_y: float = 0.0
+var _sakura_particles: CPUParticles2D = null
 var _tier_chip_lb: Label = null
 var _star_box: HBoxContainer = null
 var _lesson_title_lb: Label = null
@@ -56,9 +57,18 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	var covered: bool = (_drawer_root != null and _drawer_root.visible) or (_skip_modal_root != null and _skip_modal_root.visible) or (get_node_or_null("_UnitPreviewModal") != null)
+	if _sakura_particles != null:
+		var want_emit: bool = not covered
+		if _sakura_particles.emitting != want_emit:
+			_sakura_particles.emitting = want_emit
+	if covered:
+		return
 	_anim_t += delta
 	if _hero_view != null:
-		_hero_view.position.y = _hero_base_y + sin(_anim_t * 1.6) * 3.0
+		var target_y: float = _hero_base_y + sin(_anim_t * 1.6) * 3.0
+		if absf(_hero_view.position.y - target_y) > 0.15:
+			_hero_view.position.y = target_y
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -93,7 +103,8 @@ func _build_background() -> void:
 	bot_grad.offset_top = -640
 	add_child(bot_grad)
 
-	add_child(MobileShell.make_soft_sakura_particles(12, 1080.0))
+	_sakura_particles = MobileShell.make_soft_sakura_particles(8, 1080.0)
+	add_child(_sakura_particles)
 
 
 func _build_hero_stage() -> void:

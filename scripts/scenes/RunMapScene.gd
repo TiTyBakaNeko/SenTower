@@ -10,6 +10,7 @@ const NODE_RADIUS: float = 52.0
 const BOSS_RADIUS: float = 68.0
 
 var _pulse_t: float = 0.0
+var _redraw_acc: float = 0.0
 var _map_canvas: Control = null
 var _overlay_root: Control = null
 var _hp_lb: Label = null
@@ -53,9 +54,15 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	_pulse_t += delta * 3.4
-	if _map_canvas != null:
-		_map_canvas.queue_redraw()
+	var overlay_open: bool = (_overlay_root != null and _overlay_root.visible)
+	if not overlay_open:
+		_pulse_t += delta * 3.4
+		_redraw_acc += delta
+		# 15 Hz throttled map canvas redraw (skip completely while modal overlay covers map)
+		if _redraw_acc >= 0.066:
+			_redraw_acc = 0.0
+			if _map_canvas != null:
+				_map_canvas.queue_redraw()
 	if _duel_active:
 		_duel_time_left = maxf(0.0, _duel_time_left - delta)
 		if _duel_bar != null:

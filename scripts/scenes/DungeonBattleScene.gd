@@ -29,6 +29,13 @@ var _paused: bool = false
 var _input_locked: bool = false
 var _bg_scroll_x: float = 0.0
 var _anim_t: float = 0.0
+var _fx_redraw_acc: float = 0.0
+var _atb_redraw_acc: float = 0.0
+var _last_voice_playing_state: int = -1
+var _last_atb_label_state: int = -1
+var _last_atb_label_text: String = ""
+var _last_slow_visible: int = -1
+var _last_slow_text: String = ""
 
 # Real-time ATB timer
 var _time_max: float = 4.5
@@ -1192,6 +1199,7 @@ func _render_question_deck() -> void:
 	_chunk_btns.clear()
 	_chunk_slots_h = null
 	_audio_status_lb = null
+	_last_voice_playing_state = -1
 
 	var q_type: String = str(_cur_q.get("type", "vocab_jp2zh"))
 	var item_id: String = str(_cur_q.get("item_id", ""))
@@ -1608,8 +1616,17 @@ func _on_choice_pressed(idx: int) -> void:
 func _flash_choice_border(idx: int, col: Color) -> void:
 	if idx < 0 or idx >= _choice_btns.size():
 		return
-	var bg_c := _choice_btns[idx].get_node_or_null("_ChamferBg") as ColorRect
-	if bg_c != null and bg_c.material is ShaderMaterial:
+	var bg_c: Control = _choice_btns[idx].get_node_or_null("_ChamferBg") as Control
+	if bg_c == null:
+		return
+	if bg_c is Panel:
+		var old_sb := (bg_c as Panel).get_theme_stylebox("panel")
+		if old_sb is StyleBoxFlat:
+			var nsb: StyleBoxFlat = (old_sb as StyleBoxFlat).duplicate() as StyleBoxFlat
+			nsb.border_color = col
+			nsb.set_border_width_all(3)
+			(bg_c as Panel).add_theme_stylebox_override("panel", nsb)
+	elif bg_c.material is ShaderMaterial:
 		var m := bg_c.material as ShaderMaterial
 		m.set_shader_parameter("border_color", col)
 		m.set_shader_parameter("border_width", 3.2)
@@ -1825,41 +1842,58 @@ func _process(delta: float) -> void:
 		return
 
 	_anim_t += delta
-	if _pulse_wave_ctrl != null:
+	_fx_redraw_acc += delta
+	var do_fx_redraw: bool = false
+	if _fx_redraw_acc >= 0.05:
+		_fx_redraw_acc = 0.0
+		do_fx_redraw = true
+
+	if _pulse_wave_ctrl != null and do_fx_redraw:
 		_pulse_wave_ctrl.queue_redraw()
 	if _audio_status_lb != null:
 		var is_sp_now: bool = VoicePlayer.is_playing()
-		_audio_status_lb.text = "正在播报日语…" if is_sp_now else "轻触声波重听"
-		_audio_status_lb.add_theme_color_override("font_color", ThemeFactory.TAC_CYAN if is_sp_now else ThemeFactory.TXT_SECONDARY)
+		var sp_state: int = 1 if is_sp_now else 0
+		if sp_state != _last_voice_playing_state:
+			_last_voice_playing_state = sp_state
+			_audio_status_lb.text = "正在播报日语…" if is_sp_now else "轻触声波重听"
+			_audio_status_lb.add_theme_color_override("font_color", ThemeFactory.TAC_CYAN if is_sp_now else ThemeFactory.TXT_SECONDARY)
 
 	# Use one continuous source image. Mirrored tile scrolling created a hard
 	# seam at the mobile tile boundary.
 	_bg_scroll_x = 0.0
 
-	_hero_sprite.position.y = (GROUND_Y - _hero_sprite.size.y * 0.94) + sin(_anim_t * 3.1) * 4.0
+	var hero_target_y: float = (GROUND_Y - _hero_sprite.size.y * 0.94) + sin(_anim_t * 3.1) * 4.0
+	if absf(_hero_sprite.position.y - hero_target_y) > 0.15:
+		_hero_sprite.position.y = hero_target_y
 
 	if _parry_fx_t >= 0.0 and not _preview_freeze_parry:
 		_parry_fx_t += delta / 0.34
 		if _parry_fx_t >= 1.0:
 			_parry_fx_t = -1.0
-		if _parry_clash_ctrl != null:
+			if _parry_clash_ctrl != null:
+				_parry_clash_ctrl.queue_redraw()
+		elif do_fx_redraw and _parry_clash_ctrl != null:
 			_parry_clash_ctrl.queue_redraw()
 
 	if _fever_aura_ctrl != null:
 		var combo_aura: bool = RoguelikeRun.combo >= 5
-		_fever_aura_ctrl.visible = combo_aura
-		if combo_aura:
+		if _fever_aura_ctrl.visible != combo_aura:
+			_fever_aura_ctrl.visible = combo_aura
+		if combo_aura and do_fx_redraw:
 			_fever_aura_ctrl.queue_redraw()
 		if _aura_particles != null:
 			var want_emit: bool = RoguelikeRun.combo >= 5
 			if want_emit:
 				var dom_sm: Dictionary = BlessingCatalog.get_synergy_meta(RoguelikeRun.get_dominant_archetype())
-				_aura_particles.color = dom_sm["aura_color"]
-				_aura_particles.amount = 34 if RoguelikeRun.combo >= 10 else 18
+				if _aura_particles.color != dom_sm["aura_color"]:
+					_aura_particles.color = dom_sm["aura_color"]
+				var want_amt: int = 24 if RoguelikeRun.combo >= 10 else 14
+				if _aura_particles.amount != want_amt:
+					_aura_particles.amount = want_amt
 			if _aura_particles.emitting != want_emit:
 				_aura_particles.emitting = want_emit
 
-	if _frost_overlay != null and _frost_overlay.visible:
+	if _frost_overlay != null and _frost_overlay.visible and do_fx_redraw:
 		_frost_overlay.queue_redraw()
 
 	if _ult_banner != null and _ult_banner.visible:
@@ -1907,8 +1941,15 @@ func _process(delta: float) -> void:
 		var charge_rate: float = 0.0 if is_frozen else RoguelikeRun.get_enemy_charge_rate()
 		var is_slowed: bool = (not is_frozen) and (charge_rate < 0.99)
 		if _atb_slow_lb != null:
-			_atb_slow_lb.visible = is_slowed or is_frozen
-			_atb_slow_lb.text = "冻结" if is_frozen else "减速"
+			var want_slow_vis: bool = is_slowed or is_frozen
+			var want_slow_vis_i: int = 1 if want_slow_vis else 0
+			var want_slow_txt: String = "冻结" if is_frozen else "减速"
+			if want_slow_vis_i != _last_slow_visible:
+				_last_slow_visible = want_slow_vis_i
+				_atb_slow_lb.visible = want_slow_vis
+			if want_slow_txt != _last_slow_text:
+				_last_slow_text = want_slow_txt
+				_atb_slow_lb.text = want_slow_txt
 		if not is_frozen:
 			_time_left = maxf(0.0, _time_left - delta * charge_rate)
 			_question_elapsed_sec += delta
@@ -1926,22 +1967,31 @@ func _process(delta: float) -> void:
 		else:
 			_last_tick_timer = 0.0
 
-		_atb_time_lb.text = "时间冻结" if is_frozen else ("一闪窗口 · %.1fs" % _time_left)
-		if is_frozen:
-			_atb_time_lb.add_theme_color_override("font_color", Color("#9CF6FF"))
-		elif ratio <= 0.25:
-			_atb_time_lb.add_theme_color_override("font_color", ThemeFactory.TAC_CRIMSON)
-		elif elapsed <= _flash_ratio:
-			_atb_time_lb.add_theme_color_override("font_color", ThemeFactory.TAC_CYAN)
-		else:
-			_atb_time_lb.add_theme_color_override("font_color", ThemeFactory.TAC_EMERALD)
-		_atb_bar.queue_redraw()
+		var want_atb_txt: String = "时间冻结" if is_frozen else ("一闪窗口 · %.1fs" % _time_left)
+		if want_atb_txt != _last_atb_label_text:
+			_last_atb_label_text = want_atb_txt
+			_atb_time_lb.text = want_atb_txt
+		var atb_state: int = 0 if is_frozen else (1 if ratio <= 0.25 else (2 if elapsed <= _flash_ratio else 3))
+		if atb_state != _last_atb_label_state:
+			_last_atb_label_state = atb_state
+			match atb_state:
+				0: _atb_time_lb.add_theme_color_override("font_color", Color("#9CF6FF"))
+				1: _atb_time_lb.add_theme_color_override("font_color", ThemeFactory.TAC_CRIMSON)
+				2: _atb_time_lb.add_theme_color_override("font_color", ThemeFactory.TAC_CYAN)
+				_: _atb_time_lb.add_theme_color_override("font_color", ThemeFactory.TAC_EMERALD)
+
+		_atb_redraw_acc += delta
+		if _atb_redraw_acc >= 0.033:
+			_atb_redraw_acc = 0.0
+			_atb_bar.queue_redraw()
 
 		var base_h: float = _enemy_sprite.size.y
 		var creep_x: float = ENEMY_HOME_X - _enemy_sprite.size.x * 0.5 - elapsed * 135.0
 		var jitter_x: float = sin(_anim_t * 48.0) * 5.0 if (not is_frozen and ratio <= 0.25) else 0.0
 		_enemy_sprite.position.x = creep_x + jitter_x
-		_enemy_sprite.position.y = (GROUND_Y - base_h * 0.94) + sin(_anim_t * 4.5) * 4.0
+		var enemy_target_y: float = (GROUND_Y - base_h * 0.94) + sin(_anim_t * 4.5) * 4.0
+		if absf(_enemy_sprite.position.y - enemy_target_y) > 0.15:
+			_enemy_sprite.position.y = enemy_target_y
 		_enemy_shadow.position.x = creep_x + _enemy_sprite.size.x * 0.5 - _enemy_shadow.size.x * 0.5
 		if is_frozen:
 			_enemy_sprite.rotation = 0.0
@@ -1954,7 +2004,7 @@ func _process(delta: float) -> void:
 		else:
 			_enemy_sprite.rotation = 0.0
 			_enemy_sprite.modulate = Color.WHITE
-		if _enemy_telegraph_ctrl != null:
+		if _enemy_telegraph_ctrl != null and do_fx_redraw:
 			_enemy_telegraph_ctrl.queue_redraw()
 
 		if not is_frozen and _time_left <= 0.0:

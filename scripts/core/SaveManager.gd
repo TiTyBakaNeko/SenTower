@@ -25,6 +25,9 @@ var _dirty_elapsed: float = 0.0
 
 
 func _ready() -> void:
+	if OS.has_feature("mobile"):
+		# 稳锁 60fps，避免 120Hz/144Hz 屏无意义双倍耗电与发热降频
+		Engine.max_fps = 60
 	load_save()
 	_ensure_starter_content()
 

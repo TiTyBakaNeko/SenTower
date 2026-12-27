@@ -23,6 +23,7 @@ var _npc_sprites: Array[Dictionary] = []
 var _water_timer: float = 0.0
 var _water_frame: int = 0
 var _idle_timer: float = 0.0
+var _last_npc_frame: int = -1
 var _nearest: Dictionary = {}
 
 # UI controls
@@ -632,13 +633,15 @@ func _process(delta: float) -> void:
 		for c in _water_cells:
 			_water_layer.set_cell(c, 0, Vector2i(_water_frame, 1))
 
-	# Animate NPC 2-frame idle breathing
+	# Animate NPC 2-frame idle breathing (only mutate region_rect on frame change)
 	_idle_timer += delta
 	var nframe: int = 0 if fmod(_idle_timer, 1.4) < 0.7 else 1
-	for item in _npc_sprites:
-		var sp: Sprite2D = item["sprite"]
-		var row: int = int(item["row"])
-		sp.region_rect = Rect2(nframe * 32, row * 32, 32, 32)
+	if nframe != _last_npc_frame:
+		_last_npc_frame = nframe
+		for item in _npc_sprites:
+			var sp: Sprite2D = item["sprite"]
+			var row: int = int(item["row"])
+			sp.region_rect = Rect2(nframe * 32, row * 32, 32, 32)
 
 	# Nearest interactable prompt
 	var best: Dictionary = {}

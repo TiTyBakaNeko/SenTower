@@ -30,6 +30,7 @@ var _next_btn: Button = null
 var _mora_buttons: Array[Button] = []
 var _pulse_t: float = 0.0
 var _pulse_active: bool = false
+var _wave_redraw_acc: float = 0.0
 var _done_panel: Control = null
 
 
@@ -499,9 +500,14 @@ func _draw_wave_bars() -> void:
 func _process(delta: float) -> void:
 	if _pulse_active:
 		_pulse_t += delta
+		_wave_redraw_acc += delta
 		if _pulse_t > 0.9:
 			_pulse_active = false
-		_wave_bars.queue_redraw()
+			_wave_redraw_acc = 0.0
+			_wave_bars.queue_redraw()
+		elif _wave_redraw_acc >= 0.05:
+			_wave_redraw_acc = 0.0
+			_wave_bars.queue_redraw()
 
 
 func _show_victory() -> void:

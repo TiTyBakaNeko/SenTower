@@ -787,8 +787,8 @@ func _run_all() -> void:
 	var presets_txt: String = FileAccess.get_file_as_string("res://export_presets.cfg")
 	_assert(presets_txt.contains('package/unique_name="cn.tityneko.sentower"'), "export preset unique_name is cn.tityneko.sentower")
 	_assert(presets_txt.contains('package/name="千言塔"'), "export preset package name is 千言塔")
-	_assert(presets_txt.contains("version/code=17") and presets_txt.contains('version/name="1.1.1"'), "export preset version is 17 / 1.1.1")
-	_assert(presets_txt.contains('export_path="build/SenTower-v1.1.1.apk"'), "export preset output is build/SenTower-v1.1.1.apk")
+	_assert(presets_txt.contains("version/code=18") and presets_txt.contains('version/name="1.1.2"'), "export preset version is 18 / 1.1.2")
+	_assert(presets_txt.contains('export_path="build/SenTower-v1.1.2.apk"'), "export preset output is build/SenTower-v1.1.2.apk")
 	_assert(presets_txt.contains("addons/*") and presets_txt.contains("tests/*") and presets_txt.contains("godot_v9_qa/*"), "export preset exclude_filter strips dev/QA folders")
 	_assert(presets_txt.contains("permissions/internet=true") and presets_txt.contains("android.permission.REQUEST_INSTALL_PACKAGES"), "export preset declares INTERNET and REQUEST_INSTALL_PACKAGES")
 
@@ -1213,7 +1213,7 @@ func _run_all() -> void:
 		_assert(bool(tamp_res["rolled_back"]) and str(tamp_res["reason"]) == "sha256_mismatch_rollback" and not FileAccess.file_exists(tamp_pck), "HotUpdate Guard 1 intercepts tampered local PCK")
 
 		# Non-Android graceful fallback (never throws FileUriExposedException / never calls file://)
-		var fb_res: Dictionary = hu.call("install_downloaded_apk", probe_file, "https://tityneko.cn/sentower/apk/SenTower-v1.1.1.apk")
+		var fb_res: Dictionary = hu.call("install_downloaded_apk", probe_file, "https://tityneko.cn/sentower/apk/SenTower-v1.1.2.apk")
 		_assert(not bool(fb_res["ok"]) and str(fb_res["code"]) == "fallback_browser", "HotUpdate gracefully falls back to browser on non-Android host")
 
 		# V11.1 clean starter save & safe one-time demo save migration tests
@@ -1265,6 +1265,45 @@ func _run_all() -> void:
 		_assert(FileAccess.file_exists(ProjectSettings.globalize_path("res://tools/build_patch.py")), "tools/build_patch.py exists")
 		_assert(FileAccess.file_exists(ProjectSettings.globalize_path("res://tools/inject_android_installer.py")), "tools/inject_android_installer.py exists")
 		_assert(FileAccess.file_exists(ProjectSettings.globalize_path("res://android/plugins/sentower_apk_installer/src/cn/tityneko/sentower/ApkInstallerPlugin.java")), "ApkInstallerPlugin.java exists")
+
+		# V1.1.2 Mobile Performance Anti-Regression Assertions
+		_assert(str(ProjectSettings.get_setting("rendering/renderer/rendering_method.mobile")) == "gl_compatibility", "V11.2 mobile renderer is gl_compatibility")
+		_assert(str(ProjectSettings.get_setting("rendering/renderer/rendering_method")) == "gl_compatibility", "V11.2 default renderer is gl_compatibility")
+		_assert(int(ProjectSettings.get_setting("rendering/textures/canvas_textures/default_texture_filter")) == 1, "V11.2 default texture filter is Linear (no Mipmap overhead)")
+		var perf_host := Control.new()
+		var ov_test := ThemeFactory.make_paper_grain_overlay(perf_host, 0.025)
+		_assert(ov_test is TextureRect and not (ov_test.material is ShaderMaterial) and ov_test.texture != null, "V11.2 paper grain overlay uses cached static ImageTexture with zero ShaderMaterial")
+		var bd_test := ThemeFactory.make_tactical_backdrop(perf_host, Color.TRANSPARENT, Color.TRANSPARENT, 0.9)
+		_assert(not (bd_test.material is ShaderMaterial), "V11.2 tactical backdrop uses zero ShaderMaterial")
+		var ch_host := PanelContainer.new()
+		var ch_bg := ThemeFactory.attach_chamfer_bg(ch_host, {"bg": ThemeFactory.CARD_WHITE, "border": ThemeFactory.CARD_BORDER, "chamfer": 24.0})
+		_assert(ch_bg is Panel and not (ch_bg.material is ShaderMaterial), "V11.2 attach_chamfer_bg uses native Panel with zero ShaderMaterial")
+		ch_host.free()
+		perf_host.free()
+		var card_sb_p: StyleBoxFlat = ThemeFactory.make_paper_card_style()
+		var opt_sb_p: StyleBoxFlat = ThemeFactory.make_paper_option_style()
+		_assert(card_sb_p.shadow_size <= 6 and opt_sb_p.shadow_size <= 4, "V11.2 card/option shadow sizes are capped for low mobile overdraw")
+		var grain_tex_1: ImageTexture = ThemeFactory.get_paper_grain_texture()
+		var grain_tex_2: ImageTexture = ThemeFactory.get_paper_grain_texture()
+		_assert(grain_tex_1 != null and grain_tex_1 == grain_tex_2 and grain_tex_1.get_width() == 128, "V11.2 paper grain texture is 128x128 singleton cached")
+		var ms_p_script: GDScript = load("res://scripts/ui/MobileShell.gd") as GDScript
+		var petal_1: ImageTexture = ms_p_script.call("get_petal_texture") as ImageTexture
+		var petal_2: ImageTexture = ms_p_script.call("get_petal_texture") as ImageTexture
+		_assert(petal_1 != null and petal_1 == petal_2, "V11.2 sakura petal texture is singleton cached")
+		var sa_node: Node = root.get_node("SynthAudio")
+		var wav_ok_1: AudioStreamWAV = sa_node.call("get_or_build_wav", "combo_0_f") as AudioStreamWAV
+		var wav_ok_2: AudioStreamWAV = sa_node.call("get_or_build_wav", "combo_0_f") as AudioStreamWAV
+		_assert(wav_ok_1 != null and wav_ok_1 == wav_ok_2 and wav_ok_1.format == AudioStreamWAV.FORMAT_16_BITS, "V11.2 SynthAudio caches pre-synthesized 16-bit AudioStreamWAV")
+		var sa_src_p: String = FileAccess.get_file_as_string("res://scripts/core/SynthAudio.gd")
+		_assert(not sa_src_p.contains("AudioStreamGenerator.new()"), "V11.2 SynthAudio no longer uses real-time AudioStreamGenerator")
+		var t_src_p: String = FileAccess.get_file_as_string("res://scripts/scenes/TitleScene.gd")
+		_assert(not t_src_p.contains("_title_box.offset_top = _title_base_y + sin"), "V11.2 TitleScene _process mutates position.y instead of layout offsets")
+		var bt_src_p: String = FileAccess.get_file_as_string("res://scripts/scenes/DungeonBattleScene.gd")
+		_assert(bt_src_p.contains("_last_voice_playing_state") and bt_src_p.contains("_atb_redraw_acc") and bt_src_p.contains("_fx_redraw_acc"), "V11.2 DungeonBattleScene caches label states and throttles redraws")
+		var rm_src_p: String = FileAccess.get_file_as_string("res://scripts/scenes/RunMapScene.gd")
+		_assert(rm_src_p.contains("_redraw_acc") and rm_src_p.contains("not overlay_open"), "V11.2 RunMapScene throttles redraws and skips when overlay is visible")
+		var nb_src_p: String = FileAccess.get_file_as_string("res://scripts/scenes/NotebookModal.gd")
+		_assert(nb_src_p.contains("PAGE_SIZE") and nb_src_p.contains("_append_pager"), "V11.2 NotebookModal paginates long lists")
 
 		# Clean up test directory and restore original config
 		for sub in ["/patches", "/apk", ""]:

@@ -6,7 +6,10 @@ extends Control
 ## - 收敛杂色与硬黑框：深靛墨主选 + 单一柔珊瑚朱红 CTA（复仇出击）
 ## - 纯假名词（surface == reading）严禁重复显示；圆形线稿喇叭与 04 词汇卡统一。
 
+const PAGE_SIZE: int = 20
+
 var _tab_idx: int = 2
+var _page_idx: int = 0
 var _content_box: VBoxContainer = null
 var _tab_buttons: Array[Button] = []
 var _level_buttons: Array[Button] = []
@@ -286,7 +289,9 @@ func _refresh_header_states() -> void:
 		_furi_btn.add_theme_color_override("font_pressed_color", ThemeFactory.INK_PRIMARY if f_on else ThemeFactory.INK_SECONDARY)
 
 
-func select_tab(idx: int) -> void:
+func select_tab(idx: int, reset_page: bool = true) -> void:
+	if reset_page or idx != _tab_idx:
+		_page_idx = 0
 	_tab_idx = idx
 	_refresh_header_states()
 	_refresh_mastery_filter_row()
@@ -302,6 +307,45 @@ func select_tab(idx: int) -> void:
 	var bot_sp := Control.new()
 	bot_sp.custom_minimum_size = Vector2(0, 44)
 	_content_box.add_child(bot_sp)
+
+
+func _append_pager(total_items: int, on_page_tab: int) -> void:
+	var total_pages: int = maxi(1, int(ceil(float(total_items) / float(PAGE_SIZE))))
+	if total_pages <= 1:
+		return
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 18)
+	var prev_b := Button.new()
+	prev_b.text = "上一页"
+	prev_b.custom_minimum_size = Vector2(142, 56)
+	prev_b.disabled = _page_idx <= 0
+	ThemeFactory.style_tactical_btn(prev_b, "disabled" if prev_b.disabled else "secondary", 20, 999.0, 0.0, 14, 6)
+	prev_b.pressed.connect(func() -> void:
+		if _page_idx > 0:
+			_page_idx -= 1
+			SynthAudio.play_tap()
+			select_tab(on_page_tab, false)
+	)
+	row.add_child(prev_b)
+
+	var page_lb := ThemeFactory.make_label("第 %d / %d 页（共 %d 条）" % [_page_idx + 1, total_pages, total_items], 19, ThemeFactory.INK_SECONDARY, true, HORIZONTAL_ALIGNMENT_CENTER)
+	page_lb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(page_lb)
+
+	var next_b := Button.new()
+	next_b.text = "下一页"
+	next_b.custom_minimum_size = Vector2(142, 56)
+	next_b.disabled = _page_idx >= total_pages - 1
+	ThemeFactory.style_tactical_btn(next_b, "disabled" if next_b.disabled else "secondary", 20, 999.0, 0.0, 14, 6)
+	next_b.pressed.connect(func() -> void:
+		if _page_idx < total_pages - 1:
+			_page_idx += 1
+			SynthAudio.play_tap()
+			select_tab(on_page_tab, false)
+	)
+	row.add_child(next_b)
+	_content_box.add_child(row)
 
 
 func _refresh_mastery_filter_row() -> void:
@@ -462,7 +506,12 @@ func _build_wordbook_tab() -> void:
 		_content_box.add_child(empty_c)
 		return
 
-	for wid in ids:
+	var total_pages: int = maxi(1, int(ceil(float(ids.size()) / float(PAGE_SIZE))))
+	_page_idx = clampi(_page_idx, 0, total_pages - 1)
+	var start_i: int = _page_idx * PAGE_SIZE
+	var end_i: int = mini(ids.size(), start_i + PAGE_SIZE)
+	for wi in range(start_i, end_i):
+		var wid: String = ids[wi]
 		var e: Dictionary = RoguelikeRun.find_entry_by_id(wid)
 		if e.is_empty():
 			continue
@@ -512,6 +561,8 @@ func _build_wordbook_tab() -> void:
 		h.add_child(rm_b)
 		_content_box.add_child(card)
 
+	_append_pager(ids.size(), 0)
+
 	# 温柔克制的手账留白引导语
 	var foot_pad := MarginContainer.new()
 	foot_pad.add_theme_constant_override("margin_top", 28)
@@ -557,7 +608,12 @@ func _build_nemesis_tab() -> void:
 		_content_box.add_child(empty_c)
 		return
 
-	for nid in nems:
+	var total_pages: int = maxi(1, int(ceil(float(nems.size()) / float(PAGE_SIZE))))
+	_page_idx = clampi(_page_idx, 0, total_pages - 1)
+	var start_i: int = _page_idx * PAGE_SIZE
+	var end_i: int = mini(nems.size(), start_i + PAGE_SIZE)
+	for ni in range(start_i, end_i):
+		var nid: String = nems[ni]
 		var e: Dictionary = RoguelikeRun.find_entry_by_id(nid)
 		if e.is_empty():
 			continue
@@ -595,10 +651,13 @@ func _build_nemesis_tab() -> void:
 		h.add_child(clear_b)
 		_content_box.add_child(card)
 
+	_append_pager(nems.size(), 1)
+
 
 func _build_codex_tab() -> void:
 	if _codex_mode == "vocab":
-		var res: Array[Dictionary] = DataManager.search_vocab(_search_text, _level_filter, 24)
+		var res: Array[Dictionary] = DataManager.search_vocab(_search_text, _level_filter, PAGE_SIZE, _page_idx * PAGE_SIZE)
+		var total_v: int = DataManager.search_vocab(_search_text, _level_filter, 99999, 0).size() if _search_text.strip_edges() != "" else (DataManager.all_vocab.size() if _level_filter == "ALL" else (DataManager.vocab_by_level.get(_level_filter, []) as Array).size())
 		var grid := GridContainer.new()
 		grid.columns = 2
 		grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -690,8 +749,10 @@ func _build_codex_tab() -> void:
 			cv.add_child(mean_lb)
 
 			grid.add_child(card)
+		_append_pager(total_v, 2)
 	else:
-		var res: Array[Dictionary] = DataManager.search_grammar(_search_text, _level_filter, 24)
+		var res: Array[Dictionary] = DataManager.search_grammar(_search_text, _level_filter, PAGE_SIZE, _page_idx * PAGE_SIZE)
+		var total_g: int = DataManager.search_grammar(_search_text, _level_filter, 99999, 0).size() if _search_text.strip_edges() != "" else (DataManager.all_grammar.size() if _level_filter == "ALL" else (DataManager.grammar_by_level.get(_level_filter, []) as Array).size())
 		for it in res:
 			var card := ThemeFactory.make_paper_card(22, 16, 22, ThemeFactory.CARD_WHITE, ThemeFactory.CARD_BORDER, 6)
 			var v := VBoxContainer.new()
@@ -712,6 +773,7 @@ func _build_codex_tab() -> void:
 			ex_box.add_child(ex_lb)
 			v.add_child(ex_box)
 			_content_box.add_child(card)
+		_append_pager(total_g, 2)
 
 
 func _build_stats_and_save_tab() -> void:

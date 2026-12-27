@@ -81,6 +81,8 @@ static var _font_jp_reg: Font = null
 static var _font_jp_bold: Font = null
 static var _tex_cache: Dictionary = {}
 static var _shader_cache: Dictionary = {}
+static var _paper_grain_tex: ImageTexture = null
+static var _style_cache: Dictionary = {}
 
 
 static func get_font(bold: bool = false) -> Font:
@@ -147,19 +149,23 @@ static func load_shader(path: String) -> Shader:
 static func load_art(path: String) -> Texture2D:
 	if _tex_cache.has(path):
 		return _tex_cache[path] as Texture2D
-	var abs_p: String = ProjectSettings.globalize_path(path)
-	if FileAccess.file_exists(abs_p):
-		var img := Image.load_from_file(abs_p)
-		if img != null and not img.is_empty():
-			img.generate_mipmaps()
-			var itex := ImageTexture.create_from_image(img)
-			_tex_cache[path] = itex
-			return itex
-	if ResourceLoader.exists(path):
+	if path.begins_with("res://") and ResourceLoader.exists(path):
 		var t: Texture2D = load(path) as Texture2D
 		if t != null:
 			_tex_cache[path] = t
 			return t
+	var abs_p: String = ProjectSettings.globalize_path(path)
+	if FileAccess.file_exists(abs_p):
+		var img := Image.load_from_file(abs_p)
+		if img != null and not img.is_empty():
+			var itex := ImageTexture.create_from_image(img)
+			_tex_cache[path] = itex
+			return itex
+	if ResourceLoader.exists(path):
+		var t2: Texture2D = load(path) as Texture2D
+		if t2 != null:
+			_tex_cache[path] = t2
+			return t2
 	return null
 
 
@@ -214,54 +220,61 @@ static func make_contact_shadow(center: Vector2, radii: Vector2, color: Color = 
 	return c
 
 
-# --- V9.0 Special Paper Texture Overlay & Backdrops ---
+# --- V9.0 Special Paper Texture Overlay & Backdrops (Zero-Shader Cached Tile) ---
 
-static func make_paper_grain_overlay(parent: Control, opacity: float = 0.028) -> ColorRect:
-	var ov := ColorRect.new()
+static func get_paper_grain_texture() -> ImageTexture:
+	if _paper_grain_tex != null:
+		return _paper_grain_tex
+	var sz: int = 128
+	var img := Image.create(sz, sz, false, Image.FORMAT_RGBA8)
+	# 确定性伪随机纤维纸纹（仅首次生成一次 128x128 静态平铺纹理，零每帧片元噪声运算）
+	for y in range(sz):
+		var sy: float = sin(float(y) * 0.49087385) # seamless tileable wave
+		for x in range(sz):
+			var n1: float = fmod(sin(float(x) * 12.9898 + float(y) * 78.233) * 43758.5453, 1.0)
+			if n1 < 0.0:
+				n1 += 1.0
+			var n2: float = fmod(sin(float(x + 37) * 93.9898 + float(y + 19) * 67.345) * 24634.6345, 1.0)
+			if n2 < 0.0:
+				n2 += 1.0
+			var fiber: float = 0.5 + 0.5 * (sin(float(x) * 0.19634954 + sy * 1.4))
+			var v: float = clampf(0.45 * n1 + 0.35 * n2 + 0.20 * fiber, 0.0, 1.0)
+			if v >= 0.5:
+				var a: float = (v - 0.5) * 2.0
+				img.set_pixel(x, y, Color(1.0, 0.992, 0.975, a))
+			else:
+				var a: float = (0.5 - v) * 2.0
+				img.set_pixel(x, y, Color(0.28, 0.23, 0.18, a))
+	_paper_grain_tex = ImageTexture.create_from_image(img)
+	return _paper_grain_tex
+
+
+static func make_paper_grain_overlay(parent: Control, opacity: float = 0.028) -> TextureRect:
+	var ov := TextureRect.new()
 	ov.name = "_PaperGrainOverlay"
 	ov.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	ov.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ov.color = Color.WHITE
-	var sh := load_shader("res://assets/shaders/paper_grain.gdshader")
-	if sh != null:
-		var mat := ShaderMaterial.new()
-		mat.shader = sh
-		mat.set_shader_parameter("opacity", opacity)
-		mat.set_shader_parameter("viewport_size", Vector2(1080.0, 1920.0))
-		ov.material = mat
-		ov.resized.connect(func() -> void:
-			if ov.size.x > 2.0 and ov.size.y > 2.0:
-				mat.set_shader_parameter("viewport_size", ov.size)
-		)
-	else:
-		ov.color = Color(0, 0, 0, 0)
+	ov.texture = get_paper_grain_texture()
+	ov.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ov.stretch_mode = TextureRect.STRETCH_TILE
+	ov.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	ov.modulate = Color(1.0, 1.0, 1.0, clampf(opacity * 2.0, 0.0, 0.18))
 	parent.add_child(ov)
 	return ov
 
 
 static func make_tactical_backdrop(parent: Control, _grid_col: Color = Color.TRANSPARENT, _accent_glow: Color = Color.TRANSPARENT, alpha: float = 1.0) -> ColorRect:
+	# 零 Shader、单层轻量象牙纸底幕（弹窗不再叠加第二层全屏噪声 Shader）
 	var bg := ColorRect.new()
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bg.color = Color(PAPER_IVORY.r, PAPER_IVORY.g, PAPER_IVORY.b, clampf(alpha, 0.0, 1.0))
 	parent.add_child(bg)
-	var sh := load_shader("res://assets/shaders/paper_grain.gdshader")
-	if sh != null and alpha > 0.2:
-		var mat := ShaderMaterial.new()
-		mat.shader = sh
-		mat.set_shader_parameter("opacity", 0.028 * clampf(alpha, 0.0, 1.0))
-		bg.material = mat
-		bg.color = Color.WHITE
-		var solid := ColorRect.new()
-		solid.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		solid.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		solid.color = Color(PAPER_IVORY.r, PAPER_IVORY.g, PAPER_IVORY.b, clampf(alpha, 0.0, 1.0))
-		parent.add_child(solid)
-		parent.move_child(solid, bg.get_index())
 	return bg
 
 
-static func make_paper_card_style(bg: Color = CARD_WHITE, border: Color = CARD_BORDER, radius: int = 28, pad_h: int = 24, pad_v: int = 20, border_w: int = 2, shadow_size: int = 18, shadow_y: float = 8.0) -> StyleBoxFlat:
+static func make_paper_card_style(bg: Color = CARD_WHITE, border: Color = CARD_BORDER, radius: int = 28, pad_h: int = 24, pad_v: int = 20, border_w: int = 2, shadow_size: int = 4, shadow_y: float = 3.0) -> StyleBoxFlat:
+	var eff_shadow: int = mini(shadow_size, 6) if shadow_size > 0 else 0
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = bg
 	sb.border_color = border
@@ -271,12 +284,29 @@ static func make_paper_card_style(bg: Color = CARD_WHITE, border: Color = CARD_B
 	sb.content_margin_right = float(pad_h)
 	sb.content_margin_top = float(pad_v)
 	sb.content_margin_bottom = float(pad_v)
-	if shadow_size > 0:
+	if eff_shadow > 0:
 		sb.shadow_color = SHADOW_SOFT
-		sb.shadow_size = shadow_size
-		sb.shadow_offset = Vector2(0, shadow_y)
+		sb.shadow_size = eff_shadow
+		sb.shadow_offset = Vector2(0, minf(shadow_y, 4.0))
 	sb.anti_aliasing = true
-	sb.anti_aliasing_size = 1.5
+	sb.anti_aliasing_size = 1.0
+	return sb
+
+
+static func _get_cached_flat_style(bg: Color, border: Color, radius: int, border_w: int) -> StyleBoxFlat:
+	var key := "%s|%s|%d|%d" % [bg.to_html(true), border.to_html(true), radius, border_w]
+	if _style_cache.has(key):
+		return _style_cache[key] as StyleBoxFlat
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = bg
+	sb.border_color = border
+	sb.set_border_width_all(border_w)
+	sb.set_corner_radius_all(radius)
+	sb.anti_aliasing = true
+	sb.anti_aliasing_size = 1.0
+	if _style_cache.size() >= 256:
+		_style_cache.clear()
+	_style_cache[key] = sb
 	return sb
 
 
@@ -287,77 +317,59 @@ static func make_paper_option_style(bg: Color = CARD_WHITE, border: Color = CARD
 	sb.border_width_left = 2
 	sb.border_width_top = 2
 	sb.border_width_right = 2
-	sb.border_width_bottom = 6
+	sb.border_width_bottom = 5
 	sb.set_corner_radius_all(radius)
 	sb.content_margin_left = float(pad_h)
 	sb.content_margin_right = float(pad_h)
 	sb.content_margin_top = float(pad_v)
 	sb.content_margin_bottom = float(pad_v)
 	sb.shadow_color = Color(30.0 / 255.0, 41.0 / 255.0, 59.0 / 255.0, 0.045)
-	sb.shadow_size = 12
-	sb.shadow_offset = Vector2(0, 5)
+	sb.shadow_size = 3
+	sb.shadow_offset = Vector2(0, 2)
 	sb.anti_aliasing = true
-	sb.anti_aliasing_size = 1.5
+	sb.anti_aliasing_size = 1.0
 	return sb
 
 
-static func make_paper_card(pad_h: int = 24, pad_v: int = 20, radius: int = 28, bg: Color = CARD_WHITE, border: Color = CARD_BORDER, shadow_size: int = 18) -> PanelContainer:
+static func make_paper_card(pad_h: int = 24, pad_v: int = 20, radius: int = 28, bg: Color = CARD_WHITE, border: Color = CARD_BORDER, shadow_size: int = 4) -> PanelContainer:
 	var pc := PanelContainer.new()
 	pc.add_theme_stylebox_override("panel", make_paper_card_style(bg, border, radius, pad_h, pad_v, 2, shadow_size))
 	return pc
 
 
-static func attach_chamfer_bg(host: Control, opts: Dictionary = {}) -> ColorRect:
-	var bg := ColorRect.new()
+static func attach_chamfer_bg(host: Control, opts: Dictionary = {}) -> Control:
+	# 零 ShaderMaterial 原生轻量纸卡背景，彻底消除打断 2D 批处理与移动端管线切换
+	var bg := Panel.new()
 	bg.name = "_ChamferBg"
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bg.show_behind_parent = true
-	bg.color = Color.WHITE
 
-	# Auto-sanitize legacy dark colours passed by untouched screens into V9 light paper tones
 	var raw_bg: Color = opts.get("bg", CARD_WHITE)
-	var raw_bot: Color = opts.get("bg_bot", raw_bg)
 	var lum := raw_bg.r * 0.299 + raw_bg.g * 0.587 + raw_bg.b * 0.114
 	var safe_bg: Color = raw_bg
-	var safe_bot: Color = raw_bot
 	var safe_border: Color = opts.get("border", CARD_BORDER)
 	if lum < 0.25 and raw_bg.a > 0.35:
 		safe_bg = CARD_WHITE
-		safe_bot = CARD_WHITE
 		if safe_border.a < 0.35 or (safe_border.r + safe_border.g + safe_border.b) > 2.6:
 			safe_border = CARD_BORDER
 
-	var sh: Shader = load_shader("res://assets/shaders/chamfer_panel.gdshader")
-	if sh != null:
-		var mat := ShaderMaterial.new()
-		mat.shader = sh
-		mat.set_shader_parameter("bg_color", safe_bg)
-		mat.set_shader_parameter("bg_color_bottom", safe_bot)
-		mat.set_shader_parameter("border_color", safe_border)
-		mat.set_shader_parameter("border_width", clampf(float(opts.get("border_w", 2.0)), 0.0, 4.0))
-		var ch_all: float = maxf(float(opts.get("chamfer", 26.0)), 14.0)
-		mat.set_shader_parameter("chamfer_tl", float(opts.get("chamfer_tl", ch_all)))
-		mat.set_shader_parameter("chamfer_tr", float(opts.get("chamfer_tr", ch_all)))
-		mat.set_shader_parameter("chamfer_br", float(opts.get("chamfer_br", ch_all)))
-		mat.set_shader_parameter("chamfer_bl", float(opts.get("chamfer_bl", ch_all)))
-		mat.set_shader_parameter("accent_bar_width", float(opts.get("accent_bar", 0.0)))
-		mat.set_shader_parameter("accent_color", opts.get("accent_color", CORAL))
-		mat.set_shader_parameter("shimmer_speed", 0.0)
-		mat.set_shader_parameter("shimmer_strength", 0.0)
-		mat.set_shader_parameter("top_highlight", 0.0)
-		mat.set_shader_parameter("diag_pattern", 0.0)
-		var init_sz: Vector2 = host.size if host.size.x > 4.0 and host.size.y > 4.0 else host.custom_minimum_size
-		if init_sz.x < 4.0 or init_sz.y < 4.0:
-			init_sz = Vector2(400.0, 120.0)
-		mat.set_shader_parameter("rect_size", init_sz)
-		bg.material = mat
-		bg.resized.connect(func() -> void:
-			if bg.size.x > 2.0 and bg.size.y > 2.0:
-				mat.set_shader_parameter("rect_size", bg.size)
-		)
-	else:
-		bg.color = safe_bg
+	var rad: int = int(maxf(float(opts.get("chamfer", 26.0)), 14.0))
+	var bw: int = int(clampf(float(opts.get("border_w", 2.0)), 0.0, 4.0))
+	bg.add_theme_stylebox_override("panel", _get_cached_flat_style(safe_bg, safe_border, rad, bw))
+
+	var accent_w: float = float(opts.get("accent_bar", 0.0))
+	if accent_w > 0.5:
+		var bar := ColorRect.new()
+		bar.name = "_AccentBar"
+		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bar.color = opts.get("accent_color", CORAL)
+		bar.set_anchors_and_offsets_preset(Control.PRESET_LEFT_WIDE)
+		bar.offset_left = 0
+		bar.offset_right = clampf(accent_w, 2.0, 12.0)
+		bar.offset_top = float(rad) * 0.4
+		bar.offset_bottom = -float(rad) * 0.4
+		bg.add_child(bar)
 
 	host.add_child(bg)
 	host.move_child(bg, 0)
@@ -371,15 +383,13 @@ static func attach_chamfer_bg(host: Control, opts: Dictionary = {}) -> ColorRect
 			if b_ref != null and h_ref != null:
 				b_ref.position = Vector2.ZERO
 				b_ref.size = h_ref.size
-				if b_ref.material is ShaderMaterial and h_ref.size.x > 2.0 and h_ref.size.y > 2.0:
-					(b_ref.material as ShaderMaterial).set_shader_parameter("rect_size", h_ref.size)
 		(host as Container).sort_children.connect(sync_bg)
 		host.resized.connect(sync_bg)
 		sync_bg.call_deferred()
 	return bg
 
 
-static func attach_washi_panel9(host: Control, opts: Dictionary = {}) -> ColorRect:
+static func attach_washi_panel9(host: Control, opts: Dictionary = {}) -> Control:
 	var v9_opts: Dictionary = opts.duplicate(true)
 	if not v9_opts.has("chamfer"):
 		v9_opts["chamfer"] = 26.0
@@ -425,16 +435,15 @@ static func make_chamfer_panel(pad_h: int = 20, pad_v: int = 16, opts: Dictionar
 		safe_bd = CARD_BORDER
 	var rad := int(clampf(float(opts.get("chamfer", 28.0)), 14.0, 36.0))
 	var pc := PanelContainer.new()
-	var sb := make_paper_card_style(safe_bg, safe_bd, rad, pad_h, pad_v, int(clampf(float(opts.get("border_w", 2.0)), 1.0, 3.0)), 16, 7.0)
+	var sb := make_paper_card_style(safe_bg, safe_bd, rad, pad_h, pad_v, int(clampf(float(opts.get("border_w", 2.0)), 1.0, 3.0)), 4, 3.0)
 	var accent_w := float(opts.get("accent_bar", 0.0))
 	if accent_w > 0.5:
 		sb.border_width_left = maxi(sb.border_width_left, int(round(accent_w)))
-		# Keep subtle uniform warm border with clean flat left accent tint via stylebox or child bar
 	pc.add_theme_stylebox_override("panel", sb)
 	return pc
 
 
-static func attach_holo_card_bg(host: Control, accent_col: Color, _holo_tint: Color = DUSK_BLUE, is_cursed: bool = false, _phase: float = 0.0, _chamfer_px: float = 28.0) -> ColorRect:
+static func attach_holo_card_bg(host: Control, accent_col: Color, _holo_tint: Color = DUSK_BLUE, is_cursed: bool = false, _phase: float = 0.0, _chamfer_px: float = 28.0) -> Control:
 	var card_bg: Color = Color("#F9F1F0") if is_cursed else CARD_WHITE
 	return attach_chamfer_bg(host, {
 		"bg": card_bg,
@@ -542,9 +551,9 @@ static func style_tactical_btn(btn: Button, variant: String = "secondary", font_
 			press_sb = hover_sb
 			txt_col = INK_SECONDARY
 		_:
-			normal_sb = make_paper_card_style(CARD_WHITE, CARD_BORDER, rad, pad_h, pad_v, 2, 8, 3.0)
-			hover_sb = make_paper_card_style(Color("#FBF8F3"), Color("#D5CBB9"), rad, pad_h, pad_v, 2, 10, 4.0)
-			press_sb = make_paper_card_style(PAPER_SAND, CARD_BORDER, rad, pad_h, pad_v, 2, 2, 1.0)
+			normal_sb = make_paper_card_style(CARD_WHITE, CARD_BORDER, rad, pad_h, pad_v, 2, 3, 2.0)
+			hover_sb = make_paper_card_style(Color("#FBF8F3"), Color("#D5CBB9"), rad, pad_h, pad_v, 2, 4, 2.0)
+			press_sb = make_paper_card_style(PAPER_SAND, CARD_BORDER, rad, pad_h, pad_v, 2, 1, 1.0)
 			txt_col = INK_PRIMARY
 
 	dis_sb = make_paper_card_style(PAPER_SAND, CARD_BORDER_SOFT, rad, pad_h, pad_v, 2, 0, 0.0)
@@ -623,12 +632,12 @@ static func make_chamfer_chip(text: String, accent_col: Color = SAGE, bg_col: Co
 
 static func make_panel_style(variant: String = "card", pad_h: int = 20, pad_v: int = 16) -> StyleBoxFlat:
 	if variant in ["primary", "btn_gold", "btn_gold_gloss"]:
-		return make_paper_card_style(CORAL, Color(0, 0, 0, 0), 24, pad_h, pad_v, 0, 14, 5.0)
+		return make_paper_card_style(CORAL, Color(0, 0, 0, 0), 24, pad_h, pad_v, 0, 4, 3.0)
 	if variant == "danger":
-		return make_paper_card_style(Color("#B84A44"), Color(0, 0, 0, 0), 24, pad_h, pad_v, 0, 12, 4.0)
+		return make_paper_card_style(Color("#B84A44"), Color(0, 0, 0, 0), 24, pad_h, pad_v, 0, 4, 3.0)
 	if variant == "disabled":
 		return make_paper_card_style(PAPER_SAND, CARD_BORDER_SOFT, 24, pad_h, pad_v, 2, 0, 0.0)
-	return make_paper_card_style(CARD_WHITE, CARD_BORDER, 28, pad_h, pad_v, 2, 16, 6.0)
+	return make_paper_card_style(CARD_WHITE, CARD_BORDER, 28, pad_h, pad_v, 2, 4, 3.0)
 
 
 static func make_flat_badge(bg: Color, border: Color, radius: int = 16, pad_h: int = 14, pad_v: int = 8, border_w: int = 1) -> StyleBoxFlat:

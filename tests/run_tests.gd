@@ -111,8 +111,10 @@ func _run_all() -> void:
 
 	# Test permanent talent upgrades & wordbook toggle
 	sm.set("data", sm.call("default_save"))
+	_assert(int(sm.call("get_shards")) == 0, "V11.1 default save starts with 0 shards")
+	sm.call("add_shards", 120)
 	var start_shards: int = int(sm.call("get_shards"))
-	_assert(start_shards >= 60, "Default save has starter shards")
+	_assert(start_shards == 120, "Granted shards applied before talent test")
 	var up_res: Dictionary = sm.call("upgrade_talent", "vitality")
 	_assert(bool(up_res["ok"]) and int(sm.call("get_talent_lv", "vitality")) == 1, "Vitality talent upgrades to Lv.1")
 	_assert(int(sm.call("get_shards")) < start_shards, "Upgrading talent consumes shards")
@@ -785,8 +787,9 @@ func _run_all() -> void:
 	var presets_txt: String = FileAccess.get_file_as_string("res://export_presets.cfg")
 	_assert(presets_txt.contains('package/unique_name="cn.tityneko.sentower"'), "export preset unique_name is cn.tityneko.sentower")
 	_assert(presets_txt.contains('package/name="千言塔"'), "export preset package name is 千言塔")
-	_assert(presets_txt.contains("version/code=16") and presets_txt.contains('version/name="1.1.0"'), "export preset version is 16 / 1.1.0")
-	_assert(presets_txt.contains('export_path="build/SenTower-v1.1.0.apk"'), "export preset output is build/SenTower-v1.1.0.apk")
+	_assert(presets_txt.contains("version/code=17") and presets_txt.contains('version/name="1.1.1"'), "export preset version is 17 / 1.1.1")
+	_assert(presets_txt.contains('export_path="build/SenTower-v1.1.1.apk"'), "export preset output is build/SenTower-v1.1.1.apk")
+	_assert(presets_txt.contains("addons/*") and presets_txt.contains("tests/*") and presets_txt.contains("godot_v9_qa/*"), "export preset exclude_filter strips dev/QA folders")
 	_assert(presets_txt.contains("permissions/internet=true") and presets_txt.contains("android.permission.REQUEST_INSTALL_PACKAGES"), "export preset declares INTERNET and REQUEST_INSTALL_PACKAGES")
 
 	# 19. V5.1 Balance Rework Core Regression Assertions (P0-1..P0-9, P1/P2 fixes)
@@ -1210,8 +1213,52 @@ func _run_all() -> void:
 		_assert(bool(tamp_res["rolled_back"]) and str(tamp_res["reason"]) == "sha256_mismatch_rollback" and not FileAccess.file_exists(tamp_pck), "HotUpdate Guard 1 intercepts tampered local PCK")
 
 		# Non-Android graceful fallback (never throws FileUriExposedException / never calls file://)
-		var fb_res: Dictionary = hu.call("install_downloaded_apk", probe_file, "https://tityneko.cn/sentower/apk/SenTower-v1.1.0.apk")
+		var fb_res: Dictionary = hu.call("install_downloaded_apk", probe_file, "https://tityneko.cn/sentower/apk/SenTower-v1.1.1.apk")
 		_assert(not bool(fb_res["ok"]) and str(fb_res["code"]) == "fallback_browser", "HotUpdate gracefully falls back to browser on non-Android host")
+
+		# V11.1 clean starter save & safe one-time demo save migration tests
+		var clean_def: Dictionary = sm.call("default_save")
+		_assert(int(clean_def["coins"]) == 50 and int(clean_def["shards"]) == 0, "V11.1 default save has 50 coins and 0 shards")
+		_assert((clean_def["wordbook_ids"] as Array).is_empty() and (clean_def["fsrs_cards"] as Dictionary).is_empty(), "V11.1 default save has empty wordbook and empty FSRS cards")
+		var clean_inv: Array = clean_def["inventory"] as Array
+		_assert(clean_inv.size() == 3, "V11.1 default save has exactly 3 starter items")
+		var all_zero_plus: bool = true
+		for item in clean_inv:
+			var it_d: Dictionary = item as Dictionary
+			if int(it_d.get("plus", 0)) != 0 or str(it_d.get("uid", "")) in ["bonus_wp", "bonus_ch"]:
+				all_zero_plus = false
+		_assert(all_zero_plus, "V11.1 starter gear is strictly +0 basic kit without bonus items")
+
+		sm.set("data", clean_def.duplicate(true))
+		sm.call("_ensure_starter_content")
+		_assert((sm.get("data") as Dictionary).get("fsrs_cards", {}).is_empty(), "V11.1 _ensure_starter_content no longer seeds demo FSRS cards")
+
+		# Legacy untouched demo save MUST be cleaned automatically while preserving user audio prefs
+		var legacy_demo: Dictionary = sm.call("default_save")
+		legacy_demo["coins"] = 260
+		legacy_demo["shards"] = 120
+		legacy_demo["wordbook_ids"] = ["v-n5-0002", "v-n5-0004"]
+		legacy_demo["bgm_enabled"] = false
+		legacy_demo["inventory"] = (legacy_demo["inventory"] as Array).duplicate(true)
+		(legacy_demo["inventory"] as Array).append({"uid": "bonus_wp", "id": "wp_dawn", "slot": "weapon", "name": "朝露太刀·澄", "plus": 1})
+		legacy_demo["fsrs_cards"] = {"p01": {"reps": 0, "stability": 1.0, "difficulty": 5.0, "mastery_tier": 1}}
+		var cleaned_ok: bool = bool(sm.call("clean_legacy_demo_save_if_needed", legacy_demo))
+		_assert(cleaned_ok and int(legacy_demo["coins"]) == 50 and int(legacy_demo["shards"]) == 0 and (legacy_demo["wordbook_ids"] as Array).is_empty() and (legacy_demo["fsrs_cards"] as Dictionary).is_empty() and (legacy_demo["inventory"] as Array).size() == 3 and not bool(legacy_demo["bgm_enabled"]), "V11.1 untouched legacy demo save auto-cleans while preserving preferences")
+
+		# Played save (even 1 answered question) MUST NOT be touched!
+		var played_save: Dictionary = sm.call("default_save")
+		played_save["coins"] = 260
+		played_save["shards"] = 120
+		played_save["total_correct"] = 1
+		played_save["wordbook_ids"] = ["v-n5-0002", "v-n5-0004"]
+		var touched_played: bool = bool(sm.call("clean_legacy_demo_save_if_needed", played_save))
+		_assert(not touched_played and int(played_save["coins"]) == 260 and int(played_save["shards"]) == 120 and (played_save["wordbook_ids"] as Array).size() == 2, "V11.1 active save with >=1 answer is strictly protected")
+
+		var played_unit: Dictionary = sm.call("default_save")
+		played_unit["coins"] = 260
+		played_unit["shards"] = 120
+		played_unit["unit_progress"] = {"n5-u01": {"stars": 1, "cleared": true}}
+		_assert(not bool(sm.call("clean_legacy_demo_save_if_needed", played_unit)), "V11.1 active save with cleared unit is strictly protected")
 
 		# Static UI / plugin contract checks
 		_assert(FileAccess.file_exists(ProjectSettings.globalize_path("res://scripts/ui/HotUpdateModal.gd")), "HotUpdateModal.gd exists")

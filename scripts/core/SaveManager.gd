@@ -51,7 +51,7 @@ func default_save() -> Dictionary:
 	return {
 		"version": 5,
 		"schema_version": CURRENT_SCHEMA_VERSION,
-		"coins": 260,
+		"coins": 50,
 		"xp": 0,
 		"hero_lv": 1,
 		"streak": 1,
@@ -78,7 +78,7 @@ func default_save() -> Dictionary:
 		"daily_metrics": {"flawless_clears": 0, "correct_today": 0, "max_combo_today": 0},
 		"daily_claimed": {},
 		# V3 Roguelike meta-progression fields
-		"shards": 120,
+		"shards": 0,
 		"talents": {
 			"vitality": 0,
 			"hourglass": 0,
@@ -87,7 +87,7 @@ func default_save() -> Dictionary:
 			"start_shield": 0,
 			"shard_boost": 0,
 		},
-		"wordbook_ids": ["v-n5-0002", "v-n5-0004"],
+		"wordbook_ids": [],
 		"nemesis_history": [],
 		"best_runs": {},
 		"total_flashes": 0,
@@ -136,8 +136,6 @@ func default_save() -> Dictionary:
 			{"uid": "starter_wp", "id": "wp_wood", "slot": "weapon", "name": "樱木言灵刀", "rarity": "common", "atk": 12, "hp": 0, "crit": 0.05, "break_mult": 0.10, "affix": "morph_dmg", "affix_val": 0.10, "affix_name": "音便初悟", "plus": 0, "desc": "活用连招伤害 +10%"},
 			{"uid": "starter_ar", "id": "ar_linen", "slot": "armor", "name": "青绀旅装羽织", "rarity": "common", "atk": 0, "hp": 45, "crit": 0.0, "break_mult": 0.0, "affix": "grammar_shield", "affix_val": 0.15, "affix_name": "初学护衣", "plus": 0, "desc": "语境/语法答错减伤 15%"},
 			{"uid": "starter_ch", "id": "ch_bell", "slot": "charm", "name": "清音纸铃护符", "rarity": "common", "atk": 5, "hp": 20, "crit": 0.03, "break_mult": 0.15, "affix": "pitch_fever", "affix_val": 0.10, "affix_name": "听风耳坠", "plus": 0, "desc": "盲听音调额外 +10% FEVER"},
-			{"uid": "bonus_wp", "id": "wp_dawn", "slot": "weapon", "name": "朝露太刀·澄", "rarity": "uncommon", "atk": 24, "hp": 0, "crit": 0.08, "break_mult": 0.18, "affix": "morph_dmg", "affix_val": 0.20, "affix_name": "音便精通", "plus": 1, "desc": "活用连招伤害 +20%"},
-			{"uid": "bonus_ch", "id": "ch_talisman", "slot": "charm", "name": "青岚狐灵玉佩", "rarity": "rare", "atk": 18, "hp": 70, "crit": 0.09, "break_mult": 0.30, "affix": "revenge_mult", "affix_val": 0.35, "affix_name": "狐瞳复仇", "plus": 0, "desc": "复仇破绽斩击伤害额外 +35%"},
 		],
 	}
 
@@ -249,43 +247,109 @@ func _mark_dirty() -> void:
 	_dirty_elapsed = 0.0
 
 
+const LEGACY_DEMO_FSRS_IDS: Array[String] = ["p01", "p03", "vb-029", "g-n5-001", "g-n3-001", "vb-zaru"]
+
+
+func is_untouched_legacy_demo_save(dict: Dictionary) -> bool:
+	if int(dict.get("total_runs", 0)) != 0:
+		return false
+	if int(dict.get("total_clears", 0)) != 0:
+		return false
+	if int(dict.get("total_correct", 0)) != 0:
+		return false
+	if int(dict.get("total_wrong", 0)) != 0:
+		return false
+	if int(dict.get("total_flashes", 0)) != 0:
+		return false
+	if int(dict.get("endless_best_floor", 0)) != 0:
+		return false
+	if int(dict.get("daily_seals", 0)) != 0:
+		return false
+	var up = dict.get("unit_progress", {})
+	if up is Dictionary and not (up as Dictionary).is_empty():
+		return false
+	var cs = dict.get("cleared_stages", {})
+	if cs is Dictionary and not (cs as Dictionary).is_empty():
+		return false
+	var nh = dict.get("nemesis_history", [])
+	if nh is Array and not (nh as Array).is_empty():
+		return false
+	var tl = dict.get("talents", {})
+	if tl is Dictionary:
+		for tk in (tl as Dictionary).keys():
+			if int((tl as Dictionary)[tk]) != 0:
+				return false
+
+	# Check legacy demo fingerprints
+	if int(dict.get("coins", 0)) == 260 and int(dict.get("shards", 0)) == 120:
+		return true
+	var wb = dict.get("wordbook_ids", [])
+	if wb is Array and (wb as Array).size() == 2 and str(wb[0]) == "v-n5-0002" and str(wb[1]) == "v-n5-0004":
+		return true
+	var inv = dict.get("inventory", [])
+	if inv is Array:
+		for item in (inv as Array):
+			if item is Dictionary and str((item as Dictionary).get("uid", "")) in ["bonus_wp", "bonus_ch"]:
+				return true
+	var cards = dict.get("fsrs_cards", {})
+	if cards is Dictionary and not (cards as Dictionary).is_empty():
+		var all_demo: bool = true
+		for cid in (cards as Dictionary).keys():
+			if not (str(cid) in LEGACY_DEMO_FSRS_IDS):
+				all_demo = false
+				break
+			var c = (cards as Dictionary)[cid]
+			if not (c is Dictionary) or int((c as Dictionary).get("reps", 0)) != 0:
+				all_demo = false
+				break
+		if all_demo:
+			return true
+	return false
+
+
+func clean_legacy_demo_save_if_needed(dict: Dictionary) -> bool:
+	if not is_untouched_legacy_demo_save(dict):
+		return false
+	var def: Dictionary = default_save()
+	dict["coins"] = int(def["coins"])
+	dict["shards"] = int(def["shards"])
+	dict["wordbook_ids"] = []
+	dict["fsrs_cards"] = {}
+	dict["inventory"] = (def["inventory"] as Array).duplicate(true)
+	dict["equipped"] = (def["equipped"] as Dictionary).duplicate(true)
+	return true
+
+
 func _ensure_starter_content() -> void:
 	data = _ensure_v3_fields(data)
+	var changed: bool = clean_legacy_demo_save_if_needed(data)
 	var cards: Dictionary = data.get("fsrs_cards", {})
-	if cards.is_empty():
-		var seeds: Array[Array] = [
-			["p01", "pitch_minimal", "假名入门", "雨 (あめ) · ①型"],
-			["p03", "pitch_minimal", "假名入门", "箸 (はし) · ①型"],
-			["vb-029", "godan_iku", "N5", "行く → 行って（促音例外）"],
-			["g-n5-001", "grammar_n5", "N5", "～は～です"],
-			["g-n3-001", "grammar_n3", "N3", "～うちに"],
-			["vb-zaru", "zaru_wo_enai", "N1", "する → せざるを得ない"],
-		]
-		for sd in seeds:
-			cards[sd[0]] = FSRS.create_card(sd[0], sd[1], sd[2], sd[3])
-		data["fsrs_cards"] = cards
-		save()
 
 	if str(data.get("placement_level", "")) == "PRE":
 		data["placement_level"] = "KANA"
+		changed = true
 	for cid in cards.keys():
 		var c: Dictionary = cards[cid]
 		if str(c.get("level", "")) == "PRE":
 			c["level"] = "假名入门"
 			cards[cid] = c
+			changed = true
 	data["fsrs_cards"] = cards
 
 	if str(data.get("daily_date", "")) != _today_key():
 		data["daily_date"] = _today_key()
 		data["daily_metrics"] = {"flawless_clears": 0, "correct_today": 0, "max_combo_today": 0}
 		data["daily_claimed"] = {}
-		save()
+		changed = true
 
 	var inv: Array = data.get("inventory", [])
 	if inv.is_empty():
 		var def := default_save()
 		data["inventory"] = def["inventory"]
 		data["equipped"] = def["equipped"]
+		changed = true
+
+	if changed:
 		save()
 
 
@@ -304,6 +368,8 @@ func load_save(path: String = SAVE_PATH) -> void:
 			return
 		data = migrate_save_dict(parsed as Dictionary)
 		data["hero_lv"] = maxi(1, int(data.get("hero_lv", get_level_rank())))
+		if clean_legacy_demo_save_if_needed(data):
+			save(path)
 		return
 	# Preserve a damaged primary before attempting the backup.
 	var corrupt_path: String = SAVE_CORRUPT_PATH if path == SAVE_PATH else path + ".corrupt"

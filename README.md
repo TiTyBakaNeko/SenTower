@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Godot 4.8" src="https://img.shields.io/badge/Godot-4.8-478CBF?logo=godotengine&logoColor=white" />
-  <img alt="Release" src="https://img.shields.io/badge/Release-v1.1.0-D9625B" />
+  <img alt="Release" src="https://img.shields.io/badge/Release-v1.1.1-D9625B" />
   <img alt="Platform" src="https://img.shields.io/badge/Platform-Android%20%7C%20Desktop-5D8B86" />
   <img alt="License" src="https://img.shields.io/badge/License-MIT-5A749A" />
 </p>
@@ -49,7 +49,7 @@ An offline-first **watercolor paper-cut roguelike RPG** for mastering Japanese �
 
 ## Download & Install (Android)
 
-1. Open [Releases · v1.1.0](https://github.com/TiTyBakaNeko/SenTower/releases/tag/v1.1.0) and download **`SenTower-v1.1.0.apk`** (CN mirror: [tityneko.cn/sentower/apk/SenTower-v1.1.0.apk](https://tityneko.cn/sentower/apk/SenTower-v1.1.0.apk)).
+1. Open [Releases · v1.1.1](https://github.com/TiTyBakaNeko/SenTower/releases/tag/v1.1.1) and download **`SenTower-v1.1.1.apk`** (CN mirror: [tityneko.cn/sentower/apk/SenTower-v1.1.1.apk](https://tityneko.cn/sentower/apk/SenTower-v1.1.1.apk)).
 2. Install on Android 7.0+ (`minSdk 24`, `targetSdk 36`, `arm64-v8a` / `armeabi-v7a`).
 3. Everything runs offline — no account or login required; optional update checks stay silent when offline.
 
@@ -71,10 +71,10 @@ godot --headless --path . --script res://tests/test_bot_playthrough.gd
 godot --headless --path . --script res://tools/sim_v91_balance.gd
 ```
 
-Current `v1.1.0` verification baseline:
+Current `v1.1.1` verification baseline:
 
 - Shaders: `4 / 4` compiled cleanly
-- Unit & integration tests: `673 passed, 0 failed`
+- Unit & integration tests: `683 passed, 0 failed`
 - Full-pipeline bot playthrough: `105 passed, 0 failed` (orphan node delta: `0`)
 
 ## Repository Layout

@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Godot 4.8" src="https://img.shields.io/badge/Godot-4.8-478CBF?logo=godotengine&logoColor=white" />
-  <img alt="Release" src="https://img.shields.io/badge/Release-v1.1.4-D9625B" />
+  <img alt="Release" src="https://img.shields.io/badge/Release-v1.1.5-D9625B" />
   <img alt="Platform" src="https://img.shields.io/badge/Platform-Android%20%7C%20Desktop-5D8B86" />
   <img alt="License" src="https://img.shields.io/badge/License-MIT-5A749A" />
 </p>
@@ -11,7 +11,13 @@ An offline-first **watercolor paper-cut roguelike RPG** for mastering Japanese �
 
 千言塔是一款 **支持离线单机游玩与双源增量热更新的清新现代手绘 / 矢量纸片风日语学习 RPG**，将五十音、词干活用、核心语法、长难句斩切与双声离线语音融入轻快爽利的爬塔构筑循环，覆盖零基础至 JLPT N1 全阶段。
 
-## What's New in v1.1.4
+## What's New in v1.1.5
+
+- **Listening Questions Toggle (`听力题`)**: Added a dedicated switch in Settings. When turned off, battles and daily challenges skip listening-only questions, and pitch-accent rounds fall back to visual hints. Your preference persists across restarts, while normal word audio remains controlled separately by **Voice (`语音`)**.
+
+This optional Android update installs over `v1.1.0`–`v1.1.4` and keeps your save. You can also update directly from the title screen.
+
+## v1.1.4
 
 - Repeated line icons now share cached textures.
 - Voice playback stops polling the speech engine while idle.
@@ -59,8 +65,8 @@ This optional Android update installs over v1.1.3 and keeps your save. You can a
 
 ## Download & Install (Android)
 
-1. Open [Releases · v1.1.4](https://github.com/TiTyBakaNeko/SenTower/releases/tag/v1.1.4) and download **`SenTower-v1.1.4.apk`** (CN mirror: [tityneko.cn/sentower/apk/SenTower-v1.1.4.apk](https://tityneko.cn/sentower/apk/SenTower-v1.1.4.apk)).
-2. Install on Android 7.0+ (`minSdk 24`, `targetSdk 36`, `arm64-v8a` / `armeabi-v7a`). Same release signature as `v1.1.0`–`v1.1.2` for seamless in-place upgrades.
+1. Open [Releases · v1.1.5](https://github.com/TiTyBakaNeko/SenTower/releases/tag/v1.1.5) and download **`SenTower-v1.1.5.apk`** (CN mirror: [tityneko.cn/sentower/apk/SenTower-v1.1.5.apk](https://tityneko.cn/sentower/apk/SenTower-v1.1.5.apk)).
+2. Install on Android 7.0+ (`minSdk 24`, `targetSdk 36`, `arm64-v8a` / `armeabi-v7a`). Same release signature as `v1.1.0`–`v1.1.4` for seamless in-place upgrades.
 3. Everything runs offline — no account or login required; optional update checks stay silent when offline.
 
 ## Run Locally (Godot 4.8)
@@ -81,10 +87,10 @@ godot --headless --path . --script res://tests/test_bot_playthrough.gd
 godot --headless --path . --script res://tools/sim_v91_balance.gd
 ```
 
-Current `v1.1.4` verification baseline:
+Current `v1.1.5` verification baseline:
 
 - Shaders: `4 / 4` compiled cleanly
-- Unit & integration tests: `769 passed, 0 failed` (including icon caching, idle speech queries and service processing)
+- Unit & integration tests: `774 passed, 0 failed` (including listening toggle, visual pitch fallback, icon caching, idle speech queries, and service processing)
 - Full-pipeline bot playthrough: `105 passed, 0 failed` (orphan node delta: `0`)
 
 ## Repository Layout

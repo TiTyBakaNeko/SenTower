@@ -28,6 +28,7 @@ var _feedback_lb: Label = null
 var _op_area: VBoxContainer = null
 var _next_btn: Button = null
 var _mora_buttons: Array[Button] = []
+var _listening: bool = true
 var _pulse_t: float = 0.0
 var _pulse_active: bool = false
 var _wave_redraw_acc: float = 0.0
@@ -39,6 +40,7 @@ func _ready() -> void:
 	theme = ThemeFactory.build_base_theme()
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
+	_listening = SaveManager.listening_questions_enabled()
 	_stage = SaveManager.current_stage
 	if _stage.is_empty():
 		_stage = DataManager.find_stage("st-0-5")
@@ -106,7 +108,7 @@ func _ready() -> void:
 	por.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	guide_h.add_child(por)
 	var g_tag := ThemeFactory.make_label(
-		"盲听高低音阶 · 描绘东京音调曲线" if _mode == "pitch" else "五十音槽位拼合工坊",
+		("盲听高低音阶 · 描绘东京音调曲线" if _listening else "看提示描绘东京音调曲线") if _mode == "pitch" else "五十音槽位拼合工坊",
 		28, ThemeFactory.CEDAR, true
 	)
 	guide_h.add_child(g_tag)
@@ -131,6 +133,7 @@ func _ready() -> void:
 	listen_btn.pressed.connect(func() -> void:
 		_play_current_hint()
 	)
+	listen_btn.visible = _listening
 	sv.add_child(listen_btn)
 
 	# Reveal card (strictly hidden until answered!)
@@ -210,7 +213,7 @@ func _render_question() -> void:
 		return
 
 	var q: Dictionary = _questions[_q_idx]
-	_prog_lb.text = "第 %d / %d 题 · %s" % [_q_idx + 1, _questions.size(), "音调盲听" if _mode == "pitch" else "假名拼合"]
+	_prog_lb.text = "第 %d / %d 题 · %s" % [_q_idx + 1, _questions.size(), ("音调盲听" if _listening else "音调读图") if _mode == "pitch" else "假名拼合"]
 	_combo_lb.text = "连击 ×%d" % _combo
 
 	if _mode == "pitch":
@@ -218,12 +221,19 @@ func _render_question() -> void:
 		_user_pattern.clear()
 		for _i in range(mora.size()):
 			_user_pattern.append("L")
-		# Strictly hide kanji & kana answer during blind phase!
-		var dots: Array[String] = []
-		for _i in range(mora.size()):
-			dots.append("拍 %d" % (_i + 1))
-		_blind_prompt.text = "盲听 %d 拍词 · 音高轮廓？\n%s" % [mora.size(), "   |   ".join(dots)]
-		_feedback_lb.text = "请点击「播放音调提示」细听高低音跃迁，再用下方砖块还原每一拍的 H / L 轮廓！"
+		if _listening:
+			# Strictly hide kanji & kana answer during blind phase!
+			var dots: Array[String] = []
+			for _i in range(mora.size()):
+				dots.append("拍 %d" % (_i + 1))
+			_blind_prompt.text = "盲听 %d 拍词 · 音高轮廓？\n%s" % [mora.size(), "   |   ".join(dots)]
+			_feedback_lb.text = "请点击「播放音调提示」细听高低音跃迁，再用下方砖块还原每一拍的 H / L 轮廓！"
+		else:
+			var levels: PackedStringArray = []
+			for tone in q.get("pitch_pattern", []):
+				levels.append("高" if tone == "H" else "低")
+			_blind_prompt.text = "%s\n%s" % [str(q.get("word", "")), " → ".join(levels)]
+			_feedback_lb.text = "照着上面的音调顺序，点击下方砖块切换高低。"
 		_feedback_panel.add_theme_stylebox_override("panel", ThemeFactory.make_flat_badge(Color("#FCF8EE"), ThemeFactory.CEDAR, 16, 24, 14))
 
 		_op_area.add_child(ThemeFactory.make_label("点击各拍音阶砖块描绘 L / H 走势：", 28, ThemeFactory.INK, true, HORIZONTAL_ALIGNMENT_CENTER))
@@ -249,7 +259,8 @@ func _render_question() -> void:
 					return
 				_user_pattern[idx] = "H" if _user_pattern[idx] == "L" else "L"
 				_refresh_mora_btn(idx)
-				SynthAudio.play_pitch_pattern([_user_pattern[idx]])
+				if _listening:
+					SynthAudio.play_pitch_pattern([_user_pattern[idx]])
 				_wave_bars.queue_redraw()
 			)
 			col_v.add_child(b)
@@ -275,13 +286,14 @@ func _render_question() -> void:
 		)
 		_op_area.add_child(_next_btn)
 
-		_play_current_hint()
+		if _listening:
+			_play_current_hint()
 	else:
 		# Kana / Dakuten / Yoon slot assembly
 		_selected_base = ""
 		_selected_mod = ""
 		var romaji: String = str(q.get("romaji", ""))
-		_blind_prompt.text = "听音拼合假名\n[  %s  ]" % romaji.to_upper()
+		_blind_prompt.text = "%s\n[  %s  ]" % ["听音拼合假名" if _listening else "看罗马字拼合假名", romaji.to_upper()]
 		_feedback_lb.text = "助记：%s" % str(q.get("mnemonic", "请选出正确的基础假名与变音标记！"))
 		var slot_preview := ThemeFactory.make_label("当前拼合：[  ＿  ] + [  ＿  ]", 36, ThemeFactory.CEDAR, true, HORIZONTAL_ALIGNMENT_CENTER)
 		_op_area.add_child(slot_preview)

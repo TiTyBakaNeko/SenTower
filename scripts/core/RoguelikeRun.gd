@@ -2311,10 +2311,11 @@ func generate_question(node_type: String = "normal", floor_idx: int = -1, force_
 	if run_pool.is_empty():
 		start_new_run(tower_id)
 
-	var q_type: String = force_type
+	var listening := SaveManager.listening_questions_enabled()
+	var q_type: String = "vocab_jp2zh" if force_type == "audio_blind" and not listening else force_type
 	if q_type == "":
 		var r: float = _rng.randf()
-		var has_voiced: bool = _has_any_voiced_in_pool()
+		var has_voiced: bool = listening and _has_any_voiced_in_pool()
 		var has_grammar: bool = not active_unit_grammar_ids.is_empty()
 		if has_grammar and (run_mode in ["unit", "promotion", "skip"]) and r < 0.24:
 			q_type = "grammar_drill"

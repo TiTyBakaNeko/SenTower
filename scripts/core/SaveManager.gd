@@ -66,6 +66,7 @@ func default_save() -> Dictionary:
 		"bgm_enabled": true,
 		"sfx_enabled": true,
 		"show_fps": false,
+		"listening_questions": true,
 		"pace_mode": "normal",
 		"furi_mode": "auto",
 		"bgm_volume_db": -10.0,
@@ -189,6 +190,8 @@ func _ensure_v3_fields(dict: Dictionary) -> Dictionary:
 		dict["furi_mode"] = "auto"
 	if not dict.has("sfx_enabled"):
 		dict["sfx_enabled"] = true
+	if not dict.has("listening_questions"):
+		dict["listening_questions"] = true
 	if not dict.has("show_fps"):
 		dict["show_fps"] = false
 	if not dict.has("tutorial_seen"):
@@ -904,6 +907,17 @@ func toggle_sfx() -> bool:
 	var nxt: bool = not is_sfx_enabled()
 	set_sfx_enabled(nxt)
 	return nxt
+
+
+func listening_questions_enabled() -> bool:
+	return bool(data.get("listening_questions", true))
+
+
+func toggle_listening_questions() -> bool:
+	var enabled := not listening_questions_enabled()
+	data["listening_questions"] = enabled
+	save()
+	return enabled
 
 
 func is_show_fps() -> bool:

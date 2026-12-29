@@ -102,6 +102,7 @@ func _run_all() -> void:
 		"cleared_stages": {"st-0-1": 3},
 	}
 	var migrated: Dictionary = sm.call("migrate_save_dict", legacy_v2)
+	_assert(migrated.get("listening_questions") == true, "Legacy saves enable listening by default")
 	_assert(int(migrated["version"]) == 5, "Migrated schema version == 5 (backward-compat from v2/v3/v4)")
 	_assert(int(migrated["coins"]) == 512, "Migrated preserves v2 coins")
 	_assert(int(migrated["unlocked_chapter"]) == 2, "Migrated preserves v2 unlocked_chapter")
@@ -344,6 +345,19 @@ func _run_all() -> void:
 	for ek in ["raijin", "yukionna", "ink_drake"]:
 		_assert(GameConfig.ENEMY_TEMPLATES.has(ek), "New elite template registered: " + ek)
 	rl.call("start_new_run", "tower_n5", [], 52026)
+	_assert(sm.call("listening_questions_enabled"), "Listening enabled by default")
+	sm.call("toggle_listening_questions")
+	var quiet_save: Dictionary = sm.call("migrate_save_dict", sm.data.duplicate(true))
+	_assert(quiet_save.get("listening_questions") == false, "Listening preference survives migration")
+	var quiet_q: Dictionary = rl.call("generate_question", "boss", 4, "audio_blind")
+	_assert(quiet_q.type == "vocab_jp2zh" and quiet_q.options.size() == 4, "Forced listening becomes a playable text question")
+	var quiet_ok := true
+	for i in range(60):
+		var random_q: Dictionary = rl.call("generate_question", "boss" if i % 2 else "normal", i % 5)
+		if random_q.type == "audio_blind":
+			quiet_ok = false
+	_assert(quiet_ok, "No random listening questions when disabled")
+	sm.call("toggle_listening_questions")
 	var aq: Dictionary = rl.call("generate_question", "normal", 1, "audio_blind")
 	_assert(str(aq["type"]) == "audio_blind", "audio_blind generated on voiced N5 pool")
 	_assert(bool(vp.call("has_clip", str(aq["audio_key"]))), "audio_blind audio_key has real offline MP3")
@@ -787,8 +801,8 @@ func _run_all() -> void:
 	var presets_txt: String = FileAccess.get_file_as_string("res://export_presets.cfg")
 	_assert(presets_txt.contains('package/unique_name="cn.tityneko.sentower"'), "export preset unique_name is cn.tityneko.sentower")
 	_assert(presets_txt.contains('package/name="千言塔"'), "export preset package name is 千言塔")
-	_assert(presets_txt.contains("version/code=20") and presets_txt.contains('version/name="1.1.4"'), "export preset version is 20 / 1.1.4")
-	_assert(presets_txt.contains('export_path="build/SenTower-v1.1.4.apk"'), "export preset output is build/SenTower-v1.1.4.apk")
+	_assert(presets_txt.contains("version/code=21") and presets_txt.contains('version/name="1.1.5"'), "export preset version is 21 / 1.1.5")
+	_assert(presets_txt.contains('export_path="build/SenTower-v1.1.5.apk"'), "export preset output is build/SenTower-v1.1.5.apk")
 	_assert(presets_txt.contains("addons/*") and presets_txt.contains("tests/*") and presets_txt.contains("godot_v9_qa/*"), "export preset exclude_filter strips dev/QA folders")
 	_assert(presets_txt.contains("permissions/internet=true") and presets_txt.contains("android.permission.REQUEST_INSTALL_PACKAGES"), "export preset declares INTERNET and REQUEST_INSTALL_PACKAGES")
 
@@ -1213,7 +1227,7 @@ func _run_all() -> void:
 		_assert(bool(tamp_res["rolled_back"]) and str(tamp_res["reason"]) == "sha256_mismatch_rollback" and not FileAccess.file_exists(tamp_pck), "HotUpdate Guard 1 intercepts tampered local PCK")
 
 		# Non-Android graceful fallback (never throws FileUriExposedException / never calls file://)
-		var fb_res: Dictionary = hu.call("install_downloaded_apk", probe_file, "https://tityneko.cn/sentower/apk/SenTower-v1.1.4.apk")
+		var fb_res: Dictionary = hu.call("install_downloaded_apk", probe_file, "https://tityneko.cn/sentower/apk/SenTower-v1.1.5.apk")
 		_assert(not bool(fb_res["ok"]) and str(fb_res["code"]) == "fallback_browser", "HotUpdate gracefully falls back to browser on non-Android host")
 
 		# V11.1 clean starter save & safe one-time demo save migration tests
@@ -1462,8 +1476,8 @@ func _run_all() -> void:
 		sm.call("set_show_fps", false)
 		_assert(not bool(st_node.call("is_fps_overlay_enabled")), "V11.3 FPS overlay toggles back OFF")
 		var ep_txt: String = FileAccess.get_file_as_string("res://export_presets.cfg")
-		_assert(ep_txt.contains("version/code=20") and ep_txt.contains('version/name="1.1.4"') and ep_txt.contains("build/SenTower-v1.1.4.apk"), "V11.4 export_presets.cfg configured for v1.1.4 / 20")
-		_assert(int(hu.get("APP_VERSION_CODE")) == 20 and str(hu.get("APP_VERSION_NAME")) == "1.1.4", "V11.4 HotUpdateManager bumped to 1.1.4 / 20")
+		_assert(ep_txt.contains("version/code=21") and ep_txt.contains('version/name="1.1.5"') and ep_txt.contains("build/SenTower-v1.1.5.apk"), "V11.5 export_presets.cfg configured for v1.1.5 / 21")
+		_assert(int(hu.get("APP_VERSION_CODE")) == 21 and str(hu.get("APP_VERSION_NAME")) == "1.1.5", "V11.5 HotUpdateManager bumped to 1.1.5 / 21")
 
 		# V11.3 idle perf pass: LineIcon bounded SDF cache, VoicePlayer zero idle TTS poll, idle autoload sleep
 		LineIcon.clear_cache()

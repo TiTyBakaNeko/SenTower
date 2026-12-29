@@ -267,6 +267,19 @@ static func open_settings_modal(parent: Control) -> void:
 		ThemeFactory.style_tactical_btn(b_sfx, "sage" if on else "secondary", 20, 20.0, 0.0, 8, 6)
 	)
 	aud_h.add_child(b_sfx)
+	var listening := Button.new()
+	listening.name = "ListeningQuestions"
+	listening.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	listening.custom_minimum_size = Vector2(0, 66)
+	var refresh_listening := func(enabled: bool) -> void:
+		listening.text = "听力题：开" if enabled else "听力题：关"
+		ThemeFactory.style_tactical_btn(listening, "sage" if enabled else "secondary", 20, 20.0, 0.0, 8, 6)
+	refresh_listening.call(SaveManager.listening_questions_enabled())
+	listening.pressed.connect(func() -> void:
+		refresh_listening.call(SaveManager.toggle_listening_questions())
+		SynthAudio.play_tap()
+	)
+	aud_h.add_child(listening)
 	v.add_child(aud_h)
 
 	v.add_child(ThemeFactory.make_label("答题节奏", 20, ThemeFactory.INK_SECONDARY, true))

@@ -22,7 +22,24 @@ var curriculum_unit_map: Dictionary = {}
 var curriculum_unit_order: Dictionary = {}
 var vocab_by_id: Dictionary = {}
 var grammar_by_id: Dictionary = {}
+# reader.json stores each token once as [reading, contextual gloss, optional vocabulary ID].
+var reader: Dictionary = {}
 var loaded: bool = false
+
+
+func reader_data() -> Dictionary:
+	if reader.is_empty():
+		reader = _read_json("res://data/reader.json")
+	return reader
+
+
+func reader_word(surface: String) -> Dictionary:
+	var spec: Array = reader_data().words.get(surface, [])
+	if spec.is_empty():
+		return {}
+	var id: String = spec[2] if spec[2] != "" else "reader:" + surface
+	return {"surface": surface, "reading": spec[0], "meaning": spec[1], "id": id,
+		"source": "vocab", "level": get_vocab_by_id(id).get("level", "短文")}
 
 
 func _ready() -> void:

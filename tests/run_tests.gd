@@ -801,8 +801,8 @@ func _run_all() -> void:
 	var presets_txt: String = FileAccess.get_file_as_string("res://export_presets.cfg")
 	_assert(presets_txt.contains('package/unique_name="cn.tityneko.sentower"'), "export preset unique_name is cn.tityneko.sentower")
 	_assert(presets_txt.contains('package/name="千言塔"'), "export preset package name is 千言塔")
-	_assert(presets_txt.contains("version/code=22") and presets_txt.contains('version/name="1.2.0"'), "export preset version is 22 / 1.2.0")
-	_assert(presets_txt.contains('export_path="build/SenTower-v1.2.0.apk"'), "export preset output is build/SenTower-v1.2.0.apk")
+	_assert(presets_txt.contains("version/code=23") and presets_txt.contains('version/name="1.3.0"'), "export preset version is 23 / 1.3.0")
+	_assert(presets_txt.contains('export_path="build/SenTower-v1.3.0.apk"'), "export preset output is build/SenTower-v1.3.0.apk")
 	_assert(presets_txt.contains("addons/*") and presets_txt.contains("tests/*") and presets_txt.contains("godot_v9_qa/*"), "export preset exclude_filter strips dev/QA folders")
 	_assert(presets_txt.contains("permissions/internet=true") and presets_txt.contains("android.permission.REQUEST_INSTALL_PACKAGES"), "export preset declares INTERNET and REQUEST_INSTALL_PACKAGES")
 
@@ -1476,8 +1476,8 @@ func _run_all() -> void:
 		sm.call("set_show_fps", false)
 		_assert(not bool(st_node.call("is_fps_overlay_enabled")), "V11.3 FPS overlay toggles back OFF")
 		var ep_txt: String = FileAccess.get_file_as_string("res://export_presets.cfg")
-		_assert(ep_txt.contains("version/code=22") and ep_txt.contains('version/name="1.2.0"') and ep_txt.contains("build/SenTower-v1.2.0.apk"), "V12.0 export_presets.cfg configured for v1.2.0 / 22")
-		_assert(int(hu.get("APP_VERSION_CODE")) == 22 and str(hu.get("APP_VERSION_NAME")) == "1.2.0", "V12.0 HotUpdateManager bumped to 1.2.0 / 22")
+		_assert(ep_txt.contains("version/code=23") and ep_txt.contains('version/name="1.3.0"') and ep_txt.contains("build/SenTower-v1.3.0.apk"), "V13.0 export_presets.cfg configured for v1.3.0 / 23")
+		_assert(int(hu.get("APP_VERSION_CODE")) == 23 and str(hu.get("APP_VERSION_NAME")) == "1.3.0", "V13.0 HotUpdateManager bumped to 1.3.0 / 23")
 
 		# V11.3 idle perf pass: LineIcon bounded SDF cache, VoicePlayer zero idle TTS poll, idle autoload sleep
 		LineIcon.clear_cache()

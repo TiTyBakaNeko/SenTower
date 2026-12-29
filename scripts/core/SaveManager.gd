@@ -964,6 +964,9 @@ func listening_questions_enabled() -> bool:
 func toggle_listening_questions() -> bool:
 	var enabled := not listening_questions_enabled()
 	data["listening_questions"] = enabled
+	if not enabled:
+		VoicePlayer.stop()
+		VoicePlayer.study_muted.emit()
 	save()
 	return enabled
 

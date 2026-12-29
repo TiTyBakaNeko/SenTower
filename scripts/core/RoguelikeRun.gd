@@ -1183,6 +1183,9 @@ func find_entry_by_id(item_id: String) -> Dictionary:
 	var id_s: String = item_id.strip_edges()
 	if id_s == "":
 		return {}
+	if id_s.begins_with("reader:"):
+		var word := DataManager.reader_word(id_s.trim_prefix("reader:"))
+		return _normalize_pool_entry(word) if word.get("id") == id_s else {}
 	# Check current run_pool first
 	for e in run_pool:
 		if str(e.get("id", "")) == id_s:

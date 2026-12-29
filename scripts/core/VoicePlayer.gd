@@ -6,6 +6,9 @@ extends Node
 ## during Japanese speech and tracks played keys in the current run.
 ## Idle zero-poll: never calls DisplayServer.tts_is_speaking() when idle or playing MP3.
 
+signal speech_finished
+signal study_muted
+
 const MANIFEST_PATH: String = "res://data/audio_manifest.json"
 const VOICES_PATH: String = "res://data/audio_voices.json"
 const TTS_POLL_INTERVAL_SEC: float = 0.15
@@ -17,6 +20,7 @@ var played_keys: Array[String] = []
 var _player: AudioStreamPlayer = null
 var _last_key: String = ""
 var _last_fallback: String = ""
+var _last_use_system_voice: bool = false
 var _jp_tts_voice_id: String = ""
 var _loaded: bool = false
 const MAX_STREAM_CACHE: int = 64
@@ -54,6 +58,7 @@ func _process(delta: float) -> void:
 		_tts_start_grace -= delta
 	_tts_timeout_left -= delta
 	if _tts_timeout_left <= 0.0:
+		DisplayServer.tts_stop()
 		_finish_tts_session(true)
 		return
 	_tts_poll_accum += delta
@@ -131,6 +136,7 @@ func _on_mp3_finished() -> void:
 	_mp3_active = false
 	if not _preview_playing and not _tts_active:
 		_notify_music_unduck(0.25)
+	speech_finished.emit()
 
 
 func _finish_tts_session(should_unduck: bool) -> void:
@@ -146,6 +152,7 @@ func _finish_tts_session(should_unduck: bool) -> void:
 	set_process(false)
 	if should_unduck and not _preview_playing and not _mp3_active:
 		_notify_music_unduck(0.25)
+	speech_finished.emit()
 
 
 func _query_tts_speaking() -> bool:
@@ -176,6 +183,22 @@ func has_clip(key: String) -> bool:
 	if key == "":
 		return false
 	return manifest.has(key)
+
+
+func resolve_clip_key(item_id: String, reading: String = "", jp: String = "") -> String:
+	load_manifest()
+	var id_s := item_id.strip_edges()
+	if has_clip(id_s):
+		return id_s
+	if id_s.begins_with("reader:"):
+		var surface := id_s.trim_prefix("reader:")
+		# Only single hiragana particles map cleanly to kana audio clips; kanji tokens must not impersonate isolated kana.
+		if surface.length() == 1 and surface >= "ぁ" and surface <= "ゖ" and has_clip(reading):
+			return reading
+		return ""
+	if jp != "" and has_clip(jp):
+		return jp
+	return ""
 
 
 func get_clip_path(key: String) -> String:
@@ -248,6 +271,7 @@ func set_voice_enabled(enabled: bool) -> void:
 	SaveManager.save()
 	if not enabled:
 		stop()
+		study_muted.emit()
 
 
 func toggle_voice() -> bool:
@@ -358,16 +382,17 @@ func has_japanese_tts() -> bool:
 	return _jp_tts_voice_id != ""
 
 
-func play_jp(audio_key_or_text: String, fallback_text: String = "", force: bool = false, use_system_voice: bool = false) -> bool:
+func play_jp(audio_key_or_text: String, fallback_text: String = "", force: bool = false, use_system_voice: bool = false, speed := 1.0) -> bool:
+	speed = clampf(speed, 0.75, 1.25)
 	load_manifest()
 	_last_key = audio_key_or_text
 	_last_fallback = fallback_text if fallback_text != "" else audio_key_or_text
+	_last_use_system_voice = use_system_voice
 	if not force and not is_voice_enabled():
 		return false
 
-	var res_path: String = "" if use_system_voice else str(manifest.get(audio_key_or_text, ""))
-	if not use_system_voice and res_path == "" and fallback_text != "":
-		res_path = str(manifest.get(fallback_text, ""))
+	var resolved_key: String = "" if use_system_voice else resolve_clip_key(audio_key_or_text, fallback_text, fallback_text)
+	var res_path: String = str(manifest.get(resolved_key, "")) if resolved_key != "" else ""
 	if res_path != "" and not played_keys.has(audio_key_or_text):
 		played_keys.append(audio_key_or_text)
 		if played_keys.size() > 120:
@@ -383,7 +408,8 @@ func play_jp(audio_key_or_text: String, fallback_text: String = "", force: bool 
 	if res_path != "":
 		var stream: AudioStreamMP3 = load_mp3_stream(res_path)
 		if stream != null and _player != null:
-			_notify_music_duck(maxf(0.35, stream.get_length() + 0.15))
+			_notify_music_duck(maxf(0.35, stream.get_length() / speed + 0.15))
+			_player.pitch_scale = speed
 			_player.stream = stream
 			_player.play()
 			_mp3_active = _player.playing
@@ -393,7 +419,26 @@ func play_jp(audio_key_or_text: String, fallback_text: String = "", force: bool 
 			return true
 
 	var speak_txt: String = fallback_text if fallback_text != "" else audio_key_or_text
-	if has_japanese_tts() and speak_txt != "" and DisplayServer.has_feature(DisplayServer.FEATURE_TEXT_TO_SPEECH):
+	return _speak(speak_txt, _jp_tts_voice_id if has_japanese_tts() else "", speed)
+
+
+func chinese_voice() -> String:
+	if DisplayServer.get_name() == "headless" or not DisplayServer.has_feature(DisplayServer.FEATURE_TEXT_TO_SPEECH):
+		return ""
+	var ids := DisplayServer.tts_get_voices_for_language("zh")
+	return ids[0] if not ids.is_empty() else ""
+
+
+func play_chinese(content: String, speed: float) -> bool:
+	if not is_voice_enabled() or not SaveManager.listening_questions_enabled():
+		return false
+	_stop_internal(false)
+	return _speak(content, chinese_voice(), speed)
+
+
+func _speak(speak_txt: String, voice: String, speed: float) -> bool:
+	if voice != "" and speak_txt != "":
+		_register_tts_callbacks()
 		_tts_utterance_seq += 1
 		var uid: int = _tts_utterance_seq
 		_tts_active_utterance_id = uid
@@ -401,10 +446,10 @@ func play_jp(audio_key_or_text: String, fallback_text: String = "", force: bool 
 		_tts_saw_speaking = false
 		_tts_start_grace = TTS_START_GRACE_SEC
 		_tts_poll_accum = 0.0
-		_tts_timeout_left = clampf(float(speak_txt.length()) * 0.45 + 3.0, 4.0, 20.0)
+		_tts_timeout_left = clampf(float(speak_txt.length()) * 0.45 / speed + 3.0, 4.0, 20.0)
 		_notify_music_duck(1.2)
 		set_process(true)
-		DisplayServer.tts_speak(speak_txt, _jp_tts_voice_id, 65, 1.0, 1.05, uid, true)
+		DisplayServer.tts_speak(speak_txt, voice, 65, 1.0, 1.05 * speed, uid, true)
 		return true
 	_notify_music_unduck(0.15)
 	return false
@@ -413,4 +458,4 @@ func play_jp(audio_key_or_text: String, fallback_text: String = "", force: bool 
 func replay_last() -> bool:
 	if _last_key == "" and _last_fallback == "":
 		return false
-	return play_jp(_last_key, _last_fallback, true)
+	return play_jp(_last_key, _last_fallback, true, _last_use_system_voice)

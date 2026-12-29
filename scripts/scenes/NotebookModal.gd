@@ -42,6 +42,19 @@ func _ready() -> void:
 	_on_safe_area_changed()
 
 
+func _open_study(audio: bool) -> void:
+	if has_node("ReadingRoom") or has_node("OutputPractice"):
+		return
+	var modal := preload("res://scripts/ui/ReadingRoom.gd").new()
+	modal.audio_mode = audio
+	modal.z_index = 80
+	add_child(modal)
+	modal.tree_exited.connect(func():
+		if is_inside_tree() and not is_queued_for_deletion() and _tab_idx == 0:
+			select_tab(0)
+	)
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") or (event is InputEventKey and (event as InputEventKey).pressed and (event as InputEventKey).keycode == KEY_ESCAPE):
 		queue_free()
@@ -49,7 +62,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
-		queue_free()
+		if not has_node("ReadingRoom") and not has_node("OutputPractice"):
+			queue_free()
 		return
 	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_CLOSE_REQUEST:
 		SaveManager.flush_save()
@@ -81,7 +95,7 @@ func _on_safe_area_changed() -> void:
 	root_v.add_theme_constant_override("separation", 16)
 	add_child(root_v)
 
-	# 头部：标题 + 统计存档（主 Tab 语义，隐藏二级弹窗关闭按钮）
+	# 头部：两行布局避免窄屏/大字号下学习入口挤压标题
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 12)
 	root_v.add_child(head)
@@ -98,6 +112,26 @@ func _on_safe_area_changed() -> void:
 		select_tab(3)
 	)
 	head.add_child(_stats_btn)
+
+	var study_row := HBoxContainer.new()
+	study_row.add_theme_constant_override("separation", 12)
+	root_v.add_child(study_row)
+	for mode in ["分级阅读", "磨耳朵", "拼写造句"]:
+		var entry := Button.new()
+		entry.text = mode
+		entry.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		entry.custom_minimum_size = Vector2(0, 62)
+		ThemeFactory.style_tactical_btn(entry, "secondary", 22, 999, 0, 12, 6)
+		if mode == "拼写造句":
+			entry.pressed.connect(func():
+				if not has_node("OutputPractice") and not has_node("ReadingRoom"):
+					var practice := preload("res://scripts/ui/OutputPractice.gd").new()
+					practice.z_index = 80
+					add_child(practice)
+			)
+		else:
+			entry.pressed.connect(_open_study.bind(mode == "磨耳朵"))
+		study_row.add_child(entry)
 
 	# LAYER 1: 合并 N5~N1 进度仪表与等级筛选为一排可点选精简胶囊
 	_level_row_wrap = HBoxContainer.new()
@@ -549,8 +583,9 @@ func _build_wordbook_tab() -> void:
 		v.add_child(top_line)
 		v.add_child(ThemeFactory.make_label(str(e["meaning"]), 20, ThemeFactory.INK_SECONDARY))
 		h.add_child(v)
-		if VoicePlayer.has_clip(wid):
-			h.add_child(_make_round_voice_btn(wid, read_txt if read_txt != "" else surf_txt))
+		var wb_clip: String = VoicePlayer.resolve_clip_key(wid, read_txt, surf_txt)
+		if wb_clip != "":
+			h.add_child(_make_round_voice_btn(wb_clip, read_txt if read_txt != "" else surf_txt))
 		var rm_b := Button.new()
 		rm_b.text = "移除"
 		rm_b.custom_minimum_size = Vector2(88, 48)
@@ -649,8 +684,9 @@ func _build_nemesis_tab() -> void:
 		v.add_child(s_lb)
 		v.add_child(ThemeFactory.make_label(str(e["meaning"]), 20, ThemeFactory.INK_SECONDARY))
 		h.add_child(v)
-		if VoicePlayer.has_clip(nid):
-			h.add_child(_make_round_voice_btn(nid, read_txt if read_txt != "" else surf_txt))
+		var nem_clip: String = VoicePlayer.resolve_clip_key(nid, read_txt, surf_txt)
+		if nem_clip != "":
+			h.add_child(_make_round_voice_btn(nem_clip, read_txt if read_txt != "" else surf_txt))
 		var clear_b := Button.new()
 		clear_b.text = "移出宿敌"
 		clear_b.custom_minimum_size = Vector2(116, 48)
@@ -701,7 +737,8 @@ func _build_codex_tab() -> void:
 			sp_c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			top_row.add_child(sp_c)
 
-			if VoicePlayer.has_clip(iid):
+			var codex_clip: String = VoicePlayer.resolve_clip_key(iid, read_txt, surf_txt)
+			if codex_clip != "":
 				var sp_v := Button.new()
 				sp_v.custom_minimum_size = Vector2(40, 40)
 				var vsb := ThemeFactory.make_paper_card_style(ThemeFactory.PAPER_IVORY, ThemeFactory.CARD_BORDER_SOFT, 999, 0, 0, 2, 0, 0.0)
@@ -715,7 +752,7 @@ func _build_codex_tab() -> void:
 				ic.offset_top = -9
 				ic.offset_bottom = 9
 				sp_v.add_child(ic)
-				var iid_c: String = iid
+				var iid_c: String = codex_clip
 				var rtxt_c: String = read_txt if read_txt != "" else surf_txt
 				sp_v.pressed.connect(func() -> void: VoicePlayer.play_jp(iid_c, rtxt_c, true))
 				top_row.add_child(sp_v)

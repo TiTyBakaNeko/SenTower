@@ -7,9 +7,12 @@ extends Control
 ## - 纯假名词（surface == reading）严禁重复显示；圆形线稿喇叭与 04 词汇卡统一。
 
 const PAGE_SIZE: int = 20
+const StudyHeatmapScript = preload("res://scripts/ui/StudyHeatmap.gd")
+const FlashcardModalScript = preload("res://scripts/ui/FlashcardModal.gd")
 
 var _tab_idx: int = 2
 var _page_idx: int = 0
+var _heatmap_days: int = 28
 var _content_box: VBoxContainer = null
 var _tab_buttons: Array[Button] = []
 var _level_buttons: Array[Button] = []
@@ -236,7 +239,7 @@ func _refresh_header_states() -> void:
 	if _search_row != null:
 		_search_row.visible = filters_visible
 	if _mode_row != null:
-		_mode_row.visible = filters_visible
+		_mode_row.visible = (_tab_idx == 2)
 	var quick_active: Array[int] = [2, 0, 1]
 	for i in range(_tab_buttons.size()):
 		var is_on: bool = (_tab_idx == quick_active[i])
@@ -587,13 +590,23 @@ func _build_nemesis_tab() -> void:
 	var sum := ThemeFactory.make_paper_card(22, 16, 22, ThemeFactory.PAPER_SAND, ThemeFactory.CARD_BORDER, 0)
 	var sh := HBoxContainer.new()
 	sh.add_theme_constant_override("separation", 12)
-	var lb := ThemeFactory.make_label("宿敌错题 %d 项 · 复仇塔优先锁定" % nems.size(), 21, ThemeFactory.INK_PRIMARY, true)
+	var lb := ThemeFactory.make_label("宿敌错题 %d 项 · 优先打包短 Boss 清算" % nems.size(), 20, ThemeFactory.INK_PRIMARY, true)
 	lb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sh.add_child(lb)
+	var boss_b := Button.new()
+	boss_b.text = "宿敌清算"
+	boss_b.custom_minimum_size = Vector2(126, 52)
+	ThemeFactory.style_tactical_btn(boss_b, "dusk", 18, 999.0, 0.0, 10, 4)
+	boss_b.pressed.connect(func() -> void:
+		SynthAudio.play_ok()
+		RoguelikeRun.start_nemesis_liquidation()
+		SceneTransition.go_to("res://scenes/DungeonBattleScene.tscn")
+	)
+	sh.add_child(boss_b)
 	var go_b := Button.new()
-	go_b.text = "复仇清剿"
-	go_b.custom_minimum_size = Vector2(148, 52)
-	ThemeFactory.style_tactical_btn(go_b, "primary", 19, 999.0, 0.0, 14, 4)
+	go_b.text = "复仇塔"
+	go_b.custom_minimum_size = Vector2(110, 52)
+	ThemeFactory.style_tactical_btn(go_b, "primary", 18, 999.0, 0.0, 10, 4)
 	go_b.pressed.connect(func() -> void:
 		SynthAudio.play_ok()
 		RoguelikeRun.start_new_run("tower_revenge")
@@ -639,8 +652,8 @@ func _build_nemesis_tab() -> void:
 		if VoicePlayer.has_clip(nid):
 			h.add_child(_make_round_voice_btn(nid, read_txt if read_txt != "" else surf_txt))
 		var clear_b := Button.new()
-		clear_b.text = "已掌握"
-		clear_b.custom_minimum_size = Vector2(104, 48)
+		clear_b.text = "移出宿敌"
+		clear_b.custom_minimum_size = Vector2(116, 48)
 		clear_b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		ThemeFactory.style_tactical_btn(clear_b, "secondary", 18, 999.0, 0.0, 10, 4)
 		var cid: String = nid
@@ -799,6 +812,140 @@ func _build_stats_and_save_tab() -> void:
 		vb.add_child(ThemeFactory.make_label(stat[1], 32, stat[2], true, HORIZONTAL_ALIGNMENT_CENTER))
 		p.add_child(vb)
 		grid.add_child(p)
+
+	# Phase B: Learning Heatmap (28 / 90 days) + Streak + Dual Daily Goals Card
+	var hm_card := ThemeFactory.make_paper_card(24, 20, 22, ThemeFactory.CARD_WHITE, ThemeFactory.CARD_BORDER, 8)
+	_content_box.add_child(hm_card)
+	var hm_v := VBoxContainer.new()
+	hm_v.add_theme_constant_override("separation", 14)
+	hm_card.add_child(hm_v)
+
+	var prog: Dictionary = SaveManager.get_today_learning_progress()
+	var wsum: Dictionary = SaveManager.get_learning_window_summary(_heatmap_days)
+	var hm_cells: Array[Dictionary] = SaveManager.get_learning_heatmap(_heatmap_days)
+	var due_sum: Dictionary = SaveManager.get_due_review_summary()
+
+	var hm_head := HBoxContainer.new()
+	hm_head.add_theme_constant_override("separation", 10)
+	hm_v.add_child(hm_head)
+	hm_head.add_child(ThemeFactory.make_label("学习热力图", 24, ThemeFactory.INK_PRIMARY, true))
+
+	var st_pill := PanelContainer.new()
+	st_pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	st_pill.add_theme_stylebox_override("panel", ThemeFactory.make_flat_badge(ThemeFactory.AMBER_SOFT, Color.TRANSPARENT, 999, 12, 4, 0))
+	st_pill.add_child(ThemeFactory.make_label("连续 %d 天" % int(prog["streak"]), 17, ThemeFactory.INK_PRIMARY, true))
+	hm_head.add_child(st_pill)
+
+	var hm_sp := Control.new()
+	hm_sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hm_head.add_child(hm_sp)
+
+	for dw in [28, 90]:
+		var dw_b := Button.new()
+		dw_b.text = "%d天" % dw
+		dw_b.custom_minimum_size = Vector2(78, 44)
+		var dw_on: bool = (_heatmap_days == dw)
+		ThemeFactory.style_tactical_btn(dw_b, "dusk" if dw_on else "secondary", 18, 999.0, 0.0, 10, 4)
+		var cap_dw: int = dw
+		dw_b.pressed.connect(func() -> void:
+			if _heatmap_days != cap_dw:
+				_heatmap_days = cap_dw
+				SynthAudio.play_tap()
+				select_tab(3)
+		)
+		hm_head.add_child(dw_b)
+
+	# Dual goals inside stats card
+	var goal_row := HBoxContainer.new()
+	goal_row.add_theme_constant_override("separation", 14)
+	hm_v.add_child(goal_row)
+
+	for gspec in [
+		["今日新学 %d / %d" % [int(prog["new"]), int(prog["new_goal"])], int(prog["new"]), int(prog["new_goal"]), ThemeFactory.SAGE],
+		["今日复习 %d / %d" % [int(prog["review"]), int(prog["review_goal"])], int(prog["review"]), int(prog["review_goal"]), ThemeFactory.DUSK_BLUE],
+	]:
+		var gv := VBoxContainer.new()
+		gv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		gv.add_theme_constant_override("separation", 5)
+		gv.add_child(ThemeFactory.make_label(str(gspec[0]), 18, ThemeFactory.INK_SECONDARY, true))
+		var gpb := ProgressBar.new()
+		gpb.custom_minimum_size = Vector2(0, 10)
+		gpb.max_value = float(maxi(1, int(gspec[2])))
+		gpb.value = float(mini(int(gspec[1]), int(gspec[2])))
+		gpb.show_percentage = false
+		gpb.add_theme_stylebox_override("background", ThemeFactory.make_flat_badge(Color("#ECE6DA"), Color.TRANSPARENT, 5, 0, 0, 0))
+		gpb.add_theme_stylebox_override("fill", ThemeFactory.make_flat_badge(gspec[3], Color.TRANSPARENT, 5, 0, 0, 0))
+		gv.add_child(gpb)
+		goal_row.add_child(gv)
+
+	var edit_goal_b := Button.new()
+	edit_goal_b.text = "目标"
+	edit_goal_b.custom_minimum_size = Vector2(78, 48)
+	edit_goal_b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	ThemeFactory.style_tactical_btn(edit_goal_b, "secondary", 18, 999.0, 0.0, 10, 4)
+	edit_goal_b.pressed.connect(func() -> void:
+		SynthAudio.play_tap()
+		FlashcardModalScript.open_goals_modal(self, func() -> void:
+			select_tab(3)
+		)
+	)
+	goal_row.add_child(edit_goal_b)
+
+	# Single-node custom-drawn heatmap
+	var hm_widget := StudyHeatmapScript.new()
+	hm_widget.name = "StudyHeatmap"
+	hm_widget.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hm_widget.set_data(hm_cells, _heatmap_days)
+	hm_v.add_child(hm_widget)
+
+	# Footer legend + window summary
+	var leg_row := HBoxContainer.new()
+	leg_row.add_theme_constant_override("separation", 8)
+	hm_v.add_child(leg_row)
+	var sum_lb := ThemeFactory.make_label("近 %d 天活跃 %d 天 · 新 %d / 复 %d · 最长连签 %d 天" % [_heatmap_days, int(wsum["active_days"]), int(wsum["total_new"]), int(wsum["total_review"]), int(wsum["max_streak"])], 16, ThemeFactory.INK_SECONDARY, false)
+	sum_lb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	leg_row.add_child(sum_lb)
+	leg_row.add_child(ThemeFactory.make_label("少", 15, ThemeFactory.INK_MUTED, false))
+	for li in range(5):
+		var sw := Panel.new()
+		sw.custom_minimum_size = Vector2(18, 18)
+		sw.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		sw.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		sw.add_theme_stylebox_override("panel", ThemeFactory.make_flat_badge(StudyHeatmapScript.get_level_color(li), Color.TRANSPARENT, 4, 0, 0, 0))
+		leg_row.add_child(sw)
+	leg_row.add_child(ThemeFactory.make_label("多", 15, ThemeFactory.INK_MUTED, false))
+
+	# Quick review shortcuts
+	var rev_row := HBoxContainer.new()
+	rev_row.add_theme_constant_override("separation", 12)
+	hm_v.add_child(rev_row)
+	var fc_b := Button.new()
+	fc_b.text = ("极速闪卡（%d 到期）" % int(due_sum["total"])) if int(due_sum["total"]) > 0 else "极速闪卡 · 已清零"
+	fc_b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	fc_b.custom_minimum_size = Vector2(0, 62)
+	ThemeFactory.style_tactical_btn(fc_b, "primary" if int(due_sum["total"]) > 0 else "secondary", 20, 18.0, 0.0, 10, 6)
+	fc_b.pressed.connect(func() -> void:
+		SynthAudio.play_tap()
+		FlashcardModalScript.show_modal(self, func() -> void:
+			select_tab(3)
+		, func() -> void:
+			RoguelikeRun.start_nemesis_liquidation()
+			SceneTransition.go_to("res://scenes/DungeonBattleScene.tscn")
+		)
+	)
+	rev_row.add_child(fc_b)
+
+	var nboss_b := Button.new()
+	nboss_b.text = ("宿敌清算（%d）" % int(due_sum["nemesis_count"])) if int(due_sum["nemesis_count"]) > 0 else "宿敌清算"
+	nboss_b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	nboss_b.custom_minimum_size = Vector2(0, 62)
+	ThemeFactory.style_tactical_btn(nboss_b, "dusk", 20, 18.0, 0.0, 10, 6)
+	nboss_b.pressed.connect(func() -> void:
+		SynthAudio.play_ok()
+		RoguelikeRun.start_nemesis_liquidation()
+		SceneTransition.go_to("res://scenes/DungeonBattleScene.tscn")
+	)
+	rev_row.add_child(nboss_b)
 
 	_content_box.add_child(ThemeFactory.make_label("存档导入与导出", 21, ThemeFactory.INK_PRIMARY, true))
 	var text_edit := TextEdit.new()

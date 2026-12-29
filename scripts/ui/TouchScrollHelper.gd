@@ -242,9 +242,9 @@ func _is_blocked_by_overlay(pos: Vector2) -> bool:
 	var tree := _scroll.get_tree()
 	if tree != null and tree.current_scene != null:
 		var my_z: int = _effective_z(_scroll)
-		for modal_name in ["_GlobalSettingsModal", "_DailyQuestsModal", "_HotUpdateModal", "_UnitPreviewModal"]:
-			var m: Node = tree.current_scene.get_node_or_null(modal_name)
-			if m is Control and (m as Control).visible and not _is_ancestor(m, _scroll):
+		for modal_name in ["_GlobalSettingsModal", "_DailyQuestsModal", "_HotUpdateModal", "_UnitPreviewModal", "_FlashcardModal", "_DailyGoalsModal", "Lesson", "MistakeDetail"]:
+			var m: Node = tree.current_scene.find_child(modal_name, true, false)
+			if m is Control and (m as Control).is_visible_in_tree() and not _is_ancestor(m, _scroll):
 				if _effective_z(m) >= my_z:
 					return true
 		var cur_sc := tree.current_scene

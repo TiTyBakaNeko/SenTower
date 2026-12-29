@@ -1,5 +1,5 @@
 ; Engine configuration file.
-; SenTower (千言塔) v1.1.5 - Watercolor Paper-Cut Japanese Learning Roguelike RPG (Godot 4.8)
+; SenTower (千言塔) v1.2.0 - Watercolor Paper-Cut Japanese Learning Roguelike RPG (Godot 4.8)
 
 config_version=5
 
@@ -10,6 +10,10 @@ config/description="SEN // TOWER (千言塔) - Offline-first watercolor paper-cu
 run/main_scene="res://scenes/TitleScene.tscn"
 config/icon="res://assets/v3/app_icon.png"
 config/features=PackedStringArray("4.8", "GL Compatibility")
+
+[audio]
+
+general/text_to_speech=true
 
 [autoload]
 

@@ -15,6 +15,7 @@ var _correct_count: int = 0
 var _prog_lb: Label = null
 var _title_lb: Label = null
 var _stage_box: VBoxContainer = null
+const Review = preload("res://scripts/ui/MistakeCard.gd")
 var _feedback_panel: PanelContainer = null
 var _feedback_lb: Label = null
 var _op_bg: PanelContainer = null
@@ -97,7 +98,8 @@ func _ready() -> void:
 	_title_lb = ThemeFactory.make_label("", 32, ThemeFactory.CEDAR, true)
 	_title_lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hv.add_child(_title_lb)
-	hv.add_child(ThemeFactory.make_label("点击下方带剑标词块即可尝试斩切修饰成分", 22, ThemeFactory.INK_MUTE, false))
+	var sub_hint: String = "点击下方带剑标词块即可尝试斩切修饰成分" if _mode == "surgery" else "结合句意与接续规则，选择正确语法填入空位"
+	hv.add_child(ThemeFactory.make_label(sub_hint, 22, ThemeFactory.INK_MUTE, false))
 	head.add_child(hv)
 	sv.add_child(head)
 
@@ -162,6 +164,7 @@ func _build_items() -> void:
 
 
 func _render_item() -> void:
+	Review.clear(_feedback_lb)
 	_slashed_ids.clear()
 	_core_phase = false
 	_answered = false
@@ -327,6 +330,7 @@ func _rebuild_surgery_segments(it: Dictionary) -> void:
 func _on_tap_segment(panel: PanelContainer, sg: Dictionary, it: Dictionary) -> void:
 	var role: String = str(sg.get("role", "core"))
 	var sid: String = str(sg.get("id", ""))
+	Review.clear(_feedback_lb)
 	if role == "modifier":
 		_slashed_ids[sid] = true
 		SynthAudio.play_slash()
@@ -342,6 +346,7 @@ func _on_tap_segment(panel: PanelContainer, sg: Dictionary, it: Dictionary) -> v
 			_render_surgery_guide()
 	else:
 		SynthAudio.play_wrong()
+		Review.offer(self, _feedback_lb, it.id, sg.text, "保留主干，只切修饰语", it.hint, sg.text)
 		var ox: float = panel.position.x
 		var tw := create_tween()
 		tw.tween_property(panel, "position:x", ox - 16.0, 0.05)
@@ -372,6 +377,7 @@ func _show_core_question(it: Dictionary) -> void:
 		b.pressed.connect(func() -> void:
 			if _answered:
 				return
+			Review.clear(_feedback_lb)
 			var ok: bool = bool(cop.get("correct", false))
 			if ok:
 				_answered = true
@@ -385,6 +391,13 @@ func _show_core_question(it: Dictionary) -> void:
 				SynthAudio.play_wrong()
 				_feedback_panel.add_theme_stylebox_override("panel", ThemeFactory.make_flat_badge(Color("#FCE8E6"), ThemeFactory.VERMILION, 14, 22, 12))
 				_feedback_lb.text = str(cop.get("feedback", "再对照主干看看！"))
+				var sentence := ""
+				for segment in it.segments:
+					sentence += str(segment.text)
+				for option in opts:
+					if option.correct:
+						Review.offer(self, _feedback_lb, it.id, cop.text, option.text, _feedback_lb.text, sentence)
+						break
 				SaveManager.record_answer(str(it.get("id", "surg")), str(it.get("ruleTag", "syntax")), str(it.get("level", "N3")), str(it.get("title", "")), false)
 		)
 		_op_box.add_child(b)
@@ -392,7 +405,9 @@ func _show_core_question(it: Dictionary) -> void:
 
 func _render_grammar(it: Dictionary) -> void:
 	_prog_lb.text = "第 %d / %d 题 · [%s]" % [_q_idx + 1, _items.size(), str(it.get("level", "N5"))]
-	_title_lb.text = "语域：%s · 接续装配" % str(it.get("register", "neutral")).to_upper()
+	var reg_raw: String = str(it.get("register", "neutral")).to_lower()
+	var reg_zh: String = str({"neutral": "通用", "casual": "口语", "written": "书面", "formal": "正式"}.get(reg_raw, reg_raw))
+	_title_lb.text = "语域：%s · 接续装配" % reg_zh
 	var pat: String = str(it.get("pattern", ""))
 	var core_tok: String = pat.replace("～", "").replace("~", "").strip_edges()
 	var ex_jp: String = str(it.get("example_jp", ""))
@@ -411,7 +426,7 @@ func _render_grammar(it: Dictionary) -> void:
 
 	var conn_badge := PanelContainer.new()
 	conn_badge.add_theme_stylebox_override("panel", ThemeFactory.make_flat_badge(Color("#E3F4E7"), ThemeFactory.MATCHA, 12, 18, 12))
-	conn_badge.add_child(ThemeFactory.make_label("接续提示：%s" % str(it.get("connection", "")), 26, ThemeFactory.INK, true, HORIZONTAL_ALIGNMENT_CENTER))
+	conn_badge.add_child(ThemeFactory.make_label("请结合句意与接续规则选择正确语法", 24, ThemeFactory.INK, true, HORIZONTAL_ALIGNMENT_CENTER))
 	_stage_box.add_child(conn_badge)
 
 	_feedback_lb.text = "点击下方最符合语境与接续规则的语法砖块装入空槽！"
@@ -433,6 +448,7 @@ func _render_grammar(it: Dictionary) -> void:
 		b.pressed.connect(func() -> void:
 			if _answered:
 				return
+			Review.clear(_feedback_lb)
 			var ok: bool = (cc == pat)
 			if ok:
 				_answered = true
@@ -447,6 +463,7 @@ func _render_grammar(it: Dictionary) -> void:
 				SynthAudio.play_wrong()
 				_feedback_panel.add_theme_stylebox_override("panel", ThemeFactory.make_flat_badge(Color("#FCE8E6"), ThemeFactory.VERMILION, 14, 22, 12))
 				_feedback_lb.text = "弹回！接续或语义不符。本题需要接续「%s」表达「%s」。" % [str(it.get("connection", "")), str(it.get("meaning", ""))]
+				Review.offer(self, _feedback_lb, it.id, cc, pat, _feedback_lb.text, ex_jp)
 				SaveManager.record_answer(str(it.get("id", "g")), "grammar_" + str(it.get("level", "N5")), str(it.get("level", "N5")), pat, false)
 		)
 		_op_box.add_child(b)

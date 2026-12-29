@@ -157,6 +157,7 @@ var run_seed: int = 0
 var tower_id: String = "tower_n5"
 var is_revenge_rematch: bool = false
 var run_mode: String = "normal" # normal | endless | daily | unit | promotion | skip
+var dawn_hits := 0
 var active_unit_id: String = ""
 var active_unit_tier: String = ""
 var active_unit_grammar_ids: Array[String] = []
@@ -164,6 +165,10 @@ var active_unit_drill_ids: Array[String] = []
 var exam_target_tier: String = ""
 var last_unit_clear_result: Dictionary = {}
 var last_exam_result: Dictionary = {}
+var nemesis_cleared_ids: Array[String] = []
+var nemesis_failed_ids: Array[String] = []
+var nemesis_boss_used_fallback: bool = false
+var last_nemesis_result: Dictionary = {}
 var _used_grammar_ids: Array[String] = []
 var selected_class_id: String = "flash"
 var class_crit_bonus: float = 0.0
@@ -265,6 +270,7 @@ func get_current_tower() -> Dictionary:
 
 
 func start_new_run(tid: String, custom_pool: Array = [], seed_val: int = -1, mode: String = "normal", daily_date: String = "") -> void:
+	dawn_hits = 0
 	DataManager.load_all()
 	VoicePlayer.stop()
 	tower_id = tid
@@ -330,13 +336,17 @@ func start_new_run(tid: String, custom_pool: Array = [], seed_val: int = -1, mod
 	_used_cloze_ids.clear()
 	_used_chunk_ids.clear()
 	_used_grammar_ids.clear()
-	if not (mode in ["unit", "promotion", "skip"]):
+	if not (mode in ["unit", "promotion", "skip", "nemesis_boss"]):
 		active_unit_id = ""
 		active_unit_tier = ""
 		active_unit_grammar_ids.clear()
 		exam_target_tier = ""
 	last_unit_clear_result.clear()
 	last_exam_result.clear()
+	nemesis_cleared_ids.clear()
+	nemesis_failed_ids.clear()
+	nemesis_boss_used_fallback = false
+	last_nemesis_result.clear()
 
 	for s_bid in cdef.get("start_blessings", []):
 		apply_blessing(str(s_bid))
@@ -435,6 +445,8 @@ func get_active_run_label() -> String:
 	if run_mode == "skip" and exam_target_tier != "":
 		var tl2: String = "假名" if exam_target_tier == "kana" else exam_target_tier.to_upper()
 		return "%s 跳级考核" % tl2
+	if run_mode == "nemesis_boss":
+		return "宿敌清算"
 	if run_mode == "endless":
 		return "无尽深渊"
 	if run_mode == "daily":
@@ -465,6 +477,8 @@ func start_unit_run(unit_id: String, seed_val: int = -1) -> void:
 
 	var unit_pool: Array[Dictionary] = _build_unit_spiral_pool(u, seed_val)
 	start_new_run(mapped_tower, unit_pool, seed_val, "unit")
+	if SaveManager.consume_dawn(unit_id):
+		dawn_hits = 3
 	# Keep full custom spiral pool size (12 words) and exact grammar injection
 	active_unit_id = unit_id
 	active_unit_tier = tier_id
@@ -718,6 +732,80 @@ func start_skip_exam(target_tier: String, seed_val: int = -1) -> void:
 	active_unit_tier = tid
 	exam_target_tier = tid
 	active_unit_grammar_ids = exam_grammars
+
+
+func start_nemesis_liquidation(seed_val: int = -1) -> Dictionary:
+	DataManager.load_all()
+	var cands: Dictionary = SaveManager.get_nemesis_liquidation_candidates(12, 6)
+	var v_ids: Array = cands.get("vocab_ids", [])
+	var g_ids: Array = cands.get("grammar_ids", [])
+	var custom_pool: Array[Dictionary] = []
+	var seen_ids: Dictionary = {}
+	var nem_set: Dictionary = {}
+	for nid in SaveManager.get_nemesis_history():
+		nem_set[nid] = true
+
+	for raw_vid in v_ids:
+		var vid: String = str(raw_vid)
+		if seen_ids.has(vid):
+			continue
+		var entry: Dictionary = find_entry_by_id(vid)
+		if entry.is_empty():
+			continue
+		var norm: Dictionary = _normalize_pool_entry(entry)
+		norm["is_review"] = true
+		norm["is_nemesis"] = nem_set.has(vid) or SaveManager.get_item_mistake_count(vid) > 0
+		custom_pool.append(norm)
+		seen_ids[vid] = true
+
+	var grammar_ids: Array[String] = []
+	for raw_gid in g_ids:
+		var gid: String = str(raw_gid)
+		if not DataManager.grammar_by_id.has(gid):
+			continue
+		grammar_ids.append(gid)
+
+	var fallback_used: bool = false
+	if custom_pool.is_empty():
+		fallback_used = grammar_ids.is_empty()
+		var tier_id: String = SaveManager.get_current_tier()
+		var fb_entries: Array[Dictionary] = _collect_kana_entries() if tier_id == "kana" else _collect_vocab_entries(tier_id.to_upper())
+		var fb_rng := RandomNumberGenerator.new()
+		if seed_val >= 0:
+			fb_rng.seed = seed_val + 733
+		else:
+			fb_rng.randomize()
+		for i in range(fb_entries.size() - 1, 0, -1):
+			var j: int = fb_rng.randi_range(0, i)
+			var tmp: Dictionary = fb_entries[i]
+			fb_entries[i] = fb_entries[j]
+			fb_entries[j] = tmp
+		for fe in fb_entries.slice(0, 6):
+			var fid: String = str(fe.get("id", ""))
+			if fid != "" and not seen_ids.has(fid):
+				var fnorm: Dictionary = _normalize_pool_entry(fe)
+				fnorm["is_review"] = true
+				fnorm["is_nemesis"] = false
+				custom_pool.append(fnorm)
+				seen_ids[fid] = true
+
+	active_unit_id = ""
+	active_unit_tier = SaveManager.get_current_tier()
+	exam_target_tier = ""
+	active_unit_grammar_ids = grammar_ids
+	start_new_run("tower_revenge", custom_pool, seed_val, "nemesis_boss")
+	active_unit_grammar_ids = grammar_ids
+	nemesis_boss_used_fallback = fallback_used
+	current_floor = 0
+	current_node_type = "boss"
+	run_pool = custom_pool
+	return {
+		"vocab_count": custom_pool.size(),
+		"grammar_count": grammar_ids.size(),
+		"due_count": int(cands.get("due_count", 0)),
+		"nemesis_count": int(cands.get("nemesis_count", 0)),
+		"fallback_used": fallback_used,
+	}
 
 
 func reset_boss_phase2() -> void:
@@ -1143,13 +1231,14 @@ func find_entry_by_id(item_id: String) -> Dictionary:
 	# Check basic kana
 	if id_s.begins_with("kana-"):
 		var rom: String = id_s.substr(5)
-		for b in DataManager.get_basic_kana():
+		for b in DataManager.get_basic_kana() + DataManager.get_dakuten_kana() + DataManager.get_yoon_kana():
 			if str(b.get("romaji", "")) == rom:
 				return _normalize_pool_entry({
 					"id": id_s,
 					"surface": str(b.get("hira", "")) + " / " + str(b.get("kata", "")),
 					"reading": rom,
-					"meaning": "读音 %s · %s" % [rom, str(b.get("mnemonic", ""))],
+					"meaning": rom,
+					"pos_bucket": "kana",
 					"level": "KANA",
 					"source": "kana",
 					"pitch_label": "五十音",
@@ -2040,6 +2129,10 @@ func compute_attack_damage(is_flash: bool, is_nemesis: bool, q_type: String, ene
 		dmg += wd
 		sakura_triggered = true
 
+	if dawn_hits > 0 and run_mode == "unit":
+		dawn_hits -= 1
+		dmg *= 1.08
+		extra_tags.append("预习破晓 +8%")
 	var final_dmg: int = maxi(10, int(round(dmg)))
 	max_single_hit = maxi(max_single_hit, final_dmg)
 	endless_max_hit = maxi(endless_max_hit, final_dmg)
@@ -2129,6 +2222,9 @@ func record_question_outcome(item_id: String, correct: bool, is_flash: bool, err
 			entry_ref = run_pool[i]
 			break
 
+	if entry_ref.is_empty() and DataManager.grammar_by_id.has(item_id):
+		var grammar := DataManager.get_grammar_by_id(item_id)
+		entry_ref = {"surface": grammar.pattern, "level": grammar.level, "source": "grammar"}
 	var label_txt: String = str(entry_ref.get("surface", item_id))
 	var lv_txt: String = str(entry_ref.get("level", "N5"))
 	var rule_tag: String = "rl_" + str(entry_ref.get("source", "vocab"))
@@ -2180,6 +2276,9 @@ func record_question_outcome(item_id: String, correct: bool, is_flash: bool, err
 				entry_ref["run_mastered"] = true
 			if bool(entry_ref.get("is_nemesis", false)) and int(entry_ref.get("correct_count", 0)) >= 2:
 				entry_ref["is_nemesis"] = false
+		if run_mode == "nemesis_boss" and item_id != "" and not nemesis_failed_ids.has(item_id):
+			if not nemesis_cleared_ids.has(item_id):
+				nemesis_cleared_ids.append(item_id)
 	else:
 		total_wrong += 1
 		flash_streak = 0
@@ -2190,6 +2289,10 @@ func record_question_outcome(item_id: String, correct: bool, is_flash: bool, err
 			entry_ref["wrong_count"] = int(entry_ref.get("wrong_count", 0)) + 1
 			entry_ref["is_nemesis"] = true
 			entry_ref["run_mastered"] = false
+		if run_mode == "nemesis_boss" and item_id != "":
+			nemesis_cleared_ids.erase(item_id)
+			if not nemesis_failed_ids.has(item_id):
+				nemesis_failed_ids.append(item_id)
 		SaveManager.add_nemesis_history(item_id)
 
 		var muramasa_pierce: int = 8 if has_relic("cursed_muramasa") else 0
@@ -2317,7 +2420,7 @@ func generate_question(node_type: String = "normal", floor_idx: int = -1, force_
 		var r: float = _rng.randf()
 		var has_voiced: bool = listening and _has_any_voiced_in_pool()
 		var has_grammar: bool = not active_unit_grammar_ids.is_empty()
-		if has_grammar and (run_mode in ["unit", "promotion", "skip"]) and r < 0.24:
+		if has_grammar and (run_mode in ["unit", "promotion", "skip", "nemesis_boss"]) and r < 0.24:
 			q_type = "grammar_drill"
 		elif phase2_active and phase2_domain_id == "domain_orochi_tide":
 			if has_voiced and r < 0.45: q_type = "audio_blind"
@@ -2489,6 +2592,21 @@ func get_audio_coverage() -> Dictionary:
 	return {"voiced": voiced, "total": total, "ratio": (float(voiced) / float(maxi(1, total)))}
 
 
+static func _format_explain_short(surface: String, reading: String, pitch_label: String, meaning: String) -> String:
+	var s: String = surface.strip_edges()
+	var r: String = reading.strip_edges()
+	var p: String = pitch_label.strip_edges()
+	var m: String = meaning.strip_edges()
+	var head: String = s
+	if r != "" and r != s and r != m:
+		head += "（%s）" % r
+	if p != "" and p != s and p != m:
+		head += " " + p
+	if m != "" and m != s and m != r:
+		return "%s · %s" % [head, m]
+	return head
+
+
 func _build_audio_blind() -> Dictionary:
 	# HARD RULE: ONLY pick entries guaranteed to have an offline MP3 clip in audio_manifest.json!
 	var voiced_pool: Array[Dictionary] = []
@@ -2534,7 +2652,7 @@ func _build_audio_blind() -> Dictionary:
 		"audio_text": str(target.get("reading", target.get("surface", ""))),
 		"reveal_surface": str(target.get("surface", "")),
 		"reveal_reading": str(target.get("reading", "")),
-		"explain_short": "%s [%s] %s · %s" % [str(target["surface"]), str(target["reading"]), str(target.get("pitch_label", "")), correct_zh],
+		"explain_short": _format_explain_short(str(target["surface"]), str(target["reading"]), str(target.get("pitch_label", "")), correct_zh),
 		"item_id": str(target["id"]),
 		"is_nemesis": bool(target.get("is_nemesis", false)),
 		"is_review": bool(target.get("is_review", false)),
@@ -2578,7 +2696,7 @@ func _build_vocab_jp2zh(entry: Dictionary, floor_idx: int, hide_furi: bool) -> D
 		"chunk_answer": [],
 		"audio_key": str(entry["id"]),
 		"audio_text": str(entry.get("reading", entry.get("surface", ""))),
-		"explain_short": "%s [%s] %s · %s" % [str(entry["surface"]), str(entry["reading"]), str(entry.get("pitch_label", "")), correct_zh],
+		"explain_short": _format_explain_short(str(entry["surface"]), str(entry["reading"]), str(entry.get("pitch_label", "")), correct_zh),
 		"item_id": str(entry["id"]),
 		"is_nemesis": bool(entry.get("is_nemesis", false)),
 		"is_review": bool(entry.get("is_review", false)),
@@ -2619,7 +2737,7 @@ func _build_vocab_zh2jp(entry: Dictionary, floor_idx: int) -> Dictionary:
 		"chunk_answer": [],
 		"audio_key": str(entry["id"]),
 		"audio_text": str(entry.get("reading", entry.get("surface", ""))),
-		"explain_short": "%s [%s] %s · %s" % [str(entry["surface"]), str(entry["reading"]), str(entry.get("pitch_label", "")), str(entry["meaning"])],
+		"explain_short": _format_explain_short(str(entry["surface"]), str(entry["reading"]), str(entry.get("pitch_label", "")), str(entry["meaning"])),
 		"item_id": str(entry["id"]),
 		"is_nemesis": bool(entry.get("is_nemesis", false)),
 		"is_review": bool(entry.get("is_review", false)),
@@ -2710,8 +2828,11 @@ func _build_context_cloze(entry: Dictionary, _floor_idx: int) -> Dictionary:
 				"chunks": [],
 				"chunk_answer": [],
 				"explain_short": "%s · %s" % [pat, str(gd.get("meaning", ""))],
-				"item_id": str(entry["id"]),
-				"is_nemesis": bool(entry.get("is_nemesis", false)),
+				"connection_hint": str(gd.get("connection", "")),
+				"audio_key": str(gd["id"]),
+				"audio_text": str(gd.get("example_jp", "")),
+				"item_id": str(gd["id"]),
+				"is_nemesis": SaveManager.get_nemesis_history().has(str(gd.id)),
 				"base_time": get_answer_time_limit("context_cloze"),
 			}
 
@@ -3382,6 +3503,8 @@ func finish_run(cleared: bool) -> Dictionary:
 	var progress_ratio: float = 1.0 if cleared else float(reached) / float(TOTAL_FLOORS)
 	if run_mode == "endless":
 		progress_ratio = float(reached) / 6.0
+	if run_mode == "nemesis_boss":
+		progress_ratio = 0.72 if cleared else 0.30
 	var raw_sh: float = float(base_sh) * progress_ratio + float(total_flashes) * 2.5 + float(kills) * 3.0 + (35.0 if cleared else 0.0)
 	var shard_mult: float = float(hs.get("shard_mult", 1.0)) * (1.0 if run_mode == "daily" else SaveManager.get_pace_reward_mult())
 	var daily_first_clear: bool = false
@@ -3409,12 +3532,16 @@ func finish_run(cleared: bool) -> Dictionary:
 
 	var nem_ids: Array[String] = []
 	for ne in get_nemesis_entries():
-		nem_ids.append(str(ne["id"]))
+		var nid_str: String = str(ne["id"])
+		if run_mode == "nemesis_boss" and cleared and nemesis_cleared_ids.has(nid_str):
+			continue
+		nem_ids.append(nid_str)
 
 	var acc: float = float(total_correct) / float(maxi(1, total_answered))
 	var hide_furi_clear: bool = cleared and (SaveManager.get_furi_mode() == "never" or has_relic("cursed_blindfold"))
 	last_unit_clear_result.clear()
 	last_exam_result.clear()
+	last_nemesis_result.clear()
 	if run_mode == "unit" and active_unit_id != "" and cleared:
 		last_unit_clear_result = SaveManager.record_unit_clear(active_unit_id, acc, hide_furi_clear)
 	elif run_mode == "promotion" and exam_target_tier != "":
@@ -3427,8 +3554,59 @@ func finish_run(cleared: bool) -> Dictionary:
 		if passed_skip:
 			SaveManager.grant_skip_unlock(exam_target_tier)
 		last_exam_result = {"type": "skip", "tier": exam_target_tier, "passed": passed_skip, "acc": acc}
+	elif run_mode == "nemesis_boss":
+		var purged_cnt: int = 0
+		var bonus_coins: int = 0
+		var reward_status: String = "defeated"
+		var granted_relic: Dictionary = {}
+		if cleared:
+			if not nemesis_boss_used_fallback:
+				purged_cnt = SaveManager.clear_nemesis_items(nemesis_cleared_ids)
+			if nemesis_boss_used_fallback:
+				final_sh = 0
+				final_xp = 0
+				last_earned_shards = 0
+				last_earned_xp = 0
+				last_dropped_relic.clear()
+				reward_status = "practice_fallback"
+			elif purged_cnt <= 0:
+				final_sh = 0
+				final_xp = 0
+				last_earned_shards = 0
+				last_earned_xp = 0
+				last_dropped_relic.clear()
+				reward_status = "no_nemesis_purged"
+			elif SaveManager.consume_nemesis_reward_claim():
+				bonus_coins = mini(120, 30 + purged_cnt * 6)
+				SaveManager.data["coins"] = SaveManager.get_coins() + bonus_coins
+				granted_relic = grant_elite_or_boss_relic()
+				reward_status = "claimed"
+			else:
+				final_sh = 0
+				final_xp = 0
+				last_earned_shards = 0
+				last_earned_xp = 0
+				last_dropped_relic.clear()
+				reward_status = "daily_capped"
+		else:
+			final_sh = 0
+			final_xp = 0
+			last_earned_shards = 0
+			last_earned_xp = 0
+			last_dropped_relic.clear()
+		last_nemesis_result = {
+			"cleared": cleared,
+			"purged_count": purged_cnt,
+			"answered_cleared": nemesis_cleared_ids.size() if cleared else 0,
+			"failed_count": nemesis_failed_ids.size(),
+			"coins": bonus_coins,
+			"relic": granted_relic.duplicate(true) if cleared else {},
+			"fallback_used": nemesis_boss_used_fallback,
+			"reward_status": reward_status,
+		}
 
-	SaveManager.record_run_result("tower_endless" if run_mode == "endless" else ("tower_daily" if run_mode == "daily" else tower_id), reached, cleared, final_sh, final_xp, total_flashes, max_combo, nem_ids)
+	var save_tower_id: String = "tower_endless" if run_mode == "endless" else ("tower_daily" if run_mode == "daily" else ("tower_nemesis_boss" if run_mode == "nemesis_boss" else tower_id))
+	SaveManager.record_run_result(save_tower_id, reached, cleared, final_sh, final_xp, total_flashes, max_combo, nem_ids)
 	return {
 		"cleared": cleared,
 		"reached_floor": reached,
@@ -3442,6 +3620,7 @@ func finish_run(cleared: bool) -> Dictionary:
 		"daily_first_clear": daily_first_clear,
 		"unit_result": last_unit_clear_result,
 		"exam_result": last_exam_result,
+		"nemesis_result": last_nemesis_result,
 	}
 
 

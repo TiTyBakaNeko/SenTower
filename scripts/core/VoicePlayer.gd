@@ -352,15 +352,21 @@ func get_stream_cache_size() -> int:
 	return _stream_cache.size()
 
 
-func play_jp(audio_key_or_text: String, fallback_text: String = "", force: bool = false) -> bool:
+func has_japanese_tts() -> bool:
+	if _jp_tts_voice_id == "" and DisplayServer.get_name() != "headless":
+		_detect_jp_tts_voice()
+	return _jp_tts_voice_id != ""
+
+
+func play_jp(audio_key_or_text: String, fallback_text: String = "", force: bool = false, use_system_voice: bool = false) -> bool:
 	load_manifest()
 	_last_key = audio_key_or_text
 	_last_fallback = fallback_text if fallback_text != "" else audio_key_or_text
 	if not force and not is_voice_enabled():
 		return false
 
-	var res_path: String = str(manifest.get(audio_key_or_text, ""))
-	if res_path == "" and fallback_text != "":
+	var res_path: String = "" if use_system_voice else str(manifest.get(audio_key_or_text, ""))
+	if not use_system_voice and res_path == "" and fallback_text != "":
 		res_path = str(manifest.get(fallback_text, ""))
 	if res_path != "" and not played_keys.has(audio_key_or_text):
 		played_keys.append(audio_key_or_text)
@@ -387,7 +393,7 @@ func play_jp(audio_key_or_text: String, fallback_text: String = "", force: bool 
 			return true
 
 	var speak_txt: String = fallback_text if fallback_text != "" else audio_key_or_text
-	if _jp_tts_voice_id != "" and speak_txt != "" and DisplayServer.has_feature(DisplayServer.FEATURE_TEXT_TO_SPEECH):
+	if has_japanese_tts() and speak_txt != "" and DisplayServer.has_feature(DisplayServer.FEATURE_TEXT_TO_SPEECH):
 		_tts_utterance_seq += 1
 		var uid: int = _tts_utterance_seq
 		_tts_active_utterance_id = uid

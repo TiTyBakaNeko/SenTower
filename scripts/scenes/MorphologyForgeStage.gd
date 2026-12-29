@@ -24,6 +24,7 @@ var _slot_stem_btn: PanelContainer = null
 var _slot_stem_lb: Label = null
 var _slot_end_btn: PanelContainer = null
 var _slot_end_lb: Label = null
+const Review = preload("res://scripts/ui/MistakeCard.gd")
 var _feedback_panel: PanelContainer = null
 var _feedback_lb: Label = null
 var _op_box: VBoxContainer = null
@@ -200,6 +201,7 @@ func _build_puzzles() -> void:
 
 
 func _render_puzzle() -> void:
+	Review.clear(_feedback_lb)
 	_step = 1
 	_selected_stem = ""
 	_selected_end = ""
@@ -239,6 +241,7 @@ func _rebuild_op_buttons(pz: Dictionary) -> void:
 		for opt in opts:
 			var b := Button.new()
 			b.text = str(opt["text"])
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			b.custom_minimum_size = Vector2(0, 124)
 			ThemeFactory.style_button(b, "secondary", 44, true)
 			var captured: Dictionary = opt
@@ -252,6 +255,7 @@ func _rebuild_op_buttons(pz: Dictionary) -> void:
 		for opt in opts:
 			var b := Button.new()
 			b.text = str(opt["text"])
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			b.custom_minimum_size = Vector2(0, 124)
 			ThemeFactory.style_button(b, "secondary", 44, false)
 			var captured: Dictionary = opt
@@ -293,6 +297,7 @@ func _bounce_wrong(btn: Button) -> void:
 
 func _on_pick_stem(btn: Button, opt: Dictionary, pz: Dictionary) -> void:
 	if bool(opt.get("correct", false)):
+		Review.clear(_feedback_lb)
 		_stem_ok = true
 		_selected_stem = str(opt["text"])
 		_slot_stem_lb.text = "① 词干 / 音便干\n[  %s  ]" % _selected_stem
@@ -310,12 +315,14 @@ func _on_pick_stem(btn: Button, opt: Dictionary, pz: Dictionary) -> void:
 		_heat_bar.value = maxf(15.0, _heat_bar.value - 18.0)
 		_feedback_panel.add_theme_stylebox_override("panel", ThemeFactory.make_flat_badge(Color("#FCE8E6"), ThemeFactory.VERMILION, 16, 24, 14))
 		_feedback_lb.text = "弹回！%s" % str(opt.get("reason", "词干音便不对哦！"))
+		Review.offer(self, _feedback_lb, pz.lexeme.id, opt.text, pz.target.stem + "  →  " + pz.target.surface, _feedback_lb.text, pz.target.reading)
 		_bounce_wrong(btn)
 
 
 func _on_pick_ending(btn: Button, opt: Dictionary, pz: Dictionary) -> void:
 	var lex: Dictionary = pz["lexeme"]
 	if bool(opt.get("correct", false)):
+		Review.clear(_feedback_lb)
 		_end_ok = true
 		_selected_end = str(opt["text"])
 		_combo += 1
@@ -338,6 +345,7 @@ func _on_pick_ending(btn: Button, opt: Dictionary, pz: Dictionary) -> void:
 		_feedback_panel.add_theme_stylebox_override("panel", ThemeFactory.make_flat_badge(Color("#FCE8E6"), ThemeFactory.VERMILION, 16, 24, 14))
 		_feedback_lb.text = "弹回！%s" % str(opt.get("reason", "词尾配合有误！"))
 		SaveManager.record_answer(str(lex.get("id", "vb")), str(lex.get("group", "godan")) + "_" + str(pz["form"]), str(_stage.get("level", "N5")), "%s → %s" % [str(lex.get("surface", "")), str(pz["target"]["surface"])], false)
+		Review.offer(self, _feedback_lb, pz.lexeme.id, opt.text, pz.target.ending + "  →  " + pz.target.surface, _feedback_lb.text, pz.target.reading)
 		_bounce_wrong(btn)
 
 

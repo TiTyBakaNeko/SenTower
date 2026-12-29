@@ -5,6 +5,7 @@ extends Control
 
 const TIER_ORDER: Array[String] = ["kana", "n5", "n4", "n3", "n2", "n1"]
 const UnitPreviewModalScript = preload("res://scripts/ui/UnitPreviewModal.gd")
+const FlashcardModalScript = preload("res://scripts/ui/FlashcardModal.gd")
 
 var _anim_t: float = 0.0
 var _top_bar_refs: Dictionary = {}
@@ -21,6 +22,15 @@ var _drawer_root: Control = null
 var _drawer_tier: String = "n5"
 var _drawer_chapter_idx: int = 0
 var _skip_modal_root: Control = null
+var _review_due_badge_panel: PanelContainer = null
+var _review_due_badge_lb: Label = null
+var _review_streak_lb: Label = null
+var _goal_new_lb: Label = null
+var _goal_new_bar: ProgressBar = null
+var _goal_rev_lb: Label = null
+var _goal_rev_bar: ProgressBar = null
+var _flashcard_btn: Button = null
+var _nemesis_btn: Button = null
 
 
 func _ready() -> void:
@@ -36,6 +46,7 @@ func _ready() -> void:
 	_build_background()
 	_build_hero_stage()
 	_top_bar_refs = MobileShell.build_top_hero_bar(self, true, true)
+	_build_review_card()
 	_build_lesson_card()
 	MobileShell.build_bottom_nav(self, "campaign")
 
@@ -53,11 +64,12 @@ func _ready() -> void:
 
 	ThemeFactory.make_paper_grain_overlay(self, 0.025)
 	_refresh_hero_showcase()
+	_refresh_review_card()
 	_refresh_lesson_card()
 
 
 func _process(delta: float) -> void:
-	var covered: bool = (_drawer_root != null and _drawer_root.visible) or (_skip_modal_root != null and _skip_modal_root.visible) or (get_node_or_null("_UnitPreviewModal") != null)
+	var covered: bool = (_drawer_root != null and _drawer_root.visible) or (_skip_modal_root != null and _skip_modal_root.visible) or (get_node_or_null("_UnitPreviewModal") != null) or (get_node_or_null("_FlashcardModal") != null) or (get_node_or_null("_DailyGoalsModal") != null)
 	if _sakura_particles != null:
 		var want_emit: bool = not covered
 		if _sakura_particles.emitting != want_emit:
@@ -134,6 +146,170 @@ func _build_hero_stage() -> void:
 func _refresh_hero_showcase() -> void:
 	if _hero_view != null:
 		ThemeFactory.set_sprite_view_tex(_hero_view, ThemeFactory.load_art(ThemeFactory.get_hero_sprite_path()))
+
+
+func _build_review_card() -> void:
+	var top_safe: float = float(MobileShell.get_safe_insets()["top"])
+	var card := ThemeFactory.make_paper_card(24, 20, 26, Color(1.0, 0.996, 0.988, 0.94), ThemeFactory.CARD_BORDER, 14)
+	card.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	card.offset_left = 54
+	card.offset_right = -54
+	card.offset_top = 158 + top_safe
+	card.offset_bottom = 398 + top_safe
+	add_child(card)
+
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 14)
+	card.add_child(v)
+
+	# Row 1: Title + due badge + streak + goals button
+	var r1 := HBoxContainer.new()
+	r1.add_theme_constant_override("separation", 10)
+	v.add_child(r1)
+
+	r1.add_child(ThemeFactory.make_label("今日待复习", 26, ThemeFactory.INK_PRIMARY, true))
+
+	_review_due_badge_panel = PanelContainer.new()
+	_review_due_badge_panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_review_due_badge_panel.add_theme_stylebox_override("panel", ThemeFactory.make_flat_badge(ThemeFactory.SAGE_SOFT, Color.TRANSPARENT, 999, 14, 5, 0))
+	_review_due_badge_lb = ThemeFactory.make_label("已清零", 18, ThemeFactory.SAGE, true, HORIZONTAL_ALIGNMENT_CENTER)
+	_review_due_badge_panel.add_child(_review_due_badge_lb)
+	r1.add_child(_review_due_badge_panel)
+
+	var sp := Control.new()
+	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	r1.add_child(sp)
+
+	var streak_p := PanelContainer.new()
+	streak_p.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	streak_p.add_theme_stylebox_override("panel", ThemeFactory.make_flat_badge(ThemeFactory.AMBER_SOFT, Color.TRANSPARENT, 999, 14, 5, 0))
+	var sth := HBoxContainer.new()
+	sth.add_theme_constant_override("separation", 5)
+	sth.add_child(LineIcon.create("star", Vector2(18, 18), ThemeFactory.AMBER, 2.4, true))
+	_review_streak_lb = ThemeFactory.make_label("连续 0 天", 18, ThemeFactory.INK_PRIMARY, true)
+	sth.add_child(_review_streak_lb)
+	streak_p.add_child(sth)
+	r1.add_child(streak_p)
+
+	var goal_b := Button.new()
+	goal_b.text = "目标"
+	goal_b.custom_minimum_size = Vector2(78, 44)
+	goal_b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	ThemeFactory.style_tactical_btn(goal_b, "secondary", 18, 999.0, 0.0, 10, 4)
+	goal_b.pressed.connect(func() -> void:
+		SynthAudio.play_tap()
+		open_goals_modal()
+	)
+	r1.add_child(goal_b)
+
+	# Row 2: Dual daily goal bars (new + review)
+	var r2 := HBoxContainer.new()
+	r2.add_theme_constant_override("separation", 18)
+	v.add_child(r2)
+
+	var new_v := VBoxContainer.new()
+	new_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	new_v.add_theme_constant_override("separation", 5)
+	_goal_new_lb = ThemeFactory.make_label("新学 0 / 15", 18, ThemeFactory.INK_SECONDARY, true)
+	new_v.add_child(_goal_new_lb)
+	_goal_new_bar = ProgressBar.new()
+	_goal_new_bar.custom_minimum_size = Vector2(0, 10)
+	_goal_new_bar.show_percentage = false
+	_goal_new_bar.add_theme_stylebox_override("background", ThemeFactory.make_flat_badge(Color("#ECE6DA"), Color.TRANSPARENT, 5, 0, 0, 0))
+	_goal_new_bar.add_theme_stylebox_override("fill", ThemeFactory.make_flat_badge(ThemeFactory.SAGE, Color.TRANSPARENT, 5, 0, 0, 0))
+	new_v.add_child(_goal_new_bar)
+	r2.add_child(new_v)
+
+	var rev_v := VBoxContainer.new()
+	rev_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rev_v.add_theme_constant_override("separation", 5)
+	_goal_rev_lb = ThemeFactory.make_label("复习 0 / 30", 18, ThemeFactory.INK_SECONDARY, true)
+	rev_v.add_child(_goal_rev_lb)
+	_goal_rev_bar = ProgressBar.new()
+	_goal_rev_bar.custom_minimum_size = Vector2(0, 10)
+	_goal_rev_bar.show_percentage = false
+	_goal_rev_bar.add_theme_stylebox_override("background", ThemeFactory.make_flat_badge(Color("#ECE6DA"), Color.TRANSPARENT, 5, 0, 0, 0))
+	_goal_rev_bar.add_theme_stylebox_override("fill", ThemeFactory.make_flat_badge(ThemeFactory.DUSK_BLUE, Color.TRANSPARENT, 5, 0, 0, 0))
+	rev_v.add_child(_goal_rev_bar)
+	r2.add_child(rev_v)
+
+	# Row 3: Dual active review buttons
+	var r3 := HBoxContainer.new()
+	r3.add_theme_constant_override("separation", 14)
+	v.add_child(r3)
+
+	_flashcard_btn = Button.new()
+	_flashcard_btn.text = "极速闪卡"
+	_flashcard_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_flashcard_btn.custom_minimum_size = Vector2(0, 68)
+	ThemeFactory.style_tactical_btn(_flashcard_btn, "sage", 22, 20.0, 0.0, 12, 8)
+	_flashcard_btn.pressed.connect(func() -> void:
+		SynthAudio.play_tap()
+		open_flashcard_modal()
+	)
+	r3.add_child(_flashcard_btn)
+
+	_nemesis_btn = Button.new()
+	_nemesis_btn.text = "宿敌清算"
+	_nemesis_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_nemesis_btn.custom_minimum_size = Vector2(0, 68)
+	ThemeFactory.style_tactical_btn(_nemesis_btn, "dusk", 22, 20.0, 0.0, 12, 8)
+	_nemesis_btn.pressed.connect(func() -> void:
+		SynthAudio.play_ok()
+		start_nemesis_liquidation()
+	)
+	r3.add_child(_nemesis_btn)
+
+
+func _refresh_review_card() -> void:
+	if _review_due_badge_lb == null:
+		return
+	var due_sum: Dictionary = SaveManager.get_due_review_summary()
+	var due_total: int = int(due_sum["total"])
+	var nem_total: int = int(due_sum["nemesis_count"])
+	var prog: Dictionary = SaveManager.get_today_learning_progress()
+
+	if due_total > 0:
+		_review_due_badge_lb.text = "%d 项到期" % due_total
+		_review_due_badge_lb.add_theme_color_override("font_color", ThemeFactory.CORAL)
+		_review_due_badge_panel.add_theme_stylebox_override("panel", ThemeFactory.make_flat_badge(ThemeFactory.CORAL_SOFT, Color.TRANSPARENT, 999, 14, 5, 0))
+	else:
+		_review_due_badge_lb.text = "今日已清零"
+		_review_due_badge_lb.add_theme_color_override("font_color", ThemeFactory.SAGE)
+		_review_due_badge_panel.add_theme_stylebox_override("panel", ThemeFactory.make_flat_badge(ThemeFactory.SAGE_SOFT, Color.TRANSPARENT, 999, 14, 5, 0))
+
+	_review_streak_lb.text = "连续 %d 天" % int(prog["streak"])
+	_goal_new_lb.text = "新学 %d / %d" % [int(prog["new"]), int(prog["new_goal"])]
+	_goal_new_bar.max_value = float(maxi(1, int(prog["new_goal"])))
+	_goal_new_bar.value = float(mini(int(prog["new"]), int(prog["new_goal"])))
+	_goal_rev_lb.text = "复习 %d / %d" % [int(prog["review"]), int(prog["review_goal"])]
+	_goal_rev_bar.max_value = float(maxi(1, int(prog["review_goal"])))
+	_goal_rev_bar.value = float(mini(int(prog["review"]), int(prog["review_goal"])))
+
+	_flashcard_btn.text = ("极速闪卡（%d）" % due_total) if due_total > 0 else "极速闪卡 · 已清零"
+	ThemeFactory.style_tactical_btn(_flashcard_btn, "sage" if due_total > 0 else "secondary", 21, 20.0, 0.0, 12, 8)
+	_nemesis_btn.text = ("宿敌清算（%d）" % nem_total) if nem_total > 0 else "宿敌清算"
+	ThemeFactory.style_tactical_btn(_nemesis_btn, "dusk", 21, 20.0, 0.0, 12, 8)
+
+
+func open_flashcard_modal(include_nemesis_if_empty: bool = false) -> Control:
+	return FlashcardModalScript.show_modal(self, func() -> void:
+		_refresh_review_card()
+		_refresh_lesson_card()
+	, func() -> void:
+		start_nemesis_liquidation()
+	, FlashcardModalScript.DEFAULT_SESSION_LIMIT, include_nemesis_if_empty)
+
+
+func open_goals_modal() -> Control:
+	return FlashcardModalScript.open_goals_modal(self, func() -> void:
+		_refresh_review_card()
+	)
+
+
+func start_nemesis_liquidation() -> void:
+	RoguelikeRun.start_nemesis_liquidation()
+	SceneTransition.go_to("res://scenes/DungeonBattleScene.tscn")
 
 
 func _build_lesson_card() -> void:
@@ -220,7 +396,7 @@ func _build_lesson_card() -> void:
 	v.add_child(act_row)
 
 	var preview_b := Button.new()
-	preview_b.text = "课前速览"
+	preview_b.text = "快速一览"
 	preview_b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	preview_b.size_flags_stretch_ratio = 1.0
 	preview_b.custom_minimum_size = Vector2(0, 88)
@@ -230,6 +406,16 @@ func _build_lesson_card() -> void:
 		open_unit_preview(SaveManager.get_current_unit_id())
 	)
 	act_row.add_child(preview_b)
+
+	var lesson := Button.new()
+	lesson.text = "先学再战"
+	lesson.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ThemeFactory.style_tactical_btn(lesson, "primary", 26, 24.0, 0.0, 10, 10)
+	lesson.pressed.connect(func() -> void:
+		open_unit_preview(SaveManager.get_current_unit_id()).call("study")
+	)
+	act_row.add_child(lesson)
+	act_row.move_child(lesson, 0)
 
 	var switch_b := Button.new()
 	switch_b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -260,11 +446,11 @@ func _build_lesson_card() -> void:
 	act_row.add_child(switch_b)
 
 	var go_b := Button.new()
-	go_b.text = "开始本课"
+	go_b.text = "直接战斗"
 	go_b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	go_b.size_flags_stretch_ratio = 1.28
 	go_b.custom_minimum_size = Vector2(0, 88)
-	ThemeFactory.style_tactical_btn(go_b, "primary", 28, 24.0, 0.0, 16, 10)
+	ThemeFactory.style_tactical_btn(go_b, "secondary", 25, 24.0, 0.0, 16, 10)
 	go_b.pressed.connect(func() -> void:
 		SynthAudio.play_ok()
 		RoguelikeRun.start_unit_run(SaveManager.get_current_unit_id())
@@ -659,7 +845,7 @@ func open_curriculum_drawer(tier_id: String, chapter_idx: int = 0) -> void:
 				var on := si < u_stars
 				star_h.add_child(LineIcon.create("star", Vector2(26, 26), ThemeFactory.AMBER if on else Color("#CBD5E1"), 2.4, on))
 			right_v.add_child(star_h)
-			right_v.add_child(ThemeFactory.make_label("当前课节" if is_cur else "点击速览", 18, ThemeFactory.CORAL if is_cur else ThemeFactory.INK_SECONDARY, is_cur, HORIZONTAL_ALIGNMENT_RIGHT))
+			right_v.add_child(ThemeFactory.make_label("当前课节" if is_cur else "快速一览", 18, ThemeFactory.CORAL if is_cur else ThemeFactory.INK_SECONDARY, is_cur, HORIZONTAL_ALIGNMENT_RIGHT))
 		row.add_child(right_v)
 
 		if u_unlocked:

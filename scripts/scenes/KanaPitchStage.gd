@@ -23,6 +23,7 @@ var _reveal_box: VBoxContainer = null
 var _reveal_word: Label = null
 var _reveal_meta: Label = null
 var _reveal_ex: Label = null
+const Review = preload("res://scripts/ui/MistakeCard.gd")
 var _feedback_panel: PanelContainer = null
 var _feedback_lb: Label = null
 var _op_area: VBoxContainer = null
@@ -126,7 +127,7 @@ func _ready() -> void:
 
 	# Play audio button
 	var listen_btn := Button.new()
-	listen_btn.text = "🔊 播放音调提示（再听一遍）"
+	listen_btn.text = "播放音调提示（再听一遍）"
 	listen_btn.custom_minimum_size = Vector2(460, 82)
 	listen_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	ThemeFactory.style_button(listen_btn, "secondary", 28, false)
@@ -201,6 +202,7 @@ func _build_questions() -> void:
 
 
 func _render_question() -> void:
+	Review.clear(_feedback_lb)
 	_answered = false
 	_pulse_t = 0.0
 	_reveal_box.visible = false
@@ -356,7 +358,7 @@ func _render_question() -> void:
 				if _answered:
 					return
 				var hit: bool = (_selected_base == base_target and _selected_mod == mod_target)
-				_finish_kana_answer(hit, q)
+				_finish_kana_answer(hit, q, _selected_base + " + " + _selected_mod)
 			)
 			_op_area.add_child(ok_b)
 		else:
@@ -386,7 +388,7 @@ func _render_question() -> void:
 				ob.pressed.connect(func() -> void:
 					if _answered:
 						return
-					_finish_kana_answer(co == target_h, q)
+					_finish_kana_answer(co == target_h, q, co)
 				)
 				gh.add_child(ob)
 
@@ -442,13 +444,15 @@ func _submit_pitch() -> void:
 	_reveal_ex.text = "例句：%s" % str(q.get("example", ""))
 	_reveal_box.visible = true
 
+	if not ok:
+		Review.offer(self, _feedback_lb, q.id, " → ".join(_user_pattern), " → ".join(expected), _reveal_word.text + " · " + _reveal_meta.text, q.reading)
 	SaveManager.record_answer(str(q.get("id", "pitch")), "pitch_minimal", str(_stage.get("level", "PRE")), str(q.get("word", "")), ok)
 	if _next_btn != null:
 		_next_btn.visible = true
 	_wave_bars.queue_redraw()
 
 
-func _finish_kana_answer(ok: bool, q: Dictionary) -> void:
+func _finish_kana_answer(ok: bool, q: Dictionary, chosen: String) -> void:
 	_answered = true
 	_combo = (_combo + 1) if ok else 0
 	if ok:
@@ -464,6 +468,8 @@ func _finish_kana_answer(ok: bool, q: Dictionary) -> void:
 	_reveal_meta.text = "罗马音：%s" % str(q.get("romaji", ""))
 	_reveal_ex.text = str(q.get("mnemonic", ""))
 	_reveal_box.visible = true
+	if not ok:
+		Review.offer(self, _feedback_lb, "kana-" + q.romaji, chosen, _reveal_word.text, _reveal_meta.text + "  " + _reveal_ex.text, q.hira)
 	SaveManager.record_answer("kana-" + str(q.get("romaji", "")), "kana_" + _mode, "PRE", str(q.get("hira", "")), ok)
 	if _next_btn != null:
 		_next_btn.visible = true

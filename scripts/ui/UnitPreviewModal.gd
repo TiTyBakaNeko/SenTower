@@ -39,6 +39,17 @@ static func show_modal(host: Control, unit_id: String, on_close: Callable = Call
 	return m
 
 
+func study() -> void:
+	if not has_node("Lesson"):
+		var page = preload("res://scripts/ui/Lesson.gd").new()
+		page.name = "Lesson"
+		var frame := get_node("Preview") as Control
+		frame.hide()
+		page.tree_exited.connect(frame.show)
+		add_child(page)
+		page.open(_unit)
+
+
 func switch_tab(idx: int) -> void:
 	_tab_idx = clampi(idx, 0, 1)
 	_refresh_tab_styles()
@@ -46,7 +57,7 @@ func switch_tab(idx: int) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not visible:
+	if not visible or has_node("Lesson"):
 		return
 	if event is InputEventKey:
 		var ke := event as InputEventKey
@@ -77,6 +88,7 @@ func _build_ui() -> void:
 	frame.offset_right = -36
 	frame.offset_top = 72 + top_safe
 	frame.offset_bottom = -64 - bot_safe
+	frame.name = "Preview"
 	add_child(frame)
 
 	var root_v := VBoxContainer.new()
@@ -99,7 +111,7 @@ func _build_ui() -> void:
 	title_v.add_theme_constant_override("separation", 6)
 	var meta_row := HBoxContainer.new()
 	meta_row.add_theme_constant_override("separation", 18)
-	meta_row.add_child(ThemeFactory.make_label("%s · 课前速览" % tier_label, 19, ThemeFactory.DUSK_BLUE, true))
+	meta_row.add_child(ThemeFactory.make_label("%s · 快速一览" % tier_label, 19, ThemeFactory.DUSK_BLUE, true))
 	var audio_cov: Dictionary = get_audio_coverage_for_unit(_unit)
 	var audio_total: int = int(audio_cov.get("audio_total", 0))
 	if audio_total > 0:
@@ -193,9 +205,17 @@ func _build_ui() -> void:
 
 	var bot_fade := ThemeFactory.make_gradient_rect(Color(1.0, 0.992, 0.980, 0.0), ThemeFactory.CARD_WHITE, false)
 	bot_fade.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	bot_fade.offset_top = -76
+	bot_fade.offset_top = -112
+	bot_fade.offset_bottom = -24
 	bot_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	scroll_wrap.add_child(bot_fade)
+
+	var bot_seal := ColorRect.new()
+	bot_seal.color = ThemeFactory.CARD_WHITE
+	bot_seal.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	bot_seal.offset_top = -24
+	bot_seal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	scroll_wrap.add_child(bot_seal)
 
 	var prev_count: int = DataManager.get_prev_unit_ids(_unit_id).size()
 	var tip_txt: String = "本局将攻克本课新词并螺旋复习 2–3 个旧词，预计 4–6 分钟通关。" if prev_count > 0 else "本课为本阶段起点，本局 100% 聚焦核心内容与语法。"
@@ -214,11 +234,18 @@ func _build_ui() -> void:
 	back_b.pressed.connect(_close)
 	foot.add_child(back_b)
 
+	var learn := Button.new()
+	learn.text = "先学再战"
+	learn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ThemeFactory.style_tactical_btn(learn, "primary", 28, 24.0, 0.0, 20, 12)
+	learn.pressed.connect(study)
+	foot.add_child(learn)
+
 	var start_b := Button.new()
-	start_b.text = "准备好了 · 开始本课攀登"
+	start_b.text = "直接战斗"
 	start_b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	start_b.custom_minimum_size = Vector2(0, 90)
-	ThemeFactory.style_tactical_btn(start_b, "primary", 27, 24.0, 0.0, 20, 12)
+	ThemeFactory.style_tactical_btn(start_b, "secondary", 27, 24.0, 0.0, 20, 12)
 	start_b.pressed.connect(func() -> void:
 		SynthAudio.play_ok()
 		RoguelikeRun.start_unit_run(_unit_id)
@@ -371,7 +398,7 @@ func _render_vocab_grid() -> void:
 			var cap_vid: String = vid
 			var cap_rd: String = reading if reading != "" else surface
 			spk_btn.pressed.connect(func() -> void:
-				VoicePlayer.play_jp(cap_vid, cap_rd, true)
+				VoicePlayer.play_jp(cap_vid, cap_rd)
 			)
 			row.add_child(spk_btn)
 

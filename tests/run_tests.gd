@@ -801,8 +801,8 @@ func _run_all() -> void:
 	var presets_txt: String = FileAccess.get_file_as_string("res://export_presets.cfg")
 	_assert(presets_txt.contains('package/unique_name="cn.tityneko.sentower"'), "export preset unique_name is cn.tityneko.sentower")
 	_assert(presets_txt.contains('package/name="千言塔"'), "export preset package name is 千言塔")
-	_assert(presets_txt.contains("version/code=21") and presets_txt.contains('version/name="1.1.5"'), "export preset version is 21 / 1.1.5")
-	_assert(presets_txt.contains('export_path="build/SenTower-v1.1.5.apk"'), "export preset output is build/SenTower-v1.1.5.apk")
+	_assert(presets_txt.contains("version/code=22") and presets_txt.contains('version/name="1.2.0"'), "export preset version is 22 / 1.2.0")
+	_assert(presets_txt.contains('export_path="build/SenTower-v1.2.0.apk"'), "export preset output is build/SenTower-v1.2.0.apk")
 	_assert(presets_txt.contains("addons/*") and presets_txt.contains("tests/*") and presets_txt.contains("godot_v9_qa/*"), "export preset exclude_filter strips dev/QA folders")
 	_assert(presets_txt.contains("permissions/internet=true") and presets_txt.contains("android.permission.REQUEST_INSTALL_PACKAGES"), "export preset declares INTERNET and REQUEST_INSTALL_PACKAGES")
 
@@ -992,7 +992,7 @@ func _run_all() -> void:
 	_assert(bool(sm.call("is_tier_unlocked", "n3")) and bool(sm.call("is_tier_promoted", "n4")) and bool(sm.call("is_unit_unlocked", "n3-u20")), "Passing N3 skip exam >=80% unlocks N3 and prior tiers free-select")
 
 	var preview_src: String = FileAccess.get_file_as_string("res://scripts/ui/UnitPreviewModal.gd")
-	_assert(preview_src.contains("本课词汇") and preview_src.contains("本课语法") and preview_src.contains("准备好了 · 开始本课攀登"), "UnitPreviewModal verified")
+	_assert(preview_src.contains("本课词汇") and preview_src.contains("本课语法") and preview_src.contains("先学再战") and preview_src.contains("直接战斗") and preview_src.contains("快速一览"), "UnitPreviewModal verified")
 	var preview_unit: Dictionary = dm.call("get_unit", "n5-u01")
 	var preview_audio_total: int = int((preview_unit.get("vocab_ids", []) as Array).size())
 	var preview_audio_covered: int = 0
@@ -1227,7 +1227,7 @@ func _run_all() -> void:
 		_assert(bool(tamp_res["rolled_back"]) and str(tamp_res["reason"]) == "sha256_mismatch_rollback" and not FileAccess.file_exists(tamp_pck), "HotUpdate Guard 1 intercepts tampered local PCK")
 
 		# Non-Android graceful fallback (never throws FileUriExposedException / never calls file://)
-		var fb_res: Dictionary = hu.call("install_downloaded_apk", probe_file, "https://tityneko.cn/sentower/apk/SenTower-v1.1.5.apk")
+		var fb_res: Dictionary = hu.call("install_downloaded_apk", probe_file, "https://tityneko.cn/sentower/apk/SenTower-v1.2.0.apk")
 		_assert(not bool(fb_res["ok"]) and str(fb_res["code"]) == "fallback_browser", "HotUpdate gracefully falls back to browser on non-Android host")
 
 		# V11.1 clean starter save & safe one-time demo save migration tests
@@ -1476,8 +1476,8 @@ func _run_all() -> void:
 		sm.call("set_show_fps", false)
 		_assert(not bool(st_node.call("is_fps_overlay_enabled")), "V11.3 FPS overlay toggles back OFF")
 		var ep_txt: String = FileAccess.get_file_as_string("res://export_presets.cfg")
-		_assert(ep_txt.contains("version/code=21") and ep_txt.contains('version/name="1.1.5"') and ep_txt.contains("build/SenTower-v1.1.5.apk"), "V11.5 export_presets.cfg configured for v1.1.5 / 21")
-		_assert(int(hu.get("APP_VERSION_CODE")) == 21 and str(hu.get("APP_VERSION_NAME")) == "1.1.5", "V11.5 HotUpdateManager bumped to 1.1.5 / 21")
+		_assert(ep_txt.contains("version/code=22") and ep_txt.contains('version/name="1.2.0"') and ep_txt.contains("build/SenTower-v1.2.0.apk"), "V12.0 export_presets.cfg configured for v1.2.0 / 22")
+		_assert(int(hu.get("APP_VERSION_CODE")) == 22 and str(hu.get("APP_VERSION_NAME")) == "1.2.0", "V12.0 HotUpdateManager bumped to 1.2.0 / 22")
 
 		# V11.3 idle perf pass: LineIcon bounded SDF cache, VoicePlayer zero idle TTS poll, idle autoload sleep
 		LineIcon.clear_cache()

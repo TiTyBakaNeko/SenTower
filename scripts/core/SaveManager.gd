@@ -78,6 +78,13 @@ func default_save() -> Dictionary:
 		"mistake_counts": {},
 		"error_tags": {},
 		"fsrs_cards": {},
+		"lesson_steps": {},
+		"learning_days": {},
+		"daily_goals": {"new": 15, "review": 30},
+		"item_mistakes": {},
+		"nemesis_lapses_baseline": {},
+		"nemesis_reward_date": "",
+		"nemesis_reward_claims_today": 0,
 		"total_correct": 0,
 		"total_wrong": 0,
 		"tower_best_floor": 1,
@@ -227,9 +234,50 @@ func _validate_save_ranges(dict: Dictionary) -> void:
 	dict["shards"] = clampi(int(dict.get("shards", 0)), 0, 2147483647)
 	dict["total_correct"] = maxi(0, int(dict.get("total_correct", 0)))
 	dict["total_wrong"] = maxi(0, int(dict.get("total_wrong", 0)))
-	for key in ["daily_cleared_dates", "daily_reward_claimed_dates", "daily_best_scores", "daily_attempts", "unit_progress", "fsrs_cards"]:
+	for key in ["daily_cleared_dates", "daily_reward_claimed_dates", "daily_best_scores", "daily_attempts", "unit_progress", "fsrs_cards", "learning_days", "lesson_steps", "daily_goals", "item_mistakes", "nemesis_lapses_baseline"]:
 		if not (dict.get(key) is Dictionary):
 			dict[key] = {}
+	var dg: Dictionary = dict.get("daily_goals", {})
+	dg["new"] = clampi(int(dg.get("new", 15)), 5, 100)
+	dg["review"] = clampi(int(dg.get("review", 30)), 5, 200)
+	dict["daily_goals"] = dg
+	var im: Dictionary = dict.get("item_mistakes", {})
+	for mk in im.keys().duplicate():
+		var mv: int = int(im[mk]) if (typeof(im[mk]) in [TYPE_INT, TYPE_FLOAT]) else 0
+		if mv <= 0:
+			im.erase(mk)
+		else:
+			im[mk] = mv
+	dict["item_mistakes"] = im
+	var nlb: Dictionary = dict.get("nemesis_lapses_baseline", {})
+	for bk in nlb.keys().duplicate():
+		var bv: int = int(nlb[bk]) if (typeof(nlb[bk]) in [TYPE_INT, TYPE_FLOAT]) else 0
+		if bv <= 0:
+			nlb.erase(bk)
+		else:
+			nlb[bk] = bv
+	dict["nemesis_lapses_baseline"] = nlb
+	if not (dict.get("nemesis_reward_date") is String):
+		dict["nemesis_reward_date"] = ""
+	dict["nemesis_reward_claims_today"] = maxi(0, int(dict.get("nemesis_reward_claims_today", 0)) if (typeof(dict.get("nemesis_reward_claims_today", 0)) in [TYPE_INT, TYPE_FLOAT]) else 0)
+	var ls: Dictionary = dict.get("lesson_steps", {})
+	for lk in ls.keys().duplicate():
+		var lv_raw = ls[lk]
+		if not (typeof(lv_raw) in [TYPE_INT, TYPE_FLOAT]):
+			ls.erase(lk)
+			continue
+		ls[lk] = clampi(int(lv_raw), -1, 200)
+	dict["lesson_steps"] = ls
+	var ld: Dictionary = dict.get("learning_days", {})
+	for dk in ld.keys().duplicate():
+		if not (ld[dk] is Dictionary):
+			ld.erase(dk)
+			continue
+		var d_rec: Dictionary = ld[dk]
+		d_rec["new"] = maxi(0, int(d_rec.get("new", 0)) if (typeof(d_rec.get("new", 0)) in [TYPE_INT, TYPE_FLOAT]) else 0)
+		d_rec["review"] = maxi(0, int(d_rec.get("review", 0)) if (typeof(d_rec.get("review", 0)) in [TYPE_INT, TYPE_FLOAT]) else 0)
+		ld[dk] = d_rec
+	dict["learning_days"] = ld
 	var inv: Array = dict.get("inventory", [])
 	if not (inv is Array):
 		dict["inventory"] = []
@@ -1261,6 +1309,466 @@ func apply_placement_level(level_code: String) -> void:
 	save()
 
 
+static func compute_date_key_offset(base_key: String, delta_days: int) -> String:
+	var parts: PackedStringArray = base_key.split("-")
+	if parts.size() != 3:
+		return base_key
+	var dt := {
+		"year": int(parts[0]),
+		"month": int(parts[1]),
+		"day": int(parts[2]),
+		"hour": 12,
+		"minute": 0,
+		"second": 0,
+	}
+	var unix_s: int = Time.get_unix_time_from_datetime_dict(dt) + delta_days * 86400
+	var out_dt: Dictionary = Time.get_date_dict_from_unix_time(unix_s)
+	return "%04d-%02d-%02d" % [int(out_dt.get("year", 2026)), int(out_dt.get("month", 1)), int(out_dt.get("day", 1))]
+
+
+# One item contributes to only one goal per local day, even across modes.
+func record_learning(item_id: String, is_new: bool) -> bool:
+	return _record_learning_on_date(item_id, is_new, _today_key())
+
+
+func _record_learning_on_date(item_id: String, is_new: bool, day_key: String) -> bool:
+	if item_id.is_empty() or day_key.is_empty():
+		return false
+	var days: Dictionary = data.get_or_add("learning_days", {})
+	if not (days.get(day_key) is Dictionary):
+		days[day_key] = {"new": 0, "review": 0, "items": {}}
+		for key in days:
+			if key != day_key and days[key] is Dictionary:
+				days[key].erase("items")
+	var day: Dictionary = days[day_key]
+	if not (day.get("items") is Dictionary):
+		day["items"] = {}
+	var seen: Dictionary = day.items
+	if seen.has(item_id):
+		return false
+	seen[item_id] = true
+	var field := "new" if is_new else "review"
+	day[field] = maxi(0, int(day.get(field, 0))) + 1
+	_mark_dirty()
+	return true
+
+
+func get_daily_goals() -> Dictionary:
+	var dg = data.get("daily_goals", {})
+	if not (dg is Dictionary):
+		return {"new": 15, "review": 30}
+	return {
+		"new": clampi(int((dg as Dictionary).get("new", 15)), 5, 100),
+		"review": clampi(int((dg as Dictionary).get("review", 30)), 5, 200),
+	}
+
+
+func set_daily_goals(new_target: int, review_target: int) -> Dictionary:
+	var clean := {
+		"new": clampi(new_target, 5, 100),
+		"review": clampi(review_target, 5, 200),
+	}
+	data["daily_goals"] = clean
+	save()
+	return clean
+
+
+func _day_counts_safe(day_key: String) -> Dictionary:
+	var days = data.get("learning_days", {})
+	if not (days is Dictionary):
+		return {"new": 0, "review": 0, "total": 0}
+	var raw = (days as Dictionary).get(day_key, null)
+	if not (raw is Dictionary):
+		return {"new": 0, "review": 0, "total": 0}
+	var d: Dictionary = raw
+	var nv: int = maxi(0, int(d.get("new", 0)) if (d.get("new", 0) is int or d.get("new", 0) is float) else 0)
+	var rv: int = maxi(0, int(d.get("review", 0)) if (d.get("review", 0) is int or d.get("review", 0) is float) else 0)
+	return {"new": nv, "review": rv, "total": nv + rv}
+
+
+func get_learning_streak(ref_date_key: String = "") -> int:
+	var today: String = ref_date_key if ref_date_key != "" else _today_key()
+	var today_c: Dictionary = _day_counts_safe(today)
+	var cursor: String = today
+	if int(today_c["total"]) <= 0:
+		# Keep streak alive if the user studied yesterday but hasn't started today yet.
+		cursor = compute_date_key_offset(today, -1)
+	var streak: int = 0
+	for _i in range(3660):
+		var c: Dictionary = _day_counts_safe(cursor)
+		if int(c["total"]) <= 0:
+			break
+		streak += 1
+		cursor = compute_date_key_offset(cursor, -1)
+	return streak
+
+
+func get_today_learning_progress(ref_date_key: String = "") -> Dictionary:
+	var today: String = ref_date_key if ref_date_key != "" else _today_key()
+	var c: Dictionary = _day_counts_safe(today)
+	var goals: Dictionary = get_daily_goals()
+	var nv: int = int(c["new"])
+	var rv: int = int(c["review"])
+	var ng: int = int(goals["new"])
+	var rg: int = int(goals["review"])
+	return {
+		"date": today,
+		"new": nv,
+		"review": rv,
+		"total": nv + rv,
+		"new_goal": ng,
+		"review_goal": rg,
+		"new_pct": clampf(float(nv) / float(maxi(1, ng)), 0.0, 1.0),
+		"review_pct": clampf(float(rv) / float(maxi(1, rg)), 0.0, 1.0),
+		"goals_met": nv >= ng and rv >= rg,
+		"streak": get_learning_streak(today),
+	}
+
+
+static func _heatmap_level(total: int) -> int:
+	if total <= 0:
+		return 0
+	if total <= 4:
+		return 1
+	if total <= 14:
+		return 2
+	if total <= 29:
+		return 3
+	return 4
+
+
+func get_learning_heatmap(num_days: int = 28, ref_date_key: String = "") -> Array[Dictionary]:
+	var count: int = clampi(num_days, 7, 365)
+	var today: String = ref_date_key if ref_date_key != "" else _today_key()
+	var out: Array[Dictionary] = []
+	for offset in range(-(count - 1), 1):
+		var dkey: String = compute_date_key_offset(today, offset)
+		var c: Dictionary = _day_counts_safe(dkey)
+		var tot: int = int(c["total"])
+		out.append({
+			"date": dkey,
+			"new": int(c["new"]),
+			"review": int(c["review"]),
+			"total": tot,
+			"level": _heatmap_level(tot),
+			"is_today": offset == 0,
+		})
+	return out
+
+
+func get_learning_window_summary(num_days: int = 28, ref_date_key: String = "") -> Dictionary:
+	var today: String = ref_date_key if ref_date_key != "" else _today_key()
+	var cells: Array[Dictionary] = get_learning_heatmap(num_days, today)
+	var active_days: int = 0
+	var total_new: int = 0
+	var total_review: int = 0
+	var run_len: int = 0
+	var max_streak: int = 0
+	for cell in cells:
+		var tot: int = int(cell["total"])
+		total_new += int(cell["new"])
+		total_review += int(cell["review"])
+		if tot > 0:
+			active_days += 1
+			run_len += 1
+			max_streak = maxi(max_streak, run_len)
+		else:
+			run_len = 0
+	return {
+		"days": cells.size(),
+		"active_days": active_days,
+		"total_new": total_new,
+		"total_review": total_review,
+		"total": total_new + total_review,
+		"streak": get_learning_streak(today),
+		"max_streak": max_streak,
+	}
+
+
+func get_historical_lapse_count(item_id: String) -> int:
+	var cards = data.get("fsrs_cards", {})
+	if cards is Dictionary and (cards as Dictionary).has(item_id):
+		var c = (cards as Dictionary)[item_id]
+		if c is Dictionary:
+			return maxi(0, int((c as Dictionary).get("lapses", 0)))
+	return 0
+
+
+func get_item_mistake_count(item_id: String) -> int:
+	# Pending (uncleared) mistake count, decoupled from FSRS historical lapses via baseline.
+	var im = data.get("item_mistakes", {})
+	var tracked: int = maxi(0, int((im as Dictionary).get(item_id, 0))) if im is Dictionary else 0
+	var lapses: int = get_historical_lapse_count(item_id)
+	var nlb = data.get("nemesis_lapses_baseline", {})
+	var baseline: int = maxi(0, int((nlb as Dictionary).get(item_id, 0))) if nlb is Dictionary else 0
+	var pending_lapses: int = maxi(0, lapses - baseline)
+	return maxi(tracked, pending_lapses)
+
+
+func record_item_mistake(item_id: String) -> void:
+	var id_s: String = item_id.strip_edges()
+	if id_s == "":
+		return
+	var im: Dictionary = data.get_or_add("item_mistakes", {})
+	im[id_s] = maxi(0, int(im.get(id_s, 0))) + 1
+	data["item_mistakes"] = im
+	_mark_dirty()
+
+
+func clear_nemesis_items(item_ids: Array[String]) -> int:
+	if item_ids.is_empty():
+		return 0
+	var nems: Array = get_nemesis_history()
+	var im: Dictionary = data.get_or_add("item_mistakes", {})
+	var nlb: Dictionary = data.get_or_add("nemesis_lapses_baseline", {})
+	var cleared_cnt: int = 0
+	for raw_id in item_ids:
+		var cid: String = str(raw_id).strip_edges()
+		if cid == "":
+			continue
+		var cur_lapses: int = get_historical_lapse_count(cid)
+		var prev_base: int = maxi(0, int(nlb.get(cid, 0)))
+		var touched: bool = false
+		if nems.has(cid):
+			nems.erase(cid)
+			touched = true
+		if im.has(cid):
+			im.erase(cid)
+			touched = true
+		if cur_lapses > prev_base:
+			nlb[cid] = cur_lapses
+			touched = true
+		if touched:
+			cleared_cnt += 1
+	data["nemesis_history"] = nems
+	data["item_mistakes"] = im
+	data["nemesis_lapses_baseline"] = nlb
+	if cleared_cnt > 0:
+		save()
+	return cleared_cnt
+
+
+const NEMESIS_DAILY_REWARD_CAP: int = 1
+
+
+func get_nemesis_reward_claims_today(ref_date_key: String = "") -> int:
+	var dkey: String = ref_date_key if ref_date_key != "" else _today_key()
+	if str(data.get("nemesis_reward_date", "")) != dkey:
+		return 0
+	return maxi(0, int(data.get("nemesis_reward_claims_today", 0)))
+
+
+func can_claim_nemesis_reward(ref_date_key: String = "") -> bool:
+	return get_nemesis_reward_claims_today(ref_date_key) < NEMESIS_DAILY_REWARD_CAP
+
+
+func consume_nemesis_reward_claim(ref_date_key: String = "") -> bool:
+	var dkey: String = ref_date_key if ref_date_key != "" else _today_key()
+	var cur: int = get_nemesis_reward_claims_today(dkey)
+	if cur >= NEMESIS_DAILY_REWARD_CAP:
+		return false
+	data["nemesis_reward_date"] = dkey
+	data["nemesis_reward_claims_today"] = cur + 1
+	save()
+	return true
+
+
+func get_due_review_summary(now_ms: int = -1) -> Dictionary:
+	var raw_due: Array[Dictionary] = FSRS.get_due_cards(data.get("fsrs_cards", {}), now_ms)
+	var due_cards: Array[Dictionary] = []
+	var vocab_n: int = 0
+	var grammar_n: int = 0
+	for c in raw_due:
+		var cid: String = str(c.get("id", ""))
+		if cid == "":
+			continue
+		var is_g: bool = DataManager.grammar_by_id.has(cid) or str(c.get("ruleTag", "")).contains("grammar")
+		# Exclude stale/removed IDs that cannot be resolved into real flashcards.
+		if not is_g and DataManager.get_vocab_by_id(cid).is_empty() and RoguelikeRun.find_entry_by_id(cid).is_empty():
+			continue
+		if is_g and DataManager.get_grammar_by_id(cid).is_empty():
+			continue
+		due_cards.append(c)
+		if is_g:
+			grammar_n += 1
+		else:
+			vocab_n += 1
+	return {
+		"total": due_cards.size(),
+		"vocab": vocab_n,
+		"grammar": grammar_n,
+		"nemesis_count": get_nemesis_history().size(),
+		"cards": due_cards,
+	}
+
+
+func get_nemesis_liquidation_candidates(max_vocab: int = 12, max_grammar: int = 6, now_ms: int = -1) -> Dictionary:
+	var ts: int = now_ms if now_ms >= 0 else int(Time.get_unix_time_from_system() * 1000.0)
+	var cards: Dictionary = data.get("fsrs_cards", {})
+	var due_set: Dictionary = {}
+	for dc in FSRS.get_due_cards(cards, ts):
+		due_set[str(dc.get("id", ""))] = true
+	var nem_list: Array[String] = get_nemesis_history()
+	var nem_set: Dictionary = {}
+	for nid in nem_list:
+		nem_set[nid] = true
+
+	var candidate_ids: Dictionary = {}
+	for nid in nem_list:
+		candidate_ids[nid] = true
+	for did in due_set.keys():
+		candidate_ids[did] = true
+	var im = data.get("item_mistakes", {})
+	if im is Dictionary:
+		for mid in (im as Dictionary).keys():
+			if int((im as Dictionary)[mid]) > 0:
+				candidate_ids[str(mid)] = true
+	# Include legacy cards with pending lapses above baseline even if not yet in nemesis_history.
+	for fcid in cards.keys():
+		var fcid_s: String = str(fcid)
+		if get_item_mistake_count(fcid_s) > 0:
+			candidate_ids[fcid_s] = true
+
+	var scored: Array[Dictionary] = []
+	for raw_cid in candidate_ids.keys():
+		var cid: String = str(raw_cid)
+		var is_due: bool = due_set.has(cid)
+		var is_nem: bool = nem_set.has(cid)
+		var mistakes: int = get_item_mistake_count(cid)
+		var is_grammar: bool = DataManager.grammar_by_id.has(cid)
+		var due_ts: int = int((cards.get(cid, {}) as Dictionary).get("due", ts)) if cards.has(cid) else ts
+		# Priority: due + high mistake > high mistake/nemesis > other due cards
+		var score: int = 0
+		if is_due and (is_nem or mistakes > 0):
+			score = 1000 + mistakes * 20
+		elif is_nem or mistakes > 0:
+			score = 500 + mistakes * 20
+		elif is_due:
+			score = 100
+		if score <= 0:
+			continue
+		scored.append({
+			"id": cid,
+			"score": score,
+			"mistakes": mistakes,
+			"is_due": is_due,
+			"is_nemesis": is_nem,
+			"is_grammar": is_grammar,
+			"due": due_ts,
+		})
+
+	scored.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		if int(a["score"]) != int(b["score"]):
+			return int(a["score"]) > int(b["score"])
+		return int(a["due"]) < int(b["due"])
+	)
+
+	var vocab_ids: Array[String] = []
+	var grammar_ids: Array[String] = []
+	var due_picked: int = 0
+	var nem_picked: int = 0
+	for sc in scored:
+		var cid: String = str(sc["id"])
+		if bool(sc["is_grammar"]):
+			if grammar_ids.size() < max_grammar:
+				grammar_ids.append(cid)
+				if bool(sc["is_due"]):
+					due_picked += 1
+				if bool(sc["is_nemesis"]) or int(sc["mistakes"]) > 0:
+					nem_picked += 1
+		else:
+			if vocab_ids.size() < max_vocab:
+				vocab_ids.append(cid)
+				if bool(sc["is_due"]):
+					due_picked += 1
+				if bool(sc["is_nemesis"]) or int(sc["mistakes"]) > 0:
+					nem_picked += 1
+	return {
+		"vocab_ids": vocab_ids,
+		"grammar_ids": grammar_ids,
+		"total_candidates": scored.size(),
+		"due_count": due_picked,
+		"nemesis_count": nem_picked,
+	}
+
+
+func review_flashcard(item_id: String, rating: int, is_blind_or_no_hint: bool = false, fallback_entry: Dictionary = {}, now_ms: int = -1, day_key: String = "") -> Dictionary:
+	var id_s: String = item_id.strip_edges()
+	var r: int = clampi(rating, 1, 4)
+	if id_s == "":
+		return {"ok": false}
+	var cards: Dictionary = data.get_or_add("fsrs_cards", {})
+	var is_new_card: bool = not cards.has(id_s)
+	var card: Dictionary
+	if not is_new_card:
+		card = cards[id_s]
+	else:
+		var kind: String = "grammar" if fallback_entry.has("pattern") or DataManager.grammar_by_id.has(id_s) else "vocab"
+		var lv: String = GameConfig.format_level_label(str(fallback_entry.get("level", "N5")))
+		var lb: String = str(fallback_entry.get("pattern", fallback_entry.get("surface", id_s)))
+		card = FSRS.create_card(id_s, kind, lv, lb, now_ms)
+	var use_day: String = day_key if day_key != "" else _today_key()
+	var counted_today: bool = _record_learning_on_date(id_s, is_new_card, use_day)
+	var updated: Dictionary = FSRS.review_card(card, r, now_ms, is_blind_or_no_hint and r >= 3)
+	cards[id_s] = updated
+	data["fsrs_cards"] = cards
+	if r <= 1:
+		record_item_mistake(id_s)
+		add_nemesis_history(id_s)
+	save()
+	return {"ok": true, "card": updated, "counted_today": counted_today, "is_new": is_new_card, "rating": r}
+
+
+func grant_flashcard_rewards(coins: int, xp: int) -> Dictionary:
+	var prev_lv: int = get_level_rank()
+	var c_add: int = maxi(0, coins)
+	var x_add: int = maxi(0, xp)
+	data["coins"] = get_coins() + c_add
+	data["xp"] = get_xp() + x_add
+	var new_lv: int = get_level_rank()
+	data["hero_lv"] = new_lv
+	save()
+	return {"coins": c_add, "xp": x_add, "leveled_up": new_lv > prev_lv, "new_lv": new_lv}
+
+
+func lesson_step(uid: String) -> int:
+	var value = data.get("lesson_steps", {}).get(uid, 0)
+	return int(value) if value is float or value is int else 0
+
+
+func advance_lesson(uid: String, index: int, item: Dictionary, rating: int) -> bool:
+	var id := str(item.get("id", ""))
+	if id.is_empty() or lesson_step(uid) != index or index < 0 or rating not in [1, 2, 3]:
+		return false
+	var cards: Dictionary = data.get_or_add("fsrs_cards", {})
+	var fresh := not cards.has(id)
+	if fresh:
+		var kind := "grammar" if item.has("pattern") else "vocab"
+		var label := str(item.get("pattern", item.get("surface", id)))
+		var card := FSRS.create_card(id, kind, str(item.get("level", "KANA")), label)
+		cards[id] = FSRS.review_card(card, rating)
+	record_learning(id, fresh)
+	data.get_or_add("lesson_steps", {})[uid] = index + 1
+	_mark_dirty()
+	return true
+
+
+func finish_lesson(uid: String, count: int) -> bool:
+	if count <= 0 or lesson_step(uid) != count:
+		return false
+	data.lesson_steps[uid] = -1
+	save()
+	return true
+
+
+func consume_dawn(uid: String) -> bool:
+	if lesson_step(uid) != -1:
+		return false
+	data.lesson_steps.erase(uid)
+	save()
+	return true
+
+
 func record_answer(item_id: String, rule_tag: String, level: String, label: String, correct: bool, is_blind_or_no_hint: bool = false, error_reason: String = "", used_hint_or_furigana: bool = false, used_skill_eliminate: bool = false, retry_count: int = 0, response_time_sec: float = -1.0) -> void:
 	var friendly_lv: String = GameConfig.format_level_label(level)
 	if correct:
@@ -1271,6 +1779,7 @@ func record_answer(item_id: String, rule_tag: String, level: String, label: Stri
 		var mistakes: Dictionary = data.get("mistake_counts", {})
 		mistakes[rule_tag] = int(mistakes.get(rule_tag, 0)) + 1
 		data["mistake_counts"] = mistakes
+		record_item_mistake(item_id)
 		if error_reason != "":
 			var et: Dictionary = data.get("error_tags", {})
 			et[error_reason] = int(et.get(error_reason, 0)) + 1
@@ -1288,6 +1797,7 @@ func record_answer(item_id: String, rule_tag: String, level: String, label: Stri
 			rating = 2
 		else:
 			rating = 3
+	record_learning(item_id, not cards.has(item_id))
 	cards[item_id] = FSRS.review_card(card, rating, -1, is_blind_or_no_hint and rating >= 3)
 	data["fsrs_cards"] = cards
 	_mark_dirty()
@@ -1300,6 +1810,7 @@ func get_due_review_cards() -> Array[Dictionary]:
 func review_fsrs_card(item_id: String, rating: int) -> void:
 	var cards: Dictionary = data.get("fsrs_cards", {})
 	if cards.has(item_id):
+		record_learning(item_id, false)
 		cards[item_id] = FSRS.review_card(cards[item_id], rating)
 		data["fsrs_cards"] = cards
 		save()

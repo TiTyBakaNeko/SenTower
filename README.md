@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Godot 4.8" src="https://img.shields.io/badge/Godot-4.8-478CBF?logo=godotengine&logoColor=white" />
-  <img alt="Release" src="https://img.shields.io/badge/Release-v1.1.5-D9625B" />
+  <img alt="Release" src="https://img.shields.io/badge/Release-v1.2.0-D9625B" />
   <img alt="Platform" src="https://img.shields.io/badge/Platform-Android%20%7C%20Desktop-5D8B86" />
   <img alt="License" src="https://img.shields.io/badge/License-MIT-5A749A" />
 </p>
@@ -11,11 +11,26 @@ An offline-first **watercolor paper-cut roguelike RPG** for mastering Japanese �
 
 千言塔是一款 **支持离线单机游玩与双源增量热更新的清新现代手绘 / 矢量纸片风日语学习 RPG**，将五十音、词干活用、核心语法、长难句斩切与双声离线语音融入轻快爽利的爬塔构筑循环，覆盖零基础至 JLPT N1 全阶段。
 
-## What's New in v1.1.5
+## What's New in v1.2.0
+
+Direction A + B major update completing the **Learn → Practice → Review (`学 → 练 → 复`)** loop:
+
+- **Direction A · Pre-Battle Micro-Lessons & Mistake Reviews**:
+  - **Unit Micro-Lessons (`先学再战`)**: Breaks each unit into bite-sized 5–8 card flows with Kana mnemonic hints, comparison listening (`清音 / 浊音 / 拗音`), dual-voice pronunciation, tap-to-reveal meanings, 3-tier self-rating into FSRS, grammar connection highlights, and penalty-free warm-up checks.
+  - **Dawn Preview Bonus (`预习破晓`)**: Completing a unit micro-lesson grants a bounded one-run buff (`+8%` damage on the first 3 hits of that unit run; non-stacking, excluded from daily trials).
+  - **In-Battle Mistake Cards (`错题微讲`)**: Compact, expandable post-mistake breakdown contrasting your choice vs. the correct answer with explanation, audio playback (respecting independent `语音` / `听力题` switches), and one-tap starring.
+- **Direction B · FSRS Smart Review, Flashcards & Nemesis Liquidation**:
+  - **Hub Today's Review & Daily Goals**: Live due counter for vocab and grammar (`今日待复习`), configurable daily new/review targets, and streak tracking (schema-safe migration preserving legacy saves).
+  - **Speed Flashcards (`极速闪卡`)**: Anki-style 2-minute card sessions with 4-grade FSRS ratings (`重来 / 困难 / 良好 / 简单`), audio controls, and idempotent daily rewards.
+  - **Nemesis Liquidation Boss (`宿敌清算战`)**: Bundles due and high-mistake vocab/grammar into a direct Boss rush that cleanly purges pending nemesis counts on victory without erasing historical FSRS lapses (daily-capped rewards; fallback practice runs grant zero resources).
+  - **Learning Heatmap (`学习热力图`)**: 28-day / 90-day activity heatmap and active-day/streak stats inside the Notebook (`言灵手账`).
+- **Polish**: Fixed `SyntaxStage` grammar fill-in-the-blank subtitle mismatch to display context-appropriate fill-in guidance instead of slash-surgery hints.
+
+This optional Android update installs over `v1.1.0`–`v1.1.5` and keeps your save. You can also update directly from the title screen.
+
+## v1.1.5
 
 - **Listening Questions Toggle (`听力题`)**: Added a dedicated switch in Settings. When turned off, battles and daily challenges skip listening-only questions, and pitch-accent rounds fall back to visual hints. Your preference persists across restarts, while normal word audio remains controlled separately by **Voice (`语音`)**.
-
-This optional Android update installs over `v1.1.0`–`v1.1.4` and keeps your save. You can also update directly from the title screen.
 
 ## v1.1.4
 
@@ -23,15 +38,12 @@ This optional Android update installs over `v1.1.0`–`v1.1.4` and keeps your sa
 - Voice playback stops polling the speech engine while idle.
 - Music, save and update services suspend frame processing when they have no pending work.
 
-This optional Android update installs over v1.1.3 and keeps your save. You can also start the update from the title screen.
-
 ## v1.1.3
 
-- **Touch Scroll Fix & Kinetic Fling**: Added lightweight `TouchScrollHelper` (`ThemeFactory.setup_touch_scroll`) across all **13 `ScrollContainer`s** (including a new `ScrollContainer` wrapper for the curriculum drawer unit list on shorter 16:9 phones). Sets `scroll_deadzone = 18`, `follow_focus = false`, recursively sanitizes existing and dynamically added (`child_entered_tree`) subtrees (`PanelContainer`/`Button`/containers → `MOUSE_FILTER_PASS` preserving `IGNORE`; display nodes → `MOUSE_FILTER_IGNORE`), suppresses accidental button taps after `> 18 px` drag, drives smooth exponential kinetic fling (`exp(-6.5 * delta)`), and sleeps with `set_process(false)` when idle. Defaulted `ThemeFactory.make_paper_card()` to `MOUSE_FILTER_PASS`.
-- **Crisp Static Font Rasterization**: Switched all 5 CJK/JP font `.import` files (`NotoSansSC-Bold`, `NotoSansSC-Medium`, `BIZ-UDGothicB`, `BIZ-UDGothicR`, `YouSheBiaoTiHei`) from `subpixel_positioning=4` / `hinting=3` to `subpixel_positioning=0` / `hinting=1` and re-imported, eliminating per-frame CPU FreeType glyph rebuilding and font atlas uploads while scrolling.
-- **Offscreen Pass Removal & Asset Downsampling**: Replaced `CLIP_CHILDREN_AND_DRAW` and `shadow_size = 20` on `BountyTowerScene` banner cards with zero-pass `_RoundedCornerMask` + `4 px` soft shadow. Downsampled 3 landscape `assets/v9/` backgrounds (`1536×1024 → 1080×720`, preserving `compress/mode=2` VRAM compression) and 8 transparent RGBA cutouts (`1024×1024 → 768×768`, premultiplied alpha LANCZOS), saving `3,326.5 KB` of source PNGs and ~`14 MB` of decoded cutout memory.
-- **Default-OFF FPS Diagnostic Toggle**: Added an optional `show_fps` switch in Settings that renders a minimal top-safe-area pill (`<N> FPS · GL3`), refreshing every `0.5 s` and sleeping with `set_process(false)` when disabled.
-- **Smaller Signed Release APK**: Shrunk to **156.66 MB** (`-1.58 MB` vs. `v1.1.2`), same release certificate for seamless in-place upgrades.
+- **Touch Scroll Fix & Kinetic Fling**: Added lightweight `TouchScrollHelper` (`ThemeFactory.setup_touch_scroll`) across all `ScrollContainer`s with `scroll_deadzone = 18`, `follow_focus = false`, recursive `MOUSE_FILTER` sanitization, tap suppression after `> 18 px` drag, smooth exponential kinetic fling (`exp(-6.5 * delta)`), and idle sleep (`set_process(false)`).
+- **Crisp Static Font Rasterization**: Switched all 5 CJK/JP font `.import` files to `subpixel_positioning=0` / `hinting=1`.
+- **Offscreen Pass Removal & Asset Downsampling**: Replaced `CLIP_CHILDREN_AND_DRAW` on `BountyTowerScene` banner cards with zero-pass `_RoundedCornerMask` and downsampled backgrounds/cutouts.
+- **Default-OFF FPS Diagnostic Toggle**: Optional `show_fps` switch in Settings (`<N> FPS · GL3`).
 
 ## Screenshots
 
@@ -59,14 +71,14 @@ This optional Android update installs over v1.1.3 and keeps your save. You can a
 - **Tactical One-Handed Combat**: Upper watercolor stage paired with thumb-friendly quiz controls driving ATB flash windows (`一闪`), multi-layer shield breaks, combo chains, Boss Phase-2 domains, and 4 archetype active ultimates.
 - **Deep Roguelike Progression**: 4 playable classes, 20 blessings with Hades-style 2/4-piece synergy resonances, 10 relics, 6 high-risk cursed relics, 6 permanent meta talents, and 3-slot equipment with `+0 → +10` upgrades that directly scale in-battle stats & affixes.
 - **Paced for Strategy**: 2-wave normal encounters, shielded elites, and two-phase bosses ensure gear upgrades, synergies, and ultimates measurably accelerate clears (whiteboard `9 / 13 / 20` questions vs. mid-game `6 / 7 / 11` vs. end-game `4 / 4 / 6`).
-- **FSRS Spaced Repetition & Atomic Saves**: Built-in FSRS review scheduling, nemesis tracking, spiral old-word review quotas, and crash-safe `.tmp → .bak` atomic JSON persistence with JSON import/export.
+- **FSRS Spaced Repetition & Atomic Saves**: Built-in FSRS review scheduling, flashcards, nemesis liquidation, learning heatmaps, spiral old-word review quotas, and crash-safe `.tmp → .bak` atomic JSON persistence.
 - **Safe Hot Updates (Optional, Non-Blocking)**: Offline play always works uninterrupted; when online, the app silently checks dual update sources and validates every `.pck`/`.apk` via streaming SHA-256.
 - **Watercolor Paper-Cut Art System**: Warm ivory paper canvas (`#F6F2EA`), pure white cards (`#FFFDFA`), Morandi flat controls, `1.75px` anti-aliased line icons, and cached tileable paper grain.
 
 ## Download & Install (Android)
 
-1. Open [Releases · v1.1.5](https://github.com/TiTyBakaNeko/SenTower/releases/tag/v1.1.5) and download **`SenTower-v1.1.5.apk`** (CN mirror: [tityneko.cn/sentower/apk/SenTower-v1.1.5.apk](https://tityneko.cn/sentower/apk/SenTower-v1.1.5.apk)).
-2. Install on Android 7.0+ (`minSdk 24`, `targetSdk 36`, `arm64-v8a` / `armeabi-v7a`). Same release signature as `v1.1.0`–`v1.1.4` for seamless in-place upgrades.
+1. Open [Releases · v1.2.0](https://github.com/TiTyBakaNeko/SenTower/releases/tag/v1.2.0) and download **`SenTower-v1.2.0.apk`** (CN mirror: [tityneko.cn/sentower/apk/SenTower-v1.2.0.apk](https://tityneko.cn/sentower/apk/SenTower-v1.2.0.apk)).
+2. Install on Android 7.0+ (`minSdk 24`, `targetSdk 36`, `arm64-v8a` / `armeabi-v7a`). Same release signature as `v1.1.0`–`v1.1.5` for seamless in-place upgrades.
 3. Everything runs offline — no account or login required; optional update checks stay silent when offline.
 
 ## Run Locally (Godot 4.8)
@@ -84,24 +96,27 @@ godot --editor --path .
 godot --headless --path . --script res://tests/compile_shaders.gd
 godot --headless --path . --script res://tests/run_tests.gd
 godot --headless --path . --script res://tests/test_bot_playthrough.gd
-godot --headless --path . --script res://tools/sim_v91_balance.gd
+godot --headless --path . --script res://tests/test_phase_b.gd
+godot --headless --path . --script res://tests/test_lesson.gd
 ```
 
-Current `v1.1.5` verification baseline:
+Current `v1.2.0` verification baseline:
 
 - Shaders: `4 / 4` compiled cleanly
-- Unit & integration tests: `774 passed, 0 failed` (including listening toggle, visual pitch fallback, icon caching, idle speech queries, and service processing)
-- Full-pipeline bot playthrough: `105 passed, 0 failed` (orphan node delta: `0`)
+- Unit & integration tests (`tests/run_tests.gd`): `774 passed, 0 failed`
+- Full-pipeline bot playthrough (`tests/test_bot_playthrough.gd`): `105 passed, 0 failed` (orphan node delta: `0`)
+- Phase B/C FSRS, flashcard, heatmap & nemesis tests (`tests/test_phase_b.gd`, isolated `SenTowerPhaseBQA`): `96 passed, 0 failed`
+- Micro-lesson, dawn bonus & mistake card tests (`tests/test_lesson.gd`, isolated `SenTowerLessonQA2934`): `3,194 checks, 0 failures`
 
 ## Repository Layout
 
 - `scripts/` — Core systems (hot update, curriculum, FSRS, morphology, save manager, audio, theme factory), scenes, and UI components
 - `scenes/` — Godot scene entry points
-- `data/` — Curriculum, vocabulary, grammar, drills, and offline audio manifest
+- `data/` — Curriculum, vocabulary, grammar, drills, pitch maps, and offline audio manifest
 - `assets/` — Watercolor paper-cut art, characters, enemies, icons, shaders, fonts, audio, and VFX
 - `android/plugins/sentower_apk_installer/` — Native Godot 4 v2 Android plugin (`FileProvider` + `REQUEST_INSTALL_PACKAGES`)
 - `docs/` — Showcase `540×960` GL Compatibility screenshots and `hotupdate-deploy.md`
-- `tests/` — Shader compilation check, unit/integration suite, and bot playthrough suite
+- `tests/` — Shader compilation check, unit/integration suite, Phase B/C suite, micro-lesson suite, and bot playthrough suite
 - `tools/` — Curriculum, dictionary, audio build scripts, PCK patch packager, Android injector, and combat pacing simulator
 
 ## License

@@ -68,6 +68,8 @@ var _pause_bgm_btn: Button = null
 var _pulse_wave_ctrl: Control = null
 var _pulse_wave_draw_callable: Callable = Callable()
 var _audio_status_lb: Label = null
+const Review = preload("res://scripts/ui/MistakeCard.gd")
+var _wrong_choice := ""
 var _memory_card: Control = null
 var _memory_timer: float = 0.0
 var _memory_guard_timer: float = 0.0
@@ -249,8 +251,12 @@ func _build_waves_for_node() -> void:
 		_is_boss_or_elite = true
 		var b_key: String = RoguelikeRun.get_endless_boss_key() if RoguelikeRun.run_mode == "endless" else str(tower.get("boss", "shogun"))
 		var tpl: Dictionary = GameConfig.ENEMY_TEMPLATES.get(b_key, GameConfig.ENEMY_TEMPLATES["shogun"]).duplicate()
-		tpl["max_hp"] = int(round((620.0 + ff * 32.0) * float(tpl.get("hp_mult", 2.4)) * hp_scale))
-		tpl["shield"] = maxi(6, int(tpl.get("shield", 4)) + 2) + (1 if (RoguelikeRun.run_mode == "endless" and f_idx >= 7) else 0)
+		if RoguelikeRun.run_mode == "nemesis_boss":
+			tpl["max_hp"] = int(round(480.0 * hp_scale))
+			tpl["shield"] = 4
+		else:
+			tpl["max_hp"] = int(round((620.0 + ff * 32.0) * float(tpl.get("hp_mult", 2.4)) * hp_scale))
+			tpl["shield"] = maxi(6, int(tpl.get("shield", 4)) + 2) + (1 if (RoguelikeRun.run_mode == "endless" and f_idx >= 7) else 0)
 		tpl["is_boss"] = true
 		_waves.append(tpl)
 	elif ntype == "elite" or RoguelikeRun.event_ambush_pending:
@@ -876,7 +882,7 @@ func _build_atb_bar() -> void:
 
 	# 保留测试断言关键词：亮蓝区内作答触发「一闪」暴击
 	_flash_hint_bubble = PanelContainer.new()
-	_flash_hint_bubble.position = Vector2(360, 1184)
+	_flash_hint_bubble.position = Vector2(360, 1206)
 	_flash_hint_bubble.z_index = 38
 	_flash_hint_bubble.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_flash_hint_bubble.visible = false
@@ -1112,7 +1118,9 @@ func _start_wave(idx: int) -> void:
 	_enemy_sprite.modulate = Color.WHITE
 
 	_enemy_name_lb.text = str(_enemy_template.get("name", "妖灵"))
-	if RoguelikeRun.run_mode == "endless":
+	if RoguelikeRun.run_mode == "nemesis_boss":
+		_floor_chip_lb.text = "宿敌清算 · 首领"
+	elif RoguelikeRun.run_mode == "endless":
 		_floor_chip_lb.text = "深渊第 %d 层" % (RoguelikeRun.current_floor + 1)
 	elif RoguelikeRun.run_mode == "daily":
 		_floor_chip_lb.text = "每日 %d/8" % (RoguelikeRun.current_floor + 1)
@@ -1133,6 +1141,7 @@ func _start_wave(idx: int) -> void:
 func _next_question(force_type: String = "") -> void:
 	if _battle_over:
 		return
+	_wrong_choice = ""
 	_cur_q = RoguelikeRun.generate_question(RoguelikeRun.current_node_type, RoguelikeRun.current_floor, force_type)
 	var q_t: String = str(_cur_q.get("type", ""))
 	var clip_dur: float = float(_cur_q.get("clip_dur", -1.0))
@@ -1277,7 +1286,7 @@ func _render_question_deck() -> void:
 	_replay_btn.add_child(spk_ic)
 	_replay_btn.pressed.connect(func() -> void:
 		SynthAudio.play_tap()
-		VoicePlayer.play_jp(str(_cur_q.get("audio_key", "")), str(_cur_q.get("audio_text", "")), true)
+		VoicePlayer.play_jp(str(_cur_q.get("audio_key", "")), str(_cur_q.get("audio_text", "")))
 	)
 	top_r.add_child(_replay_btn)
 
@@ -1308,7 +1317,7 @@ func _render_question_deck() -> void:
 		wave_btn.custom_minimum_size = Vector2(420, 108)
 		wave_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		wave_btn.pressed.connect(func() -> void:
-			VoicePlayer.play_jp(str(_cur_q.get("audio_key", "")), str(_cur_q.get("audio_text", "")), true)
+			VoicePlayer.play_jp(str(_cur_q.get("audio_key", "")), str(_cur_q.get("audio_text", "")))
 		)
 		_pulse_wave_ctrl = Control.new()
 		_pulse_wave_ctrl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -1438,7 +1447,8 @@ func _build_choice_grid() -> void:
 		b.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		b.custom_minimum_size = Vector2(0, 174)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		var f_sz: int = 38 if str(opts[i]).length() <= 8 else (30 if str(opts[i]).length() <= 14 else 25)
+		var opt_len: int = str(opts[i]).length()
+		var f_sz: int = 34 if opt_len <= 10 else (28 if opt_len <= 16 else 24)
 		var sb_n := ThemeFactory.make_paper_option_style(ThemeFactory.PAPER_SAND if is_elim else ThemeFactory.CARD_WHITE, ThemeFactory.CARD_BORDER_SOFT if is_elim else ThemeFactory.CARD_BORDER, 28, 24, 18)
 		var sb_h := ThemeFactory.make_paper_option_style(Color("#FCF9F3"), ThemeFactory.SAGE, 28, 24, 18)
 		var sb_p := ThemeFactory.make_paper_card_style(ThemeFactory.PAPER_SAND, ThemeFactory.SAGE, 28, 24, 18, 2, 0, 0.0)
@@ -1486,15 +1496,16 @@ func _build_choice_grid() -> void:
 
 
 func _build_chunk_answer_area() -> void:
-	var tray := ThemeFactory.make_chamfer_panel(16, 9, {
-		"bg": Color(0.045, 0.060, 0.100, 0.46),
-		"bg_bot": Color(0.028, 0.038, 0.070, 0.52),
-		"border": Color(0.48, 0.88, 1.0, 0.66),
-		"border_w": 1.5,
-		"chamfer": 14.0,
-	})
-	tray.custom_minimum_size = Vector2(0, 114)
-	_deck_v.add_child(tray)
+	# Keep _deck_v strictly at 2 children (prompt card + this wrapper) so separation=118 never doubles!
+	var chunk_wrap := VBoxContainer.new()
+	chunk_wrap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	chunk_wrap.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	chunk_wrap.add_theme_constant_override("separation", 14)
+	_deck_v.add_child(chunk_wrap)
+
+	var tray := ThemeFactory.make_paper_card(18, 12, 18, ThemeFactory.PAPER_SAND, ThemeFactory.DUSK_BLUE, 4)
+	tray.custom_minimum_size = Vector2(0, 96)
+	chunk_wrap.add_child(tray)
 
 	var tray_row := HBoxContainer.new()
 	tray_row.add_theme_constant_override("separation", 10)
@@ -1508,7 +1519,7 @@ func _build_chunk_answer_area() -> void:
 
 	var reset_b := Button.new()
 	reset_b.text = "重排"
-	reset_b.custom_minimum_size = Vector2(94, 62)
+	reset_b.custom_minimum_size = Vector2(94, 58)
 	reset_b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	ThemeFactory.style_tactical_btn(reset_b, "secondary", 20, 10.0, 0.0, 8, 6)
 	reset_b.pressed.connect(func() -> void:
@@ -1521,9 +1532,9 @@ func _build_chunk_answer_area() -> void:
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 16)
-	grid.add_theme_constant_override("v_separation", 16)
+	grid.add_theme_constant_override("v_separation", 14)
 	grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_deck_v.add_child(grid)
+	chunk_wrap.add_child(grid)
 
 	var chunks: Array = _cur_q.get("chunks", [])
 	for i in range(chunks.size()):
@@ -1531,8 +1542,8 @@ func _build_chunk_answer_area() -> void:
 		b.text = str(chunks[i])
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		b.custom_minimum_size = Vector2(0, 148)
-		ThemeFactory.style_tactical_btn(b, "secondary", 32, 20.0, 0.0, 18, 12)
+		b.custom_minimum_size = Vector2(0, 118)
+		ThemeFactory.style_tactical_btn(b, "secondary", 30, 20.0, 0.0, 16, 10)
 		var ci: int = i
 		b.pressed.connect(func() -> void:
 			_on_chunk_pressed(ci)
@@ -1578,6 +1589,7 @@ func _on_chunk_pressed(idx: int) -> void:
 			_resolve_correct()
 	else:
 		SynthAudio.play_wrong()
+		_wrong_choice = "第 %d 块 · %s" % [next_pos + 1, chunks[idx]]
 		_chunk_wrong_count += 1
 		_time_left = maxf(0.0, _time_left - 1.0)
 		var btn: Button = _chunk_btns[idx]
@@ -1609,6 +1621,7 @@ func _on_choice_pressed(idx: int) -> void:
 		_flash_choice_border(idx, ThemeFactory.TAC_GOLD)
 		_resolve_correct()
 	else:
+		_wrong_choice = str(_cur_q.options[idx])
 		_flash_choice_border(idx, ThemeFactory.TAC_CRIMSON)
 		_resolve_wrong_or_timeout(false)
 
@@ -1729,10 +1742,7 @@ func _resolve_wrong_or_timeout(is_timeout: bool) -> void:
 
 	if bool(outcome["dead"]):
 		_battle_over = true
-		var tw_d := create_tween()
-		tw_d.set_ignore_time_scale(true)
-		tw_d.tween_interval(0.55)
-		tw_d.tween_callback(func() -> void:
+		_show_memory_card(is_timeout, func() -> void:
 			RoguelikeRun.finish_run(false)
 			open_summary_modal(false)
 		)
@@ -1757,7 +1767,7 @@ func _handle_wave_cleared(is_flash_kill: bool) -> void:
 	RoguelikeRun.event_ambush_active = false
 	RoguelikeRun.complete_current_node()
 	var dropped_relic: Dictionary = {}
-	if RoguelikeRun.current_node_type in ["elite", "boss"] or was_ambush:
+	if RoguelikeRun.run_mode != "nemesis_boss" and (RoguelikeRun.current_node_type in ["elite", "boss"] or was_ambush):
 		dropped_relic = RoguelikeRun.grant_elite_or_boss_relic()
 
 	if was_ambush and RoguelikeRun.run_mode != "endless" and RoguelikeRun.current_node_type != "boss":
@@ -2219,10 +2229,10 @@ func _play_enemy_strike_fx(shielded: bool, dmg: int) -> void:
 	tw_h.tween_property(_hero_sprite, "position:x", hx_home, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw_h.parallel().tween_property(_hero_sprite, "modulate", Color.WHITE, 0.22)
 
-	_dmg_label.text = ("GUARD BREAK" if RoguelikeRun.has_blessing("revenge_shield") else "SHIELDED") if shielded else ("-%d HP" % dmg)
-	_dmg_label.add_theme_font_size_override("font_size", 46 if shielded else 52)
+	_dmg_label.text = ("破防" if RoguelikeRun.has_blessing("revenge_shield") else "护盾格挡") if shielded else ("−%d HP" % dmg)
+	_dmg_label.add_theme_font_size_override("font_size", 42 if shielded else 50)
 	_dmg_label.add_theme_color_override("font_color", ThemeFactory.TAC_CYAN if shielded else ThemeFactory.TAC_CRIMSON)
-	_dmg_label.position = Vector2(40, GROUND_Y - 395)
+	_dmg_label.position = Vector2(180, GROUND_Y - 320)
 	_dmg_label.modulate.a = 1.0
 	_dmg_label.visible = true
 	var tw_d := create_tween()
@@ -2251,9 +2261,8 @@ func _show_feedback_text(txt: String, col: Color) -> void:
 
 func _show_memory_card(is_timeout: bool, on_done: Callable) -> void:
 	_pending_after_memory = on_done
-	_memory_timer = 2.2
+	_memory_timer = 3.0
 	_memory_guard_timer = 0.15
-	VoicePlayer.play_jp(str(_cur_q.get("audio_key", "")), str(_cur_q.get("audio_text", "")))
 	if _memory_card != null:
 		_memory_card.queue_free()
 
@@ -2261,6 +2270,12 @@ func _show_memory_card(is_timeout: bool, on_done: Callable) -> void:
 	_memory_card.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_memory_card.z_index = 45
 	add_child(_memory_card)
+
+	var mem_scrim := ColorRect.new()
+	mem_scrim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mem_scrim.color = Color(0.965, 0.949, 0.918, 0.72)
+	mem_scrim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_memory_card.add_child(mem_scrim)
 
 	var btn_bg := Button.new()
 	btn_bg.flat = true
@@ -2271,39 +2286,64 @@ func _show_memory_card(is_timeout: bool, on_done: Callable) -> void:
 	)
 	_memory_card.add_child(btn_bg)
 
-	var panel := ThemeFactory.make_chamfer_panel(28, 22, {
-		"bg": Color(0.06, 0.04, 0.08, 0.96),
-		"border": ThemeFactory.TAC_CRIMSON,
-		"border_w": 2.4,
-		"chamfer": 22.0,
-		"accent_bar": 6.0,
-		"accent_color": ThemeFactory.TAC_CRIMSON,
-	})
+	var panel := ThemeFactory.make_paper_card(32, 32, 32, ThemeFactory.CARD_WHITE, ThemeFactory.CARD_BORDER, 20)
 	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	panel.offset_left = -450
-	panel.offset_right = 450
-	panel.offset_top = 40
-	panel.offset_bottom = 390
-	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.offset_left = -458
+	panel.offset_right = 458
+	panel.offset_top = -152
+	panel.offset_bottom = 260
 	_memory_card.add_child(panel)
-
 	var v := VBoxContainer.new()
-	v.alignment = BoxContainer.ALIGNMENT_CENTER
-	v.add_theme_constant_override("separation", 10)
-	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_theme_constant_override("separation", 18)
 	panel.add_child(v)
+	Review.line(v, "超时 · 再看一眼" if is_timeout else "答错 · 再看一眼", ThemeFactory.CORAL)
+	var info := ThemeFactory.make_label(_cur_q.get("explain_short", ""), 32, ThemeFactory.INK_PRIMARY, true)
+	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	info.max_lines_visible = 3
+	info.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	info.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	v.add_child(info)
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 20)
+	v.add_child(h)
+	Review.button(h, "为什么错", true).pressed.connect(_expand_mistake.bind(is_timeout))
+	Review.button(h, "继续").pressed.connect(_dismiss_memory_card)
 
-	v.add_child(ThemeFactory.make_label("超时 · 已加入宿敌池" if is_timeout else "答错 · 已加入宿敌池", 22, ThemeFactory.TAC_CRIMSON, true, HORIZONTAL_ALIGNMENT_CENTER))
-	var main_w: String = str(_cur_q.get("reveal_surface", _cur_q.get("prompt_main", "")))
-	var rd_w: String = str(_cur_q.get("reveal_reading", _cur_q.get("prompt_reading", "")))
-	if main_w != "" and str(_cur_q.get("type", "")) in ["vocab_jp2zh", "audio_blind"]:
-		var big_lb := ThemeFactory.make_label(main_w + (("  [%s]" % rd_w) if rd_w != "" else ""), 40, ThemeFactory.TAC_GOLD, true, HORIZONTAL_ALIGNMENT_CENTER)
-		big_lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		v.add_child(big_lb)
-	var exp_lb := ThemeFactory.make_label(str(_cur_q.get("explain_short", "")), 28, ThemeFactory.TXT_PRIMARY, true, HORIZONTAL_ALIGNMENT_CENTER)
-	exp_lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	v.add_child(exp_lb)
-	v.add_child(ThemeFactory.make_label("轻触任意位置继续", 16, ThemeFactory.TXT_MICRO, true, HORIZONTAL_ALIGNMENT_CENTER))
+
+func _expand_mistake(is_timeout: bool) -> void:
+	if not _memory_card:
+		return
+	_memory_timer = INF
+	var chosen := "未作答 · 超时" if is_timeout else _wrong_choice
+	var idx := int(_cur_q.get("answer_idx", -1))
+	var correct := str(_cur_q.options[idx]) if idx >= 0 else " → ".join(_cur_q.chunk_answer)
+	var note := str(_cur_q.get("explain_short", ""))
+	if not is_timeout:
+		note += _contrast_choice(chosen)
+	var conn := str(_cur_q.get("connection_hint", ""))
+	if conn != "" and not note.contains(conn):
+		note += "\n接续  " + conn
+	Review.show_detail(_memory_card, _cur_q.item_id, chosen, correct, note,
+		_cur_q.get("audio_text", ""), _cur_q.get("audio_key", ""), _dismiss_memory_card)
+
+
+func _contrast_choice(choice: String) -> String:
+	match _cur_q.type:
+		"vocab_jp2zh", "audio_blind", "vocab_zh2jp":
+			for e in RoguelikeRun.run_pool:
+				if e.id == _cur_q.item_id:
+					continue
+				if choice == e.meaning or choice == e.surface or choice.begins_with(str(e.surface) + "（"):
+					var rd_s: String = str(e.reading).strip_edges()
+					var label_s: String = ("%s（%s）" % [str(e.surface), rd_s]) if (rd_s != "" and rd_s != str(e.surface) and rd_s != str(e.meaning)) else str(e.surface)
+					return "\n你选的「%s」对应 %s · %s" % [choice, label_s, str(e.meaning)]
+		"grammar_drill":
+			for g in DataManager.all_grammar:
+				if g.meaning == choice and g.id != _cur_q.item_id:
+					return "\n你选的是「%s」的用法 · %s" % [g.pattern, g.connection]
+		"chunk_builder":
+			return "\n第 %d 块应选「%s」" % [_chunk_picked.size() + 1, _cur_q.chunk_answer[_chunk_picked.size()]]
+	return ""
 
 
 func _dismiss_memory_card() -> void:
@@ -2628,7 +2668,10 @@ func open_summary_modal(cleared: bool) -> void:
 	var title_txt: String = ("无尽深渊 · 止步 F%d" % (RoguelikeRun.current_floor + 1)) if RoguelikeRun.run_mode == "endless" else ("每日制霸 · 斩破绝顶" if (cleared and RoguelikeRun.run_mode == "daily") else ("作战完成 · 斩破绝顶" if cleared else "作战终止 · 宿敌复盘"))
 	var u_res: Dictionary = RoguelikeRun.last_unit_clear_result
 	var e_res: Dictionary = RoguelikeRun.last_exam_result
-	if RoguelikeRun.run_mode == "unit" and cleared:
+	var n_res: Dictionary = RoguelikeRun.last_nemesis_result
+	if RoguelikeRun.run_mode == "nemesis_boss":
+		title_txt = "宿敌清算 · 大胜" if cleared else "宿敌清算 · 未竟"
+	elif RoguelikeRun.run_mode == "unit" and cleared:
 		title_txt = "%s · 通关" % RoguelikeRun.get_active_run_label()
 	elif RoguelikeRun.run_mode == "promotion":
 		title_txt = ("%s · 晋级成功！" % RoguelikeRun.get_active_run_label()) if bool(e_res.get("passed", false)) else ("%s · 未通过" % RoguelikeRun.get_active_run_label())
@@ -2637,8 +2680,27 @@ func open_summary_modal(cleared: bool) -> void:
 	var title_col: Color = ThemeFactory.TAC_VIOLET if RoguelikeRun.run_mode == "endless" else (ThemeFactory.TAC_GOLD if cleared else ThemeFactory.TAC_CRIMSON)
 	v.add_child(ThemeFactory.make_section_header(title_txt, "", title_col))
 
-	# V6.0 Unit Star Progression / Exam Result Strip
-	if RoguelikeRun.run_mode == "unit" and not u_res.is_empty():
+	# V6.0 Unit Star Progression / Exam Result Strip / Phase B Nemesis Liquidation Strip
+	if RoguelikeRun.run_mode == "nemesis_boss" and not n_res.is_empty():
+		var np := PanelContainer.new()
+		np.add_theme_stylebox_override("panel", ThemeFactory.make_flat_badge(ThemeFactory.SAGE_SOFT if cleared else ThemeFactory.CORAL_SOFT, ThemeFactory.SAGE if cleared else ThemeFactory.CORAL, 12, 18, 12, 2))
+		var relic_d: Dictionary = n_res.get("relic", {})
+		var relic_txt: String = ("  ·  遗物：%s" % str(relic_d.get("name", ""))) if (not relic_d.is_empty() and str(relic_d.get("name", "")) != "") else ""
+		var r_status: String = str(n_res.get("reward_status", ""))
+		var nm_msg: String = "宿敌记录已保留，复盘后再次挑战清算"
+		if cleared:
+			match r_status:
+				"practice_fallback":
+					nm_msg = "练习局 · 当前无待清算宿敌（不发放资源）"
+				"no_nemesis_purged":
+					nm_msg = "本场未清零宿敌错题（答对旧宿敌后发放奖励）"
+				"daily_capped":
+					nm_msg = "已清零 %d 项宿敌错题  ·  今日首胜奖励已领取" % int(n_res.get("purged_count", 0))
+				_:
+					nm_msg = "已清零 %d 项宿敌错题  ·  +%d 金币%s" % [int(n_res.get("purged_count", 0)), int(n_res.get("coins", 0)), relic_txt]
+		np.add_child(ThemeFactory.make_label(nm_msg, 20, ThemeFactory.INK_PRIMARY, true, HORIZONTAL_ALIGNMENT_CENTER))
+		v.add_child(np)
+	elif RoguelikeRun.run_mode == "unit" and not u_res.is_empty():
 		var prev_st: int = int(u_res.get("prev_stars", 0))
 		var new_st: int = int(u_res.get("new_stars", 1))
 		var st_arrow: String = "%s → %s" % ["★".repeat(prev_st) + "☆".repeat(maxi(0, 3 - prev_st)), "★".repeat(new_st) + "☆".repeat(maxi(0, 3 - new_st))]
@@ -2690,7 +2752,7 @@ func open_summary_modal(cleared: bool) -> void:
 	grid.add_theme_constant_override("h_separation", 12)
 	grid.add_theme_constant_override("v_separation", 12)
 	v.add_child(grid)
-	var floor_stat: String = ("深渊 F%d" % (RoguelikeRun.current_floor + 1)) if RoguelikeRun.run_mode == "endless" else ("F%d / 8" % (RoguelikeRun.current_floor + 1))
+	var floor_stat: String = "清算首领" if RoguelikeRun.run_mode == "nemesis_boss" else (("深渊 F%d" % (RoguelikeRun.current_floor + 1)) if RoguelikeRun.run_mode == "endless" else ("F%d / 8" % (RoguelikeRun.current_floor + 1)))
 	for st in [
 		["到达层数", floor_stat, ThemeFactory.TXT_PRIMARY],
 		["一闪暴击率", "%d%% (%d次)" % [RoguelikeRun.get_flash_rate_pct(), RoguelikeRun.total_flashes], ThemeFactory.TAC_CYAN],
@@ -2729,7 +2791,10 @@ func open_summary_modal(cleared: bool) -> void:
 			nr.add_theme_stylebox_override("panel", ThemeFactory.make_flat_badge(ThemeFactory.CARD_WHITE, ThemeFactory.CARD_BORDER_SOFT, 2, 14, 8, 1))
 			var nh := HBoxContainer.new()
 			nh.add_theme_constant_override("separation", 10)
-			var w_lb := ThemeFactory.make_label("%s [%s]" % [str(ne["surface"]), str(ne["reading"])], 23, ThemeFactory.TXT_PRIMARY, true)
+			var ne_s: String = str(ne["surface"])
+			var ne_r: String = str(ne["reading"])
+			var ne_lbl: String = ("%s（%s）" % [ne_s, ne_r]) if (ne_r != "" and ne_r != ne_s) else ne_s
+			var w_lb := ThemeFactory.make_label(ne_lbl, 23, ThemeFactory.TXT_PRIMARY, true)
 			w_lb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			nh.add_child(w_lb)
 			nh.add_child(ThemeFactory.make_label(str(ne["meaning"]), 21, ThemeFactory.TAC_GOLD, true))
@@ -2776,6 +2841,27 @@ func open_summary_modal(cleared: bool) -> void:
 		)
 		sub_row.add_child(lobby_b2)
 		v.add_child(sub_row)
+	elif RoguelikeRun.run_mode == "nemesis_boss":
+		var re_nem_b := Button.new()
+		re_nem_b.text = "再战宿敌清算"
+		re_nem_b.custom_minimum_size = Vector2(0, 96)
+		ThemeFactory.style_tactical_btn(re_nem_b, "primary", 26, 20.0, 0.9, 20, 10)
+		re_nem_b.pressed.connect(func() -> void:
+			SynthAudio.play_ok()
+			RoguelikeRun.start_nemesis_liquidation()
+			SceneTransition.go_to("res://scenes/DungeonBattleScene.tscn")
+		)
+		v.add_child(re_nem_b)
+
+		var lobby_nem_b := Button.new()
+		lobby_nem_b.text = "返回大厅"
+		lobby_nem_b.custom_minimum_size = Vector2(0, 78)
+		ThemeFactory.style_tactical_btn(lobby_nem_b, "secondary", 24, 14.0, 0.0, 20, 10)
+		lobby_nem_b.pressed.connect(func() -> void:
+			SynthAudio.play_tap()
+			SceneTransition.go_to("res://scenes/CampaignMapScene.tscn")
+		)
+		v.add_child(lobby_nem_b)
 	else:
 		var rematch_b := Button.new()
 		rematch_b.text = "带这批词重开复仇"
@@ -2990,6 +3076,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			close_tutorial_overlay()
 		return
 
+	if ke.keycode == KEY_ESCAPE and _memory_card != null:
+		_dismiss_memory_card()
+		return
 	if ke.keycode == KEY_ESCAPE:
 		if not _overlay_root.visible and not _battle_over:
 			_toggle_pause()
@@ -3033,7 +3122,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	if ke.keycode == KEY_R:
-		VoicePlayer.play_jp(str(_cur_q.get("audio_key", "")), str(_cur_q.get("audio_text", "")), true)
+		VoicePlayer.play_jp(str(_cur_q.get("audio_key", "")), str(_cur_q.get("audio_text", "")))
 		return
 
 	var idx: int = _keycode_to_idx(ke.keycode)

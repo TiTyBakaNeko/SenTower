@@ -15,8 +15,8 @@ signal download_finished(result: Dictionary)
 signal state_changed
 
 const APP_ID: String = "cn.tityneko.sentower"
-const APP_VERSION_NAME: String = "1.1.5"
-const APP_VERSION_CODE: int = 21
+const APP_VERSION_NAME: String = "1.2.0"
+const APP_VERSION_CODE: int = 22
 const MANIFEST_SCHEMA_VERSION: int = 1
 const DEFAULT_MANIFEST_TIMEOUT_SEC: float = 4.0
 const DEFAULT_DOWNLOAD_TIMEOUT_SEC: float = 300.0

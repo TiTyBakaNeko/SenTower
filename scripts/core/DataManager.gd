@@ -2,6 +2,7 @@ extends Node
 
 ## Autoload: Offline JLPT 0->N1 Knowledge Base Loader & Fast Search Index (Stage 2).
 
+var lesson_pitch: Dictionary = {}
 var kana: Dictionary = {}
 var vocab_by_level: Dictionary = {}
 var all_vocab: Array[Dictionary] = []
@@ -31,6 +32,9 @@ func _ready() -> void:
 func load_all() -> void:
 	if loaded:
 		return
+	var accents = _read_json("res://data/lesson_pitch.json")
+	if accents is Dictionary:
+		lesson_pitch = accents.get("nuclei", {})
 	var k_raw = _read_json("res://data/kana.json")
 	if k_raw is Dictionary:
 		kana = k_raw
